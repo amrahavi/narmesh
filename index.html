@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- نرمش ذهن · نسخه ۱۷ · ۱۰ آذر ۱۴۰۵ (2026-12-01) · ساعت ۰۸:۰۸ به وقت تهران (۰۴:۳۸ UTC) -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -93,7 +94,7 @@ function render(){
 function vToday(){
  var d=dy(dk())||{t:{},s:{},sg:"",te:"",n:""},h='<div class="dn"><button class="g" onclick="sh(-1)">روز قبل</button><b>'+fa(cur)+'</b><button class="g" onclick="sh(1)">روز بعد</button></div>';
  if(S.aff.length)h+='<div class="card"><b>'+esc(S.aff[cur.getDate()%S.aff.length])+'</b></div>';
- h+=bkNudge()+reqBox()+vProof()+vFreq()+vOthDay()+'<div class="card"><h2>دفتر یادداشت روزانه</h2>'+jForm()+jList(S.att.filter(function(x){return x.d==dk()}))+"</div>"+'<div class="card"><h2>همزمانی‌های امروز</h2>'+synForm()+synList(S.syn.filter(function(z){return z.d==dk()}))+"</div>";
+ h+=bkNudge()+reqBox()+vProof()+vFreq()+vOthDay()+nbCard(false);
  h+='<div class="card"><h2>تمرین‌های امروز</h2>';
  S.tasks.forEach(function(t){h+='<div class="row"><label for="t_'+t.id+'">'+esc(t.name)+' <span class="mut">('+esc(t.unit)+')</span></label>'+hp("برای «"+t.name+"» امروز چند "+t.unit+" انجام دادی؟ فقط عدد بنویس (مثلاً ۲۰).")+'<input id="t_'+t.id+'" type="number" inputmode="numeric" min="0" value="'+(d.t[t.id]||"")+'" onchange="setT(\''+t.id+'\',this.value)"></div>'+(t.id=="visual"?vzBox(d):"")+peBox(d,t)});
  h+="</div>";
@@ -102,9 +103,7 @@ function vToday(){
  [].forEach(function(s){var v=d.s[s.id]||0;h+='<div class="row"><label for="s_'+s.id+'">'+esc(s.name)+'</label><input id="s_'+s.id+'" type="number" step="any" inputmode="decimal" min="-10" max="10" value="'+(v||"")+'" onchange="setS(\''+s.id+'\',this.value)"></div><input placeholder="توضیح '+esc(s.name)+'..." value="'+esc((d.sn||{})[s.id]||"")+'" onchange="setSn(\''+s.id+'\',this.value)" aria-label="توضیح"><div style="height:6px"></div>'});
  h+="</div>";
  if(S.ind.length){h+='<div class="card"><h2>نتایج امروز</h2>';S.ind.forEach(function(x){h+='<div class="row"><label for="i_'+x.id+'">'+esc(x.name)+' <span class="mut">('+esc(x.unit)+')</span></label>'+hp("مقدار «"+x.name+"» امروز ("+x.unit+"). فقط عدد بنویس.")+'<input id="i_'+x.id+'" type="number" step="any" inputmode="decimal" value="'+((d.i||{})[x.id]||"")+'" onchange="setI(\''+x.id+'\',this.value)" style="width:120px"></div>'});h+="</div>"}
- h+='<div class="card"><h2>اتفاق‌ها و نشانه‌های خوب امروز</h2>';(d.w||[]).forEach(function(w,i){h+='<div class="st"><span class="n"><b>'+esc(w.t)+'</b>'+(w.y?'<br><span class="mut">به نظرم نتیجه‌ی: '+esc(w.y)+'</span>':'')+(w.bl?'<br><span class="pill">باور: '+esc(w.bl)+'</span>':'')+'</span><button class="g" onclick="EW('+i+',\'t\')">✎</button><button class="g" onclick="EW('+i+',\'y\')">علت</button><button class="g" onclick="EW('+i+',\'bl\')">باور</button><button class="d" onclick="delW('+i+')">حذف</button></div>'});if(d.sg)h+='<p class="mut">یادداشت قبلی: '+esc(d.sg)+'</p><button class="g" onclick="EX(\'sg\')">ویرایش یادداشت قبلی</button>';h+='<input id="wt" placeholder="چه اتفاق خوبی افتاد؟"><div style="height:8px"></div><input id="wy" placeholder="به نظرم نتیجه‌ی چه کاری بود؟ (اختیاری)"><div style="height:8px"></div><input id="wbl" list="blist" placeholder="باور مربوطه (یک خط، اختیاری)"><div style="height:8px"></div><button onclick="addW()">افزودن</button></div>';
- h+='<div class="card"><h2>آموزه‌های امروز <span class="mut">(منبع را هم بنویس)</span></h2><textarea onchange="setX(\'te\',this.value)">'+esc(d.te)+'</textarea><input list="blist" placeholder="این چه باور یا احساسی را در من قوی‌تر می‌کند؟" value="'+esc(d.teb||"")+'" onchange="setX(\'teb\',this.value)"></div>';
- h+='<div class="card"><h2>یادداشت آزاد</h2><textarea onchange="setX(\'n\',this.value)">'+esc(d.n)+'</textarea><input list="blist" placeholder="این چه باور یا احساسی را در من قوی‌تر می‌کند؟" value="'+esc(d.nb||"")+'" onchange="setX(\'nb\',this.value)"></div>';
+ h+=oldNotes(d);
  return h;
 }
 function addTh(){var t=document.getElementById("nt").value.trim(),a=document.getElementById("na").value.trim();if(!t)return;S.thoughts.unshift({id:"th"+Date.now(),text:t,answer:a,dates:[]});save();render()}
@@ -240,7 +239,7 @@ function plan(){var w=wkIdx();if(S.plan.wk!=w){var a=S.wish.filter(function(x){r
 function tdn(x){return x.sends.filter(function(s){return s.d==dk()}).length}
 function vFreq(){var B=plan(),need=B.length*S.cfg.min,got=0,h;B.forEach(function(x){got+=Math.min(tdn(x),S.cfg.min)});
  h='<div class="card" style="border-color:'+(got<need?"#c0453a":"var(--acc)")+'"><h2>فرکانس امروز <span class="mut">('+nf(got)+" از "+nf(need)+')</span></h2>'+(got<need?'<div style="background:#c0453a;color:#fff;border-radius:8px;padding:6px 10px;margin-bottom:8px">هنوز '+nf(need-got)+' ارسال مانده؛ برای هر خواسته حداقل '+nf(S.cfg.min)+' بار.</div>':'<div style="color:var(--acc);margin-bottom:8px">سهمیه‌ی امروز کامل است ✓</div>')+'<input id="rpn" placeholder="گزارش کوتاه برای ارسال بعدی (اختیاری)">';
- if(!B.length)h+='<p class="mut">اول پایین‌تر در همین صفحه خواسته اضافه کن.</p>';
+ if(!B.length)h+='<p class="mut">اول در دفتر پایین، نوع «خواسته» را تیک بزن.</p>';
  B.forEach(function(x){h+='<div class="st" style="display:block"><b>'+esc(x.title)+'</b> <span class="pill">'+nf(tdn(x))+"/"+nf(S.cfg.min)+'</span><div class="seg" style="margin-top:6px">'+Object.keys(SEND).map(function(k){return'<button class="g" style="padding:6px 4px;font-size:13px" onclick="addSend(\''+x.id+'\',\''+k+'\')">'+SEND[k]+"</button>"}).join("")+'<button class="g" style="padding:6px 4px;font-size:13px" onclick="addSig(\''+x.id+'\')">نشانه دیدم '+nf(x.sig.filter(function(s){return s.d==dk()}).length)+"</button></div></div>"});
  return h+"</div>"}
 function addSend(id,t){var x=S.wish.filter(function(z){return z.id==id})[0];if(!x)return;if(tdn(x)>=S.cfg.max){alert("به سقف امروز رسیدی");return}var n=document.getElementById("rpn");x.sends.push({d:dk(),t:t,n:n?n.value.trim():""});if(n)n.value="";save();render()}
@@ -364,7 +363,7 @@ function pdone(x,p){return x.sends.some(function(s){return s.d==dk()&&s.s==p})}
 vFreq=function(){var B=plan(),need=B.length*3,got=0,h;B.forEach(function(x){for(var p=1;p<4;p++)if(pdone(x,p))got++});
  var pc=function(p){return B.filter(function(x){return pdone(x,p)}).length};
  h='<div class="card" style="border-color:'+(got<need?"#c0453a":"var(--acc)")+'"><h2>فرکانس امروز <span class="mut">('+nf(got)+" از "+nf(need)+')</span></h2>'+(got<need?'<div style="background:#c0453a;color:#fff;border-radius:8px;padding:6px 10px;margin-bottom:8px">هنوز '+nf(need-got)+' ارسال مانده؛ در هر سه نوبت برای همه‌ی خواسته‌های این هفته.</div>':'<div style="color:var(--acc);margin-bottom:8px">سهمیه‌ی امروز کامل است ✓</div>')+'<div class="seg">'+[1,2,3].map(function(p){return'<button class="'+(ph==p?"":"g")+'" onclick="ph='+p+';render()">'+PHN[p]+" "+nf(pc(p))+"/"+nf(B.length)+"</button>"}).join("")+'</div><input id="rpn" style="margin-top:8px" placeholder="گزارش کوتاه برای ارسال بعدی (اختیاری)">';
- if(!B.length)h+='<p class="mut">اول پایین‌تر در همین صفحه خواسته اضافه کن.</p>';
+ if(!B.length)h+='<p class="mut">اول در دفتر پایین، نوع «خواسته» را تیک بزن.</p>';
  B.forEach(function(x){h+='<div class="st" style="display:block"><b>'+(pdone(x,ph)?"✓ ":"")+esc(x.title)+'</b><div class="seg" style="margin-top:6px">'+Object.keys(SEND).map(function(k){return'<button class="g" style="padding:6px 4px;font-size:13px" onclick="addSend(\''+x.id+'\',\''+k+'\')">'+SEND[k]+"</button>"}).join("")+'<button class="g" style="padding:6px 4px;font-size:13px" onclick="addSig(\''+x.id+'\')">نشانه دیدم '+nf(x.sig.filter(function(s){return s.d==dk()}).length)+"</button></div></div>"});
  return h+"</div>"};
 addSend=function(id,t){var x=S.wish.filter(function(z){return z.id==id})[0];if(!x)return;if(tdn(x)>=S.cfg.max){alert("به سقف امروز رسیدی");return}var n=document.getElementById("rpn");x.sends.push({d:dk(),t:t,s:ph,n:n?n.value.trim():""});if(n)n.value="";save();render()};
@@ -480,7 +479,7 @@ function synList(A){return A.map(function(z){var i=S.syn.indexOf(z);return'<div 
 vSyn=function(){return'<div class="card"><h2>همزمانی جدید</h2>'+synForm()+'</div><div class="card"><h2>همه‌ی همزمانی‌ها</h2>'+synList(S.syn)+'</div>'};
 addSyn=function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("yt");if(!t)return;S.syn.unshift({id:"y"+Date.now(),d:dk(),t:t,x:g("yx"),w:g("yw"),lk:g("yl"),bl:g("ybl")});save();render()};
 var _va=vAtt;vAtt=function(){return _va()+'<div class="card"><h2>همزمانی‌ها</h2>'+synForm()+synList(S.syn.slice(0,60))+'</div>'};
-var VER=16,VDT="2026-11-30T16:16:14Z";
+var VER=17,VDT="2026-12-01T04:38:56Z";
 function verShow(){var e=document.getElementById("ver");if(!e)return;var d=new Date(VDT);e.textContent="نسخه "+nf(VER)+" · "+fa(d,{day:"numeric",month:"long",year:"numeric"})+"، ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
 function vzSet(k,f,v){var d=dy(dk(),1);d.vz=d.vz||{};var o=d.vz[k]=d.vz[k]||{done:false,m:0};if(f=="done")o.done=!!v;else{o.m=Math.max(0,+v||0);if(o.m>0)o.done=true}var s=((d.vz.am||{}).m||0)+((d.vz.pm||{}).m||0);d.t=d.t||{};if(s)d.t.visual=s;save();render()}
 function vzBox(d){var V=d.vz||{};return'<div class="st" style="display:block;border-inline-start:4px solid #8a4fc7;padding-inline-start:8px"><b>تجسم در دو نوبت (انجام دادنش لازم است)</b>'+[["am","تجسم صبح، بعد از بیدار شدن"],["pm","تجسم شب، قبل از خواب"]].map(function(p){var o=V[p[0]]||{};return'<div class="row"><label><input type="checkbox" style="width:22px;height:22px" '+(o.done?"checked ":"")+'onchange="vzSet(\''+p[0]+'\',\'done\',this.checked)"> '+p[1]+'</label><input type="number" inputmode="numeric" min="0" placeholder="دقیقه" style="width:84px" value="'+(o.m||"")+'" onchange="vzSet(\''+p[0]+'\',\'m\',this.value)" aria-label="دقیقه"></div>'}).join("")+'<div class="mut">جمع دقیقه‌های این دو نوبت خودکار در عدد بالای تجسم ثبت می‌شود.</div><button class="g" onclick="vzRem()">یادآوری روزانه برای این دو نوبت</button></div>'}
@@ -502,7 +501,6 @@ function gtDay(){return S.att.filter(function(x){return x.d==dk()&&(x.tags||[]).
 function gtForm(){var A=gtDay(),r=function(p){return A.filter(function(x){return x.g==p}).length};
 return'<div class="card" style="--ac:#b8892a"><h2>سپاس‌گزاری <span class="mut">('+nf(A.length)+' از '+nf(30)+')</span></h2><div class="seg">'+[1,2,3].map(function(p){return'<button class="'+(ph==p?"":"g")+'" onclick="ph='+p+';render()">'+PHN[p].split(" (")[0]+" "+nf(r(p))+"/"+nf(10)+"</button>"}).join("")+'</div><textarea id="gtx" style="min-height:90px;margin-top:8px" placeholder="هر خط یک سپاس‌گزاری؛ تا ۱۰ تا برای هر نوبت (کمتر هم اشکالی ندارد)"></textarea><button onclick="gtAdd()">افزودن به '+PHN[ph]+'</button>'+(A.length>=30?'<div class="mut" style="margin-top:6px">✓ سی‌تا کامل شد</div>':'')+A.map(function(x){return'<div class="st"><span class="pill">'+(x.g?PHN[x.g].split(" (")[0]:"—")+'</span><span class="n">'+esc(x.t)+'</span><button class="g" onclick="E(\'att\',\''+x.id+'\',\'t\')">✎</button><button class="d" onclick="delAtt(\''+x.id+'\')">حذف</button></div>'}).join("")+"</div>"}
 function gtAdd(){var t=document.getElementById("gtx").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);if(!t.length)return;t.forEach(function(s,i){S.att.unshift({id:"a"+Date.now()+i,d:dk(),t:s,tags:["سپاس"],bl:"",g:ph})});save();render()}
-var _vt=vToday;vToday=function(){var h=_vt(),a='<div class="card"><h2>دفتر یادداشت روزانه</h2>',b='<div class="card"><h2>همزمانی‌های امروز</h2>',i=h.indexOf(a),j=h.indexOf(b);if(i<0||j<0)return h;return h.slice(0,i)+vWish2()+h.slice(i,j)+gtForm()+h.slice(j)};
 var _vf=vFreq;vFreq=function(){return _vf().replace(/<div class="seg" style="margin-top:6px">/g,'<div class="seg" style="margin-top:6px;flex-wrap:wrap">')};
 editW=function(i){we=i;render();var e=document.getElementById("wti");if(e){e.scrollIntoView();e.focus()}};
 var wImg="",wdb={bn:[],bp:[]};
@@ -521,6 +519,45 @@ function wbDraftForm(){return'<div class="mut" style="margin-top:10px"><b>ترم
 var _wfx=wfx;wfx=function(e){return _wfx(e)+'<label class="mut">لینک‌ها (هر خط یک لینک؛ به هر جا که بخواهی)</label><textarea id="wlk" placeholder="https://..." oninput="wx.lk=this.value">'+esc(e?(e.lk||""):(wx.lk||""))+'</textarea><label class="mut">تصویر (اختیاری)</label><input type="file" accept="image/*" onchange="wImgSel(this)"><div id="wimgp" class="mut">'+(wImg?"✓ تصویر آماده":"")+'</div>'+wbDraftForm()};
 var _wv=wfView;wfView=function(i){var x=S.wish[i];return _wv(i)+'<div class="row" style="align-items:flex-start"><div style="flex:1"><div class="mut">لینک‌ها</div>'+((x.lk||"").split("\n").filter(function(u){return u.trim()}).map(function(u){return"<div>"+lkH(u.trim())+"</div>"}).join("")||"—")+'</div><button class="g" onclick="E(\'wish\','+i+',\'lk\')">✎</button></div><div>'+(x.img?'<img src="'+x.img+'" alt="تصویر" style="max-width:100%;border-radius:8px;margin:4px 0"><br><button class="d" onclick="WDI('+i+')">حذف تصویر</button> ':"")+'<label class="mut">'+(x.img?"تغییر":"افزودن")+' تصویر</label><input type="file" accept="image/*" onchange="WIM('+i+',this)"></div>'};
 var _sw=saveWish2;saveWish2=function(){var e=document.getElementById("wlk"),lk=e?e.value.trim():"",im=wImg,db=wdb,idx=we,n0=S.wish.length;_sw();if(idx>=0&&we>=0)return;var x=idx>=0?S.wish[idx]:(S.wish.length>n0?S.wish[0]:null);if(!x)return;x.lk=lk;if(im)x.img=im;x.bn=(x.bn||[]).concat(db.bn);x.bp=(x.bp||[]).concat(db.bp);wImg="";wdb={bn:[],bp:[]};if(idx>=0&&!x.done&&S.plan.ids.indexOf(x.id)>=0&&!pdone(x,ph))x.sends.push({d:dk(),t:"e",s:ph,n:""});save();render()};
+
+/* v17 دفتر واحد */
+var _stl=document.createElement("style");_stl.textContent=".sub{border-top:1px solid rgba(128,128,128,.4);margin-top:10px;padding-top:8px}";document.head.appendChild(_stl);
+var _nrm17=nrm;nrm=function(){_nrm17();if(!S.cfg.v17){["تجسم","همزمانی","اتفاق خوب"].forEach(function(t){if(S.cfg.tags.indexOf(t)<0)S.cfg.tags.push(t)});S.cfg.v17=1}};
+var nbF="",nbImg="";
+function nbImgSel(el){imgRead(el,function(u){nbImg=u;var p=document.getElementById("nbimgp");if(p)p.textContent="✓ تصویر آماده"})}
+function NE(id,f){var o=S.att.filter(function(z){return z.id==id})[0];if(!o)return;edit(o[f]||"",function(v){o[f]=v.trim();save();render()})}
+function nbRoute(a,rel){var tg=a.tags||[];
+if(tg.indexOf("خواسته")>=0){var id="w"+Date.now()+Math.floor(Math.random()*999),w={id:id,title:a.t.split("\n")[0].slice(0,50),text:a.t,cat:"",hz:"short",imp:3,sends:[],steps:[],sig:[],bn:[],bp:[],done:false,created:iso(new Date()),doneAt:"",lk:a.lk||"",img:a.img||""};
+if(a.neg||a.alt){var n={id:"n"+id,t:a.neg||"—",x:"",ex:a.ex||"",tp:[],rp:[]};if(a.alt)n.rp.push({t:a.alt,x:""});w.bn.push(n)}
+if(a.pos)w.bp.push({id:"p"+id,t:a.pos,x:"",ex:a.ex||""});
+S.wish.unshift(w);if(S.plan.ids.length<S.cfg.batch)S.plan.ids.push(id);a.wid=id}
+if(tg.indexOf("نشانه")>=0&&rel){var x=S.wish.filter(function(z){return z.id==rel})[0];if(x){x.sig.push({d:a.d,n:a.t});a.wid=a.wid||rel}}
+if(tg.indexOf("همزمانی")>=0)S.syn.unshift({id:"y"+Date.now()+Math.floor(Math.random()*999),d:a.d,t:a.t,x:"",w:"",bl:a.bl||"",lk:a.lk||""});
+if(tg.indexOf("اتفاق خوب")>=0){var d=dy(a.d,1);d.w=d.w||[];d.w.push({t:a.t,y:"",bl:a.bl||"",nb:1})}}
+function nbAdd(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("nbt"),tags=[],nt=g("nbn");
+document.querySelectorAll(".nbk").forEach(function(c){if(c.checked)tags.push(c.value)});
+if(nt){if(S.cfg.tags.indexOf(nt)<0)S.cfg.tags.push(nt);if(tags.indexOf(nt)<0)tags.push(nt)}
+if(!t)return;if(!tags.length){alert("حداقل یک نوع را تیک بزن");return}
+var f={pos:g("nbp"),neg:g("nbg"),alt:g("nba"),ex:g("nbe"),bl:g("nbb"),lk:g("nbl"),img:nbImg},rel=g("nbr");
+var ls=(tags.length==1&&tags[0]=="سپاس")?t.split("\n").map(function(s){return s.trim()}).filter(Boolean):[t];
+ls.forEach(function(s,i){var a={id:"a"+Date.now()+i,d:dk(),t:s,tags:tags.slice(),g:ph};Object.keys(f).forEach(function(k){a[k]=f[k]});S.att.unshift(a);nbRoute(a,rel)});
+nbImg="";save();render()}
+function nbItem(x){var tg=x.tags||(x.c?[x.c]:[]),L=[["pos","باور مثبت"],["neg","باور منفی"],["alt","باور مناسب جایگزین"],["ex","مثال از گذشته"]];
+return'<div class="st" style="display:block">'+tg.map(function(t){return'<span class="pill '+(PT.indexOf(t)>=0?"tp":NT.indexOf(t)>=0?"tn":"")+'">'+esc(t)+"</span>"}).join(" ")+(x.g?' <span class="pill">نوبت '+nf(x.g)+"</span>":"")+(x.bl?' <span class="pill">باور: '+esc(x.bl)+"</span>":"")+'<div style="white-space:pre-wrap;margin:4px 0">'+esc(x.t)+"</div>"+L.map(function(p){return x[p[0]]?'<div class="mut" style="white-space:pre-wrap">'+p[1]+": "+esc(x[p[0]])+"</div>":""}).join("")+((x.lk||"").split("\n").filter(function(u){return u.trim()}).map(function(u){return"<div>"+lkH(u.trim())+"</div>"}).join(""))+(x.img?'<img src="'+x.img+'" alt="تصویر" style="max-width:100%;border-radius:8px;margin:4px 0">':"")+'<div style="display:flex;flex-wrap:wrap;gap:4px"><button class="g" onclick="E(\'att\',\''+x.id+'\',\'t\')">ویرایش</button><button class="g" onclick="NE(\''+x.id+'\',\'pos\')">مثبت</button><button class="g" onclick="NE(\''+x.id+'\',\'neg\')">منفی</button><button class="g" onclick="NE(\''+x.id+'\',\'alt\')">جایگزین</button><button class="g" onclick="NE(\''+x.id+'\',\'ex\')">مثال</button><button class="g" onclick="E(\'att\',\''+x.id+'\',\'bl\')">باور</button><button class="g" onclick="NE(\''+x.id+'\',\'lk\')">لینک</button>'+(x.img?'<button class="g" onclick="DI(\''+x.id+'\')">حذف تصویر</button>':"")+'<button class="d" onclick="delAtt(\''+x.id+'\')">حذف</button></div></div>'}
+function wishParts(){var h=vWish2(),i=h.indexOf('<div class="card"><h2>خواسته‌های من');return i<0?["",h]:[h.slice(0,i),h.slice(i)]}
+function nbCard(all){var G=gtDay(),gr=function(p){return G.filter(function(x){return x.g==p}).length},
+A=S.att.filter(function(x){return(all||x.d==dk())&&(!nbF||(x.tags||[x.c]).indexOf(nbF)>=0)}),W=wishParts(),h=we>=0?W[0]:"";
+h+='<div class="card"><h2>دفتر</h2><div class="mut">سپاس‌گزاری امروز: '+nf(G.length)+" از "+nf(30)+" (نوبت ۱: "+nf(gr(1))+"، ۲: "+nf(gr(2))+"، ۳: "+nf(gr(3))+')</div><div class="seg" style="margin:6px 0">'+[1,2,3].map(function(p){return'<button class="'+(ph==p?"":"g")+'" onclick="ph='+p+';render()">'+PHN[p]+"</button>"}).join("")+'</div><textarea id="nbt" style="min-height:110px" placeholder="هر چه می‌خواهی بنویس؛ بعد نوعش را تیک بزن. اگر فقط «سپاس» تیک بخورد، هر خط یک سپاس‌گزاری جدا ثبت می‌شود."></textarea><div class="mut" style="margin:6px 0">این نوشته چیست؟ (تیک بزن)</div><div style="display:flex;flex-wrap:wrap;gap:6px 14px">'+S.cfg.tags.map(function(t){return'<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" class="nbk" value="'+esc(t)+'" style="width:auto"> '+esc(t)+"</label>"}).join("")+'</div><div style="height:6px"></div><input id="nbn" placeholder="نوع جدید (اختیاری؛ ذخیره می‌شود)"><div style="height:6px"></div><select id="nbr"><option value="">اگر نشانه است: مربوط به کدام خواسته؟ (اختیاری)</option>'+S.wish.filter(function(x){return !x.done}).map(function(x){return'<option value="'+x.id+'">'+esc(x.title)+"</option>"}).join("")+'</select><div style="height:6px"></div><textarea id="nbp" placeholder="باور مثبت (اختیاری)"></textarea><textarea id="nbg" placeholder="باور منفی (اختیاری)"></textarea><textarea id="nba" placeholder="باور مناسب جایگزین (اختیاری)"></textarea><textarea id="nbe" placeholder="مثال از گذشته (اختیاری)"></textarea><input id="nbb" list="blist" placeholder="باور مربوطه (یک خط، اختیاری)">'+blDl()+'<div style="height:6px"></div><textarea id="nbl" placeholder="لینک‌ها (هر خط یک لینک، اختیاری)"></textarea><label class="mut">تصویر (اختیاری)</label><input type="file" accept="image/*" onchange="nbImgSel(this)"><div id="nbimgp" class="mut">'+(nbImg?"✓ تصویر آماده":"")+'</div><div style="height:6px"></div><button onclick="nbAdd()">ذخیره در دفتر</button><div class="sub"><select onchange="nbF=this.value;render()"><option value="">همه‌ی نوع‌ها</option>'+S.cfg.tags.map(function(t){return'<option'+(t==nbF?" selected":"")+">"+esc(t)+"</option>"}).join("")+"</select>"+(A.slice(0,80).map(nbItem).join("")||'<p class="mut">هنوز چیزی ثبت نشده.</p>');
+if(nbF=="خواسته")h+=W[1].replace(/<div class="card">/g,'<div class="sub">');
+return h+"</div>"}
+function oldNotes(d){var W=(d.w||[]).map(function(w,i){return[w,i]}).filter(function(z){return !z[0].nb});if(!W.length&&!d.te&&!d.n&&!d.sg)return"";var h='<div class="card"><h2>نوشته‌های قدیمی امروز</h2>';
+W.forEach(function(z){var w=z[0],i=z[1];h+='<div class="st"><span class="n"><b>'+esc(w.t)+"</b>"+(w.y?'<br><span class="mut">به نظرم نتیجه‌ی: '+esc(w.y)+"</span>":"")+(w.bl?'<br><span class="pill">باور: '+esc(w.bl)+"</span>":"")+'</span><button class="g" onclick="EW('+i+",\'t\')\">✎</button><button class=\"g\" onclick=\"EW("+i+",\'y\')\">علت</button><button class=\"g\" onclick=\"EW("+i+",\'bl\')\">باور</button><button class=\"d\" onclick=\"delW("+i+')">حذف</button></div>'});
+if(d.sg)h+='<p class="mut">یادداشت قبلی: '+esc(d.sg)+"</p><button class=\"g\" onclick=\"EX('sg')\">ویرایش یادداشت قبلی</button>";
+if(d.te)h+='<div class="mut">آموزه‌ها</div><textarea onchange="setX(\'te\',this.value)">'+esc(d.te)+"</textarea>";
+if(d.n)h+='<div class="mut">یادداشت آزاد</div><textarea onchange="setX(\'n\',this.value)">'+esc(d.n)+"</textarea>";
+return h+"</div>"}
+vAtt=function(){return nbCard(true)};
+nrm();
 
 sched();render();
 </script>
