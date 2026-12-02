@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- نرمش ذهن · نسخه ۲۰ · ۱۱ آذر ۱۴۰۵ (2026-12-02) · ساعت ۱۴:۵۶ به وقت تهران (۱۱:۲۶ UTC) -->
+<!-- نرمش ذهن · نسخه ۲۱ · ۱۱ آذر ۱۴۰۵ (2026-12-02) · ساعت ۲۳:۰۳ به وقت تهران (۱۹:۳۳ UTC) -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -62,6 +62,7 @@ textarea{overflow:hidden}
 .hp summary{list-style:none;cursor:pointer;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ac,var(--acc));text-align:center;line-height:23px;font-size:14px;font-weight:800;color:var(--ac,var(--acc))}
 .hp summary::-webkit-details-marker{display:none}
 .hp[open]>div{position:absolute;inset-inline-start:0;top:32px;z-index:30;width:min(290px,78vw);background:var(--card);border:1.5px solid var(--ac,var(--acc));border-radius:10px;padding:10px;box-shadow:0 6px 16px rgba(0,0,0,.25);font-size:13px;line-height:1.7}
+#sl{text-align:center;padding:10px 14px;font-weight:700;font-size:17px;line-height:1.7;color:#16302b;background:#e9f5f1;border-bottom:1px solid #d5e0dc;white-space:pre-wrap;cursor:pointer}#sl.em{font-weight:400;font-size:14px;color:#6b827d}
 #tk{direction:ltr;position:sticky;top:0;z-index:30;overflow:hidden;white-space:nowrap;background:#fff8e6;color:#5a4300;border-bottom:1px solid #e6d3a0;padding:6px 0;cursor:pointer}#tk .tkm{display:inline-block;direction:rtl;animation:tkm 60s linear infinite}#tk:hover .tkm{animation-play-state:paused}@keyframes tkm{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
 </style>
 </head>
@@ -480,7 +481,7 @@ function synList(A){return A.map(function(z){var i=S.syn.indexOf(z);return'<div 
 vSyn=function(){return'<div class="card"><h2>همزمانی جدید</h2>'+synForm()+'</div><div class="card"><h2>همه‌ی همزمانی‌ها</h2>'+synList(S.syn)+'</div>'};
 addSyn=function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("yt");if(!t)return;S.syn.unshift({id:"y"+Date.now(),d:dk(),t:t,x:g("yx"),w:g("yw"),lk:g("yl"),bl:g("ybl")});save();render()};
 var _va=vAtt;vAtt=function(){return _va()+'<div class="card"><h2>همزمانی‌ها</h2>'+synForm()+synList(S.syn.slice(0,60))+'</div>'};
-var VER=20,VDT="2026-12-02T11:26:28Z";
+var VER=21,VDT="2026-12-02T19:33:37Z";
 function verShow(){var e=document.getElementById("ver");if(!e)return;var d=new Date(VDT);e.textContent="نسخه "+nf(VER)+" · "+fa(d,{day:"numeric",month:"long",year:"numeric"})+"، ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
 function vzSet(k,f,v){var d=dy(dk(),1);d.vz=d.vz||{};var o=d.vz[k]=d.vz[k]||{done:false,m:0};if(f=="done")o.done=!!v;else{o.m=Math.max(0,+v||0);if(o.m>0)o.done=true}var s=((d.vz.am||{}).m||0)+((d.vz.pm||{}).m||0);d.t=d.t||{};if(s)d.t.visual=s;save();render()}
 function vzBox(d){var V=d.vz||{};return'<div class="st" style="display:block;border-inline-start:4px solid #8a4fc7;padding-inline-start:8px"><b>تجسم در دو نوبت (انجام دادنش لازم است)</b>'+[["am","تجسم صبح، بعد از بیدار شدن"],["pm","تجسم شب، قبل از خواب"]].map(function(p){var o=V[p[0]]||{};return'<div class="row"><label><input type="checkbox" style="width:22px;height:22px" '+(o.done?"checked ":"")+'onchange="vzSet(\''+p[0]+'\',\'done\',this.checked)"> '+p[1]+'</label><input type="number" inputmode="numeric" min="0" placeholder="دقیقه" style="width:84px" value="'+(o.m||"")+'" onchange="vzSet(\''+p[0]+'\',\'m\',this.value)" aria-label="دقیقه"></div>'}).join("")+'<div class="mut">جمع دقیقه‌های این دو نوبت خودکار در عدد بالای تجسم ثبت می‌شود.</div><button class="g" onclick="vzRem()">یادآوری روزانه برای این دو نوبت</button></div>'}
@@ -582,6 +583,10 @@ function tkToggle(){S.cfg.tk=S.cfg.tk===0?1:0;save();render()}
 function tkRender(){var e=document.getElementById("tk"),a=S.cfg.tk===0?[]:S.rules.slice();if(!e){if(!a.length||!document.body.insertBefore)return;e=document.createElement("div");e.id="tk";e.onclick=function(){go("q")};document.body.insertBefore(e,document.body.firstChild)}
  if(!a.length){e.style.display="none";return}var t=a.map(esc).join("   ✦   ");e.style.display="block";if(e.getAttribute("data-t")!=t){e.setAttribute("data-t",t);e.innerHTML='<div class="tkm" style="animation-duration:'+Math.max(40,Math.round(t.length/6))+'s">'+t+"</div>"}}
 var _render19=render;render=function(){_render19();tkRender()};
+function slEdit(){edit(S.cfg.slogan||"",function(v){S.cfg.slogan=v.trim();save();render()})}
+function slRender(){var e=document.getElementById("sl");if(!e){if(!document.body.insertBefore)return;e=document.createElement("div");e.id="sl";e.onclick=slEdit;document.body.insertBefore(e,document.body.firstChild)}
+ var t=S.cfg.slogan||"";e.className=t?"":"em";e.textContent=t?t:"شعارت را اینجا بنویس ✎"}
+var _render21=render;render=function(){_render21();slRender()};
 function atAdd(tag){var e=document.getElementById("atx"),n=document.getElementById("atn"),t=e?e.value.trim():"",tg=tag||(n?n.value.trim():"");if(!t||!tg)return;if(S.cfg.tags.indexOf(tg)<0)S.cfg.tags.push(tg);S.att.unshift({id:"a"+Date.now(),d:dk(),t:t,tags:[tg],g:ph});save();render()}
 function attCard(){var m={},n=0;S.att.forEach(function(x){if(x.d!=dk())return;(x.tags||[]).forEach(function(t){m[t]=(m[t]||0)+1;n++})});var r=Object.keys(m).map(function(t){return esc(t)+" "+nf(m[t])}).join("، ");
  return'<div class="card"><h2>دارم به چی توجه می‌کنم؟</h2><textarea id="atx" style="min-height:70px" placeholder="الان حواسم به چیست؟"></textarea><div class="seg" style="margin:8px 0"><button onclick="atAdd(\'توجه مثبت\')">به خواسته توجه کردم</button><button class="g" onclick="atAdd(\'توجه منفی\')">به ناخواسته توجه کردم</button></div><input id="atn" placeholder="یا نوع دیگر (مثلاً کار، خانواده)"><div style="height:6px"></div><button class="g" onclick="atAdd()">ثبت با این نوع</button><div class="mut" style="margin-top:8px">گزارش توجه امروز: '+(r||"هنوز چیزی ثبت نشده")+"</div></div>"}
