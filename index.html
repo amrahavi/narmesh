@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- نرمش ذهن · نسخه ۳۰ · ۱۴ آذر ۱۴۰۵ (2026-12-05) · ساعت ۱۶:۰۷ به وقت تهران (۱۲:۳۷ UTC) -->
+<!-- نرمش ذهن · نسخه ۳۱ · ۱۵ آذر ۱۴۰۵ (2026-12-06) · ساعت ۱۱:۳۰ به وقت تهران (۰۸:۰۰ UTC) -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -484,7 +484,7 @@ function synList(A){return A.map(function(z){var i=S.syn.indexOf(z);return'<div 
 vSyn=function(){return'<div class="card"><h2>همزمانی جدید</h2>'+synForm()+'</div><div class="card"><h2>همه‌ی همزمانی‌ها</h2>'+synList(S.syn)+'</div>'};
 addSyn=function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("yt");if(!t)return;S.syn.unshift({id:"y"+Date.now(),d:dk(),t:t,x:g("yx"),w:g("yw"),lk:g("yl"),bl:g("ybl")});save();render()};
 var _va=vAtt;vAtt=function(){return _va()+'<div class="card"><h2>همزمانی‌ها</h2>'+synForm()+synList(S.syn.slice(0,60))+'</div>'};
-var VER=30,VDT="2026-12-05T12:37:30Z";
+var VER=31,VDT="2026-12-06T08:00:00Z";
 function verShow(){var e=document.getElementById("ver");if(!e)return;var d=new Date(VDT);e.textContent="نسخه "+nf(VER)+" · "+fa(d,{day:"numeric",month:"long",year:"numeric"})+"، ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
 function vzSet(k,f,v){var d=dy(dk(),1);d.vz=d.vz||{};var o=d.vz[k]=d.vz[k]||{done:false,m:0};if(f=="done")o.done=!!v;else{o.m=Math.max(0,+v||0);if(o.m>0)o.done=true}var s=((d.vz.am||{}).m||0)+((d.vz.pm||{}).m||0);d.t=d.t||{};if(s)d.t.visual=s;save();render()}
 function vzBox(d){var V=d.vz||{};return'<div class="st" style="display:block;border-inline-start:4px solid #8a4fc7;padding-inline-start:8px"><b>تجسم در دو نوبت (انجام دادنش لازم است)</b>'+[["am","تجسم صبح، بعد از بیدار شدن"],["pm","تجسم شب، قبل از خواب"]].map(function(p){var o=V[p[0]]||{};return'<div class="row"><label><input type="checkbox" style="width:22px;height:22px" '+(o.done?"checked ":"")+'onchange="vzSet(\''+p[0]+'\',\'done\',this.checked)"> '+p[1]+'</label><input type="number" inputmode="numeric" min="0" placeholder="دقیقه" style="width:84px" value="'+(o.m||"")+'" onchange="vzSet(\''+p[0]+'\',\'m\',this.value)" aria-label="دقیقه"></div>'}).join("")+'<div class="mut">جمع دقیقه‌های این دو نوبت خودکار در عدد بالای تجسم ثبت می‌شود.</div><button class="g" onclick="vzRem()">یادآوری روزانه برای این دو نوبت</button></div>'}
@@ -1023,6 +1023,61 @@ function vPf(){var h='<div class="card"><h2>'+(pfe>=0?"ویرایش مورد":"�
   h+="</div>"});
  return h}
 var _vw18=vWish2;vWish2=function(){return'<button class="g" style="display:block;width:100%;margin:6px 0;text-align:right" onclick="go(\'p\')">اثبات قانون ('+nf(S.pf.length)+')</button>'+_vw18()};
+/* v31 اندازه‌های استاندارد، تیتر ستاره قطبی، توجه، دفتر بالا، تیک‌های جدید */
+var _st31=document.createElement("style");_st31.textContent="summary.stk{font-size:16px;font-weight:700;color:var(--ink);line-height:1.7}button{min-height:38px}input,textarea,select{font-size:16px}summary{cursor:pointer}table td,table th{white-space:nowrap}table td:first-child,table th:first-child{position:sticky;inset-inline-start:0;background:var(--card);z-index:1}";document.head.appendChild(_st31);
+TABS.splice(1,0,["w","خواسته‌ها"]);
+var _nrm31=nrm;nrm=function(){_nrm31();if(!S.cfg.v31){var T=S.cfg.tags,i=T.indexOf("باور منفی");if(T.indexOf("باور مثبت")<0){if(i>=0)T.splice(i+1,0,"باور مثبت");else T.push("باور مثبت")}if(T.indexOf("پاداش")<0)T.push("پاداش");S.cfg.v31=1}};
+PT.push("باور مثبت");
+var _nbRoute31=nbRoute;nbRoute=function(a,rel){_nbRoute31(a,rel);if((a.tags||[]).indexOf("پاداش")>=0){S.rwd.unshift({id:"r"+Date.now()+Math.floor(Math.random()*999),d:a.d,k:"done",dd:a.d,t:a.t.split("\n")[0].slice(0,70),res:"",ty:"",r:a.t,x:"",tg:[]})}};
+/* ستاره قطبی: تیک سبز برای شده، درصد برای نصفه، بدون علامت برای نشده */
+nsLabel=function(r){var s=nsStat(r);return s=="y"?"✅":s=="p"?nf(+r.pct||0)+"٪":""};
+var _nsRow31=nsRow;nsRow=function(r){return _nsRow31(r).replace('<span class="mut">شد ✓</span>','<span>✅</span>').replace('<span class="mut">نشد</span>','').replace('<span class="mut">باز</span>','')};
+var _rb31=reqBox;reqBox=function(){return _rb31().split(" — </div>").join("</div>")};
+vNs=function(){var P=perKeys(),ks=P.ks,R=S.ns.filter(function(r){return ks.indexOf(r.d)>=0}),
+ h='<div class="card"><h2>ستاره قطبی</h2>'+perBar()+nsBody(ks)+"</div>"+nsCard();
+ h+='<div class="card"><div class="mut">نمایش</div><div class="seg" style="flex-wrap:wrap;margin:4px 0 8px">'+[["w","بر اساس خواسته"],["d","بر اساس روز"]].map(function(b){return'<button class="'+(nsView==b[0]?"":"g")+'" onclick="nsView=\''+b[0]+'\';render()">'+b[1]+"</button>"}).join("")+'</div><div class="mut">وضعیت</div><div class="seg" style="flex-wrap:wrap;margin-top:4px">'+[["","همه"],["y","شد"],["p","نصفه"],["n","نشد"],["o","باز"]].map(function(b){return'<button class="'+(nsFlt==b[0]?"":"g")+'" onclick="nsFlt=\''+b[0]+'\';render()">'+b[1]+"</button>"}).join("")+"</div></div>";
+ var F=R.filter(function(r){return!nsFlt||nsStat(r)==nsFlt});
+ if(!F.length)return h+'<div class="card"><p class="mut">در این بازه و با این فیلتر خواسته‌ای نیست.</p></div>';
+ var G={},keys=[];F.forEach(function(r){var k=nsView=="w"?r.t:r.d;if(!G[k]){G[k]=[];keys.push(k)}G[k].push(r)});if(nsView=="d")keys.sort(function(a,b){return a<b?1:-1});
+ keys.forEach(function(k){var L=G[k].slice().sort(function(a,b){return a.d<b.d?1:-1}),last=L[0],top,sm;
+  if(nsView=="w"){var s=nsStat(last),af=nsAvgFa(L),nb=S.bel.filter(function(b){return L.some(function(r){return r.id==b.r})}).length,nt=L.filter(function(r){return(r.x||"").trim()}).map(function(r){return r.x.trim()})[0]||"";
+   top=(s=="y"?"✅ ":"")+esc(k)+(s=="p"?' <span class="pill">'+nf(+last.pct||0)+"٪</span>":"");
+   sm=nf(L.length)+" روز"+(af?" · ایمان "+nf(af)+"٪":"")+(nb?" · "+nf(nb)+" باور":"")+(nt?" · "+esc(nt.slice(0,90)):"")}
+  else{var c={y:0,p:0,n:0,o:0};L.forEach(function(r){c[nsStat(r)]++});top=wkDt(k);sm=nf(L.length)+" خواسته · "+nf(c.y)+" ✅ · "+nf(c.p)+" نصفه"}
+  h+='<details class="card ac" data-k="'+esc(k)+'"'+(nsGO[k]?" open":"")+' ontoggle="nsGO[this.dataset.k]=this.open"><summary class="stk">'+top+'<div class="mut" style="font-weight:400;font-size:13px">'+sm+"</div></summary>"
+  +(nsView=="w"?'<div class="mut" style="margin:6px 0">روند درصد: '+L.slice().reverse().map(function(r){return wkDt(r.d)+" "+nf(+r.pct||0)+"٪"}).join(" ← ")+"</div>":"")
+  +L.map(function(r){return(nsView=="w"?'<div class="mut" style="margin-top:6px">'+wkDt(r.d)+"</div>":"")+nsRow(r)}).join("")+"</details>"});
+ return h};
+/* دارم به چی توجه می‌کنم؟ با ذخیره، ویرایش و تیک نوع */
+var atE="",atO=false;DRP.push("atk_");
+function atTicks(p,sel){var T=S.cfg.tags.slice();(sel||[]).forEach(function(t){if(T.indexOf(t)<0)T.push(t)});return'<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0">'+T.map(function(t,i){return'<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" class="'+p+'" id="'+p+'_'+i+'" value="'+esc(t)+'" style="width:auto"'+((sel||[]).indexOf(t)>=0?" checked":"")+'> '+esc(t)+"</label>"}).join("")+"</div>"}
+function atPick(c,n){var tg=[];document.querySelectorAll("."+c).forEach(function(e){if(e.checked)tg.push(e.value)});var e=document.getElementById(n),v=e?e.value.trim().replace(/[،,]+$/,""):"";if(v){if(S.cfg.tags.indexOf(v)<0)S.cfg.tags.push(v);if(tg.indexOf(v)<0)tg.push(v)}return tg}
+atAdd=function(tag,nx){var e=document.getElementById("atx"),t=e?e.value.trim():"";if(!t)return;var tg=atPick("atk","atn");if(tag&&tg.indexOf(tag)<0)tg.push(tag);if(!tg.length){tg=["یادداشت"];if(S.cfg.tags.indexOf("یادداشت")<0)S.cfg.tags.push("یادداشت")}
+ var a={id:"a"+Date.now(),d:dk(),t:t,tags:tg,g:ph,at:1};S.att.unshift(a);nbRoute(a,"");drClr(["atx","atn","atk_"]);atO=!!nx;if(nx)belFocus="atx";save();render()};
+function atEdit(id){atE=id;atO=true;render();var e=document.getElementById("aet");if(e&&e.scrollIntoView){e.scrollIntoView({block:"center"});e.focus()}}
+function atUpd(){var x=S.att.filter(function(a){return a.id==atE})[0];if(!x){atE="";render();return}var e=document.getElementById("aet"),t=e?e.value.trim():"";if(!t)return;var tg=atPick("aek","aen");if(!tg.length){tg=["یادداشت"];if(S.cfg.tags.indexOf("یادداشت")<0)S.cfg.tags.push("یادداشت")}x.t=t;x.tags=tg;atE="";save();render()}
+function atCancel(){atE="";render()}
+attCard=function(){var x=atE?S.att.filter(function(a){return a.id==atE})[0]:null;if(atE&&!x)atE="";
+ var L=S.att.filter(function(a){return a.d==dk()&&(a.at||(a.tags||[]).some(function(t){return t=="توجه مثبت"||t=="توجه منفی"}))}),m={};
+ L.forEach(function(a){(a.tags||[]).forEach(function(t){m[t]=(m[t]||0)+1})});var r=Object.keys(m).map(function(t){return esc(t)+" "+nf(m[t])}).join("، ");
+ var h='<details class="card ac"'+(x||atO?" open":"")+' ontoggle="atO=this.open"><summary style="font-weight:700">دارم به چی توجه می‌کنم؟ <span class="mut">('+nf(L.length)+")</span></summary>";
+ if(x)h+='<textarea id="aet" style="min-height:80px;margin-top:8px">'+esc(x.t)+"</textarea>"+atTicks("aek",x.tags)+'<input id="aen" placeholder="نوع جدید (اختیاری)"><div class="seg" style="margin-top:8px"><button onclick="atUpd()">ذخیره</button><button class="g" onclick="atCancel()">انصراف</button></div>';
+ else h+='<textarea id="atx" style="min-height:80px;margin-top:8px" placeholder="الان حواسم به چیست؟"></textarea><div class="seg" style="margin:8px 0"><button onclick="atAdd(\'توجه مثبت\',1)">به خواسته توجه کردم</button><button class="g" onclick="atAdd(\'توجه منفی\',1)">به ناخواسته توجه کردم</button></div><div class="mut">یا نوع را خودت تیک بزن:</div>'+atTicks("atk",[])+'<input id="atn" placeholder="نوع جدید (اختیاری)"><div class="seg" style="margin-top:8px"><button onclick="atAdd()">ذخیره</button><button class="g" onclick="atAdd(\'\',1)">ذخیره و بعدی</button></div>';
+ h+='<div class="mut" style="margin-top:8px">گزارش توجه امروز: '+(r||"هنوز چیزی ثبت نشده")+"</div>"+L.map(function(a){return'<div class="st" style="display:block"><div>'+(a.tags||[]).map(function(t){return'<span class="pill '+(PT.indexOf(t)>=0?"tp":NT.indexOf(t)>=0?"tn":"")+'">'+esc(t)+"</span>"}).join(" ")+'</div><div style="white-space:pre-wrap;margin:4px 0">'+esc(a.t)+'</div><div class="seg"><button class="g" onclick="atEdit(\''+a.id+'\')">ویرایش</button><button class="d" onclick="itDel(\'att\',\''+a.id+'\')">حذف</button></div></div>'}).join("");
+ return h+"</details>"};
+/* دفتر یادداشت: تیک نوع‌ها همیشه دیده شود */
+nbOpen=true;
+var _nbCard31=nbCard;nbCard=function(all){var h=_nbCard31(all),mk='<div class="mut" style="margin:6px 0">نوع نوشته (هر چندتا که لازم است تیک بزن)</div>',s=h.indexOf(mk),e=h.indexOf('<input id="nbn"',s);
+ if(s>=0&&e>s){var blk=h.slice(s,e);h=h.slice(0,s)+h.slice(e);var at='</textarea><div class="seg" style="margin:8px 0"><button onclick="nbSave()">',i=h.indexOf(at);if(i>=0)h=h.slice(0,i+11)+blk+h.slice(i+11)}
+ return h.replace("دفتر — بنویس","دفتر یادداشت")};
+/* تمرین‌های روزانه جمع‌شونده */
+var _prCard31=prCard;prCard=function(){var h=_prCard31(),a='<div class="card"><h2>تمرین‌های روزانه</h2>';if(h.indexOf(a)!=0)return h;return'<details class="card ac"><summary style="font-weight:700">تمرین‌های روزانه</summary>'+h.slice(a.length,-6)+"</details>"};
+/* صفحه‌ی اول: دفتر بالا، بقیه جمع‌شده */
+vToday=function(){var d=dy(dk())||{t:{},s:{},sg:"",te:"",n:""},h='<div class="dn"><button class="g" onclick="sh(-1)">روز قبل</button><b>'+fa(cur)+'</b><button class="g" onclick="sh(1)">روز بعد</button></div>';
+ if(S.aff.length)h+='<div class="card"><b>'+esc(S.aff[cur.getDate()%S.aff.length])+"</b></div>";
+ h+=nbCard(false)+attCard()+bkNudge()+reqBox()+nsCard()+vFreq()+prCard()+vProof()+vOthDay();
+ if(S.ind.length){h+='<div class="card"><h2>نتایج امروز</h2>';S.ind.forEach(function(x){h+='<div class="row"><label for="i_'+x.id+'">'+esc(x.name)+' <span class="mut">('+esc(x.unit)+')</span></label>'+hp("مقدار «"+x.name+"» امروز ("+x.unit+"). فقط عدد بنویس.")+'<input id="i_'+x.id+'" type="number" step="any" inputmode="decimal" value="'+((d.i||{})[x.id]||"")+'" onchange="setI(\''+x.id+'\',this.value)" style="width:120px"></div>'});h+="</div>"}
+ return h+oldNotes(d)};
 nrm();
 
 sched();render();
