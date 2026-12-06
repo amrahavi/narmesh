@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- نرمش ذهن · نسخه ۲۸ · ۱۴ آذر ۱۴۰۵ (2026-12-05) · ساعت ۰۶:۳۵ به وقت تهران (۰۳:۰۵ UTC) -->
+<!-- نرمش ذهن · نسخه ۳۰ · ۱۴ آذر ۱۴۰۵ (2026-12-05) · ساعت ۱۶:۰۷ به وقت تهران (۱۲:۳۷ UTC) -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -13,7 +13,7 @@
 :root[data-theme="dark"]{--bg:#0e1a18;--card:#16292a;--ink:#e6f2ef;--mut:#8fa8a3;--acc:#4cc2ae;--gold:#e0b34f;--line:#27403f;--inp:#112220;color-scheme:dark}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Vazirmatn,Tahoma,sans-serif;padding-bottom:78px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Vazirmatn,Tahoma,sans-serif;padding-bottom:240px}
 header{padding:18px 16px 4px;max-width:640px;margin:auto}
 h1{margin:0;font-size:22px;font-weight:800}
 #sub{color:var(--mut);font-size:13px}
@@ -484,7 +484,7 @@ function synList(A){return A.map(function(z){var i=S.syn.indexOf(z);return'<div 
 vSyn=function(){return'<div class="card"><h2>همزمانی جدید</h2>'+synForm()+'</div><div class="card"><h2>همه‌ی همزمانی‌ها</h2>'+synList(S.syn)+'</div>'};
 addSyn=function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("yt");if(!t)return;S.syn.unshift({id:"y"+Date.now(),d:dk(),t:t,x:g("yx"),w:g("yw"),lk:g("yl"),bl:g("ybl")});save();render()};
 var _va=vAtt;vAtt=function(){return _va()+'<div class="card"><h2>همزمانی‌ها</h2>'+synForm()+synList(S.syn.slice(0,60))+'</div>'};
-var VER=28,VDT="2026-12-05T03:05:26Z";
+var VER=30,VDT="2026-12-05T12:37:30Z";
 function verShow(){var e=document.getElementById("ver");if(!e)return;var d=new Date(VDT);e.textContent="نسخه "+nf(VER)+" · "+fa(d,{day:"numeric",month:"long",year:"numeric"})+"، ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
 function vzSet(k,f,v){var d=dy(dk(),1);d.vz=d.vz||{};var o=d.vz[k]=d.vz[k]||{done:false,m:0};if(f=="done")o.done=!!v;else{o.m=Math.max(0,+v||0);if(o.m>0)o.done=true}var s=((d.vz.am||{}).m||0)+((d.vz.pm||{}).m||0);d.t=d.t||{};if(s)d.t.visual=s;save();render()}
 function vzBox(d){var V=d.vz||{};return'<div class="st" style="display:block;border-inline-start:4px solid #8a4fc7;padding-inline-start:8px"><b>تجسم در دو نوبت (انجام دادنش لازم است)</b>'+[["am","تجسم صبح، بعد از بیدار شدن"],["pm","تجسم شب، قبل از خواب"]].map(function(p){var o=V[p[0]]||{};return'<div class="row"><label><input type="checkbox" style="width:22px;height:22px" '+(o.done?"checked ":"")+'onchange="vzSet(\''+p[0]+'\',\'done\',this.checked)"> '+p[1]+'</label><input type="number" inputmode="numeric" min="0" placeholder="دقیقه" style="width:84px" value="'+(o.m||"")+'" onchange="vzSet(\''+p[0]+'\',\'m\',this.value)" aria-label="دقیقه"></div>'}).join("")+'<div class="mut">جمع دقیقه‌های این دو نوبت خودکار در عدد بالای تجسم ثبت می‌شود.</div><button class="g" onclick="vzRem()">یادآوری روزانه برای این دو نوبت</button></div>'}
@@ -607,7 +607,7 @@ var _nbRoute19=nbRoute;nbRoute=function(a,rel){_nbRoute19(a,rel);var tg=a.tags||
 var _vToday19=vToday;vToday=function(){var o=_vToday19(),d=dy(dk())||{t:{},s:{},sg:"",te:"",n:""},h='<div class="dn"><button class="g" onclick="sh(-1)">روز قبل</button><b>'+fa(cur)+'</b><button class="g" onclick="sh(1)">روز بعد</button></div>';
  if(S.aff.length)h+='<div class="card"><b>'+esc(S.aff[cur.getDate()%S.aff.length])+"</b></div>";
  h+=bkNudge()+reqBox()+vProof()+nsCard()+prCard()+vFreq()+vOthDay()+attCard()+nbCard(false);var j=o.indexOf('<div class="card"><h2>نتایج امروز</h2>');h+=j>=0?o.slice(j):oldNotes(d);return h};
-function negReport(){var P=perKeys(),ks=P.ks,B=S.att.filter(function(a){return ks.indexOf(a.d)>=0&&(a.neg||(a.tags||[]).indexOf("منفی")>=0)}).map(function(a){return a.neg||a.t}),bad={},tot=0;
+function negReport(){var P=perKeys(),ks=P.ks,B=S.att.filter(function(a){return ks.indexOf(a.d)>=0&&(a.neg||hasNeg(a))}).map(function(a){return a.neg||a.t}),bad={},tot=0;
  ks.forEach(function(k){var d=S.days[k];if(d)(d.fe||[]).forEach(function(e){if(e.p==-1){var n=e.n||1,nm=e.t||(S.scores.filter(function(s){return s.id==e.f})[0]||{}).name||"حال بد";tot+=n;bad[nm]=(bad[nm]||0)+n}})});
  var h='<div class="card"><h2>باورهای منفی و حال بد</h2>';if(!B.length&&!tot)return h+'<p class="mut">در این دوره موردی ثبت نشده.</p></div>';
  if(B.length)h+='<div class="st"><span class="n">باورهای منفی نوشته‌شده: '+nf(B.length)+"</span></div>"+B.slice(0,8).map(function(b){return'<div class="mut" style="white-space:pre-wrap">• '+esc(b.slice(0,120))+"</div>"}).join("");
@@ -687,7 +687,7 @@ function mTot(o){var s=0;Object.keys(o).forEach(function(k){s+=o[k]});return s}
 function stDay(k){var d=S.days[k]||{},t=d.t||{},A=S.att.filter(function(a){return a.d==k}),N=S.ns.filter(function(r){return r.d==k}),tg=function(g){return A.filter(function(a){return(a.tags||[]).indexOf(g)>=0}).length},nv=0,nsg=0,fg=0,fb=0,au=0,o={};
  N.forEach(function(r){var c=r.c||{};nv+=(c.vz&&c.vz.n)||0;if(c.sg&&c.sg.on)nsg++});(d.fe||[]).forEach(function(e){var n=e.n||1;if(e.p==1)fg+=n;else if(e.p==-1)fb+=n});(d.aul||[]).forEach(function(a){au+=+a.m||0});
  o.vz={"تمرین/دفتر":t.visual||0,"ستاره قطبی":nv};o.md={"تمرین/دفتر":t.meditate||0};o.cm={"تمرین/دفتر":t.comments||0};o.sg={"شمارنده":t.signs||0,"دفتر":tg("نشانه"),"ستاره قطبی":nsg};o.gr={"شمارنده":t.gratitude||0,"دفتر":tg("داشته‌ها")};o.au={"فایل صوتی":au};o.df={"دفتر":A.length};o.ns={"ستاره قطبی":N.length};
- o.nsy={"ستاره قطبی":N.filter(function(r){return nsStat(r)=="y"}).length};o.bn={"دفتر":A.filter(function(a){return a.neg||(a.tags||[]).indexOf("منفی")>=0}).length,"ستاره قطبی":N.filter(function(r){return r.b0&&r.b0.v=="-"}).length};o.gf={"احساس":fg};o.gb={"احساس":fb};return o}
+ o.nsy={"ستاره قطبی":N.filter(function(r){return nsStat(r)=="y"}).length};o.bn={"دفتر":A.filter(function(a){return a.neg||hasNeg(a)}).length,"ستاره قطبی":N.filter(function(r){return r.b0&&r.b0.v=="-"}).length};o.gf={"احساس":fg};o.gb={"احساس":fb};return o}
 function stTable(ks){var D=ks.map(function(k){return{k:k,o:stDay(k)}}),T={},td='padding:4px 6px;text-align:center;border-bottom:1px solid var(--line)';
  METS.forEach(function(m){T[m[0]]={s:{},t:0};D.forEach(function(x){var v=x.o[m[0]];Object.keys(v).forEach(function(n){T[m[0]].s[n]=(T[m[0]].s[n]||0)+v[n];T[m[0]].t+=v[n]})})});
  var h='<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:13px;width:100%"><tr><th style="'+td+'">روز</th>'+METS.map(function(m){return'<th style="'+td+'">'+m[1]+"</th>"}).join("")+"</tr><tr style=\"font-weight:700\"><td style=\""+td+'">جمع</td>'+METS.map(function(m){return'<td style="'+td+'">'+nf(T[m[0]].t)+"</td>"}).join("")+"</tr>";
@@ -722,7 +722,7 @@ reqBox=function(){var T=dk(),ks=[],d=new Date(T+"T12:00:00"),i;for(i=0;i<7;i++){
  var D=[],N=[];S.tasks.forEach(function(t){var c=ks.filter(function(k){return prDk(t,k)}).length,l=esc(t.name)+' <span class="mut">— '+nf(c)+" از "+nf(7)+" روز اخیر</span>";(prDk(t,T)?D:N).push(l)});
  var R=S.ns.filter(function(r){return r.d==T}),st={y:0,p:0,n:0,o:0};R.forEach(function(r){st[nsStat(r)]++});var o=stDay(T),bn=mTot(o.bn),gf=mTot(o.gf),gb=mTot(o.gb);
  var tl="امروز: تمرین "+nf(D.length)+"/"+nf(S.tasks.length)+" · ستاره "+nf(st.y)+" شد، "+nf(st.p)+" نصفه، "+nf(st.o+st.n)+" باز · باور منفی "+nf(bn)+" · حال خوب "+nf(gf)+" / بد "+nf(gb);
- var B=S.att.filter(function(a){return a.d==T&&(a.neg||(a.tags||[]).indexOf("منفی")>=0)}).map(function(a){return a.neg||a.t}).concat(R.filter(function(r){return r.b0&&r.b0.v=="-"}).map(function(r){return r.t+" — "+(r.b0.x||"")}));
+ var B=S.att.filter(function(a){return a.d==T&&(a.neg||hasNeg(a))}).map(function(a){return a.neg||a.t}).concat(R.filter(function(r){return r.b0&&r.b0.v=="-"}).map(function(r){return r.t+" — "+(r.b0.x||"")}));
  return'<details class="card" style="border-color:'+(N.length?"#c0853a":"#2e9e5b")+'"><summary style="font-weight:700;font-size:14px;line-height:1.8">'+tl+"</summary>"
  +(D.length?'<div class="mut" style="margin-top:6px">امروز انجام شد</div>'+D.map(function(x){return"<div>✓ "+x+"</div>"}).join(""):"")+(N.length?'<div class="mut" style="margin-top:6px">امروز انجام نشد</div>'+N.map(function(x){return"<div>☐ "+x+"</div>"}).join(""):'<div style="margin-top:6px">✓ همه‌ی کارهای امروز انجام شد</div>')
  +(R.length?'<div class="mut" style="margin-top:6px">ستاره قطبی امروز</div>'+R.map(function(r){var s=nsStat(r);return"<div>• "+esc(r.t)+" — "+{y:"شد",p:"نصفه "+nf(r.pct)+"٪",n:"نشد",o:"باز"}[s]+"</div>"}).join(""):"")
@@ -730,7 +730,7 @@ reqBox=function(){var T=dk(),ks=[],d=new Date(T+"T12:00:00"),i;for(i=0;i<7;i++){
  +'<details style="margin-top:8px"><summary class="mut">جدول ۷ روز اخیر</summary>'+stTable(ks)+"</details></details>"};
 /* باورهای سست و نمونه‌های شده */
 function wkData(){var B=[],E=[];S.ns.forEach(function(r){if(r.b0&&r.b0.v=="-")B.push({d:r.d,t:r.t,x:r.b0.x||"",p:(r.bp&&r.bp.s)||""});if(nsStat(r)=="y")E.push({d:r.d,t:r.t});if(r.ex&&r.ex.x)E.push({d:r.d,t:r.ex.x})});
- S.att.forEach(function(a){if(a.neg||(a.tags||[]).indexOf("منفی")>=0)B.push({d:a.d,t:a.neg||a.t,x:"",p:""})});S.wish.forEach(function(w){if(w.done)E.push({d:String(w.doneAt||"").slice(0,10),t:w.title})});S.pf.forEach(function(p){if(p.k=="w")E.push({d:p.d,t:p.t})});return{B:B,E:E}}
+ S.att.forEach(function(a){if(a.neg||hasNeg(a))B.push({d:a.d,t:a.neg||a.t,x:"",p:""})});S.wish.forEach(function(w){if(w.done)E.push({d:String(w.doneAt||"").slice(0,10),t:w.title})});S.pf.forEach(function(p){if(p.k=="w")E.push({d:p.d,t:p.t})});return{B:B,E:E}}
 function wkDt(d){try{return d?fa(new Date(d+"T12:00:00"),{day:"numeric",month:"long"}):""}catch(e){return""}}
 function wkReport(){var W=wkData();if(!W.B.length&&!W.E.length)return"";
  return'<div class="card"><h2>باورهای سست و نمونه‌های شده‌ها</h2><div class="mut">باور منفی ثبت‌شده: '+nf(W.B.length)+" · نمونه‌ی شده: "+nf(W.E.length)+"</div>"
@@ -909,7 +909,7 @@ function vVal(){var P=perKeys(),h='<div class="card"><h2>حس ارزشمندی</
  +'<div class="mut" style="margin-top:6px">نتیجه: <select id="rwy_n"><option value="">—</option><option>نتیجه گرفتم</option><option>نگرفتم</option></select> نوع: <select id="rwk_n"><option value="">—</option><option>تحسین</option><option>پاداش</option><option>جایزه</option><option>آغوش</option><option>حرکت مثبت</option></select></div>'+ta("rwr","چه پاداشی به خودم می‌دهم؟",60)
  +'<div class="mut" style="margin-top:6px">پیشنهاد (روی یکی بزن تا پر شود)</div><div style="display:flex;flex-direction:column;gap:6px">'+rwPick().map(function(t){return'<button class="g" style="white-space:normal;text-align:right" onclick="rwFill(this.textContent)">'+esc(t)+"</button>"}).join("")+'<button class="g" onclick="rwSeed++;render()">پیشنهاد دیگر</button></div>'
  +'<div class="seg" style="margin:8px 0"><button onclick="rwAdd(\'plan\')">ثبت: قرار است بدهم</button><button class="g" onclick="rwAdd(\'done\')">ثبت: دادم ✓</button></div>'
- +'<details class="ac"><summary class="mut">ایده‌های پاداش من ('+nf(S.ri.length)+')</summary>'+S.ri.map(function(t,i){return'<div class="st"><span class="n">'+esc(t)+'</span><button class="d" onclick="riDel('+i+')">×</button></div>'}).join("")+ta("rwi","یک ایده‌ی پاداش اضافه کن",40)+'<button class="g" onclick="riAdd()">افزودن ایده</button></details>'
+ +'<details class="ac"><summary class="mut">ایده‌های پاداش من ('+nf(S.ri.length)+')</summary>'+S.ri.map(function(t,i){return'<div class="st"><span class="n">'+esc(t)+'</span><button class="g" onclick="riEd('+i+')">✎</button><button class="d" onclick="riDel('+i+')">×</button></div>'}).join("")+ta("rwi","یک ایده‌ی پاداش اضافه کن",40)+'<button class="g" onclick="riAdd()">افزودن ایده</button></details>'
  +S.rwd.slice().sort(function(a,b){return(a.k=="done")-(b.k=="done")||(a.d<b.d?1:-1)}).slice(0,itLim.rwd).map(function(x){return it("rwd",x)}).join("")+(S.rwd.length>itLim.rwd?'<button class="g" onclick="itLim.rwd+=30;render()">نمایش بیشتر</button>':"")+"</details>";return h}
 function rwNudge(){var T=dk(),A=S.tasks.filter(function(t){return prDk(t,T)}).length+S.ns.filter(function(r){return r.d==T&&nsStat(r)=="y"}).length,pl=S.rwd.filter(function(x){return x.k!="done"}).length,has=S.rwd.some(function(x){return(x.dd||x.d)==T});if(!A&&!pl)return"";
  return'<div class="card" style="border-color:#b8892a;cursor:pointer" onclick="go(\'v\')">🎁 '+(A&&!has?"امروز "+nf(A)+" کار انجام دادی؛ چه پاداشی به خودت می‌دهی؟":"")+(pl?(A&&!has?" · ":"")+nf(pl)+" پاداش منتظر توست":"")+" ←</div>"}
@@ -938,9 +938,70 @@ var _vNs28=vNs;vNs=function(){return _vNs28().split('<summary style="font-weight
 var _vBel28=vBel;vBel=function(){return _vBel28().split('<summary style="font-weight:700">').join('<summary class="stk" style="font-weight:700">')};
 var _vWish28=vWish2;vWish2=function(){var h=_vWish28();if(we<0||!S.wish[we])return h;var i=h.indexOf('<div class="card"><h2>خواسته‌های من');if(!S.wish[we].id)S.wish[we].id="w"+Date.now();var ex='<div class="card"><h2>برچسب‌ها</h2>'+itTags("wish",S.wish[we])+"</div>";return i<0?h+ex:h.slice(0,i)+ex+h.slice(i)};
 var _vRes28=vRes;vRes=function(){var P=perKeys();return _vRes28()+'<div class="card"><h2>حس ارزشمندی</h2>'+valBody(P.ks)+"</div>"};
+/* v29 فرکانس تشویقی و جمع، نشانه‌های مهم/تکرارشونده/مانع، غلط‌گیر، دیده‌ماندن نوشتن */
+var FLG=[["مهم","⭐"],["تکرارشونده","♻️"],["مانع اصلی","🚧"]],frRem=false,frO={},rbRem=false,rbO=false;
+function hasNeg(a){var t=a.tags||[];return t.indexOf("منفی")>=0||t.indexOf("باور منفی")>=0}
+var _nrm29=nrm;nrm=function(){_nrm29();if(!S.cfg.v29){["مهم","تکرارشونده","مانع اصلی","باور منفی"].forEach(function(t){if(S.cfg.tags.indexOf(t)<0)S.cfg.tags.push(t)});S.cfg.v29=1}};
+NT.push("باور منفی");
+function itFlags(k,x){var tg=x[lf(k)]||[],q="'"+k+"','"+x.id+"'";return'<div class="mut" style="margin-top:6px">مشخصه‌ها</div><div style="display:flex;flex-wrap:wrap;gap:6px 14px">'+FLG.map(function(f){return'<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" style="width:auto" value="'+f[0]+'"'+(tg.indexOf(f[0])>=0?" checked":"")+' onchange="itTag('+q+',this.value,this.checked)"> '+f[1]+" "+f[0]+"</label>"}).join("")+"</div>"}
+var _itTags29=itTags;itTags=function(k,x){return itFlags(k,x)+_itTags29(k,x)};
+var _itHead29=itHead;itHead=function(k,x){var h=_itHead29(k,x),tg=x[lf(k)]||[],ic=FLG.filter(function(f){return tg.indexOf(f[0])>=0}).map(function(f){return f[1]}).join("");return ic?h.replace("<b>","<b>"+ic+" "):h};
+var _vAll29=vAll;vAll=function(){var h=_vAll29(),c={};FLG.forEach(function(f){c[f[0]]=0});["att","pf","suc","rwd","bel","ns","wish"].forEach(function(k){itArr(k).forEach(function(x){FLG.forEach(function(f){if((x[lf(k)]||[]).indexOf(f[0])>=0)c[f[0]]++})})});
+ return h.replace('<div class="mut" style="margin-top:8px">','<div class="seg" style="flex-wrap:wrap;margin-top:8px">'+FLG.map(function(f){return'<button class="'+(zT==f[0]?"":"g")+'" onclick="zT=\''+(zT==f[0]?"":f[0])+'\';itLim.all=50;render()">'+f[1]+" "+f[0]+" ("+nf(c[f[0]])+")</button>"}).join("")+'</div><div class="mut" style="margin-top:8px">')};
+/* فرکانس امروز: تشویق، جمع‌شونده، «کارهای مانده» فقط با دکمه */
+vFreq=function(){var B=plan(),need=B.length*3,got=0;B.forEach(function(x){for(var p=1;p<4;p++)if(pdone(x,p))got++});var pc=function(p){return B.filter(function(x){return pdone(x,p)}).length},left=need-got,todo=B.filter(function(x){return!pdone(x,ph)}),
+ sm=need&&got>=need?"سهمیه‌ی امروز کامل است 🎉":"آفرین! تا الان "+nf(got)+" ارسال فرکانس انجام دادی";
+ var h='<details class="card ac" style="border-color:var(--acc)"'+(frO.card?" open":"")+' ontoggle="frO.card=this.open"><summary style="font-weight:700;font-size:14px;line-height:1.8">فرکانس امروز: '+sm+'</summary><div class="seg" style="margin-top:8px">'+[1,2,3].map(function(p){return'<button class="'+(ph==p?"":"g")+'" onclick="ph='+p+';frO.card=true;render()">'+PHN[p]+" "+nf(pc(p))+"/"+nf(B.length)+"</button>"}).join("")+'</div><input id="rpn" style="margin-top:8px" placeholder="گزارش کوتاه برای ارسال بعدی (اختیاری)">';
+ if(!B.length)h+='<p class="mut">اول در دفتر پایین، نوع «خواسته» را تیک بزن.</p>';
+ B.forEach(function(x){h+='<details class="ac" style="margin-top:6px"'+(frO[x.id]?" open":"")+' ontoggle="frO[\''+x.id+'\']=this.open"><summary>'+(pdone(x,ph)?"✓ ":"")+"<b>"+esc(x.title)+'</b></summary><div class="seg" style="margin-top:6px">'+Object.keys(SEND).map(function(k){return'<button class="g" style="padding:6px 4px;font-size:13px" onclick="addSend(\''+x.id+"','"+k+'\')">'+SEND[k]+"</button>"}).join("")+'<button class="g" style="padding:6px 4px;font-size:13px" onclick="addSig(\''+x.id+'\')">نشانه دیدم '+nf(x.sig.filter(function(s){return s.d==dk()}).length)+"</button></div></details>"});
+ return h+'<div class="seg" style="margin-top:8px"><button class="g" onclick="frRem=!frRem;frO.card=true;render()">'+(frRem?"پنهان کردن کارهای مانده":"کارهای مانده را نشانم بده")+"</button></div>"+(frRem?'<div class="mut" style="margin-top:6px">'+(left>0?nf(left)+" ارسال مانده؛ برای "+PHN[ph]+": "+(todo.length?todo.map(function(x){return esc(x.title)}).join("، "):"همه انجام شد ✓"):"همه‌ی ارسال‌های امروز انجام شد ✓")+"</div>":"")+"</details>"};
+var _reqBox29=reqBox;reqBox=function(){var h=_reqBox29(),T=dk(),N=S.tasks.filter(function(t){return!prDk(t,T)}).map(function(t){return esc(t.name)});
+ h=h.replace('<details class="card" style="border-color:#2e9e5b">','<details class="card ac" style="border-color:#2e9e5b"'+(rbO?" open":"")+' ontoggle="rbO=this.open">');
+ return h.replace('<details style="margin-top:8px"><summary class="mut">جدول ۷ روز اخیر','<div class="seg" style="margin-top:8px"><button class="g" onclick="rbRem=!rbRem;rbO=true;render()">'+(rbRem?"پنهان کردن کارهای مانده":"کارهای مانده را نشانم بده")+"</button></div>"+(rbRem?'<div class="mut" style="margin-top:6px">'+(N.length?"هنوز فرصت داری: "+N.join("، "):"همه‌ی تمرین‌های امروز انجام شد ✓")+"</div>":"")+'<details style="margin-top:8px"><summary class="mut">جدول ۷ روز اخیر')};
+/* غلط‌گیر: خط قرمز مرورگر + اصلاح ملایم موقع تایپ؛ با کلید خاموش */
+var SPV="خوام|خوای|خواد|خواین|خوان|خواهم|کنم|کنی|کنه|کنیم|کنین|کنن|کند|شه|شود|شن|رم|ری|ره|ریم|رن|روم|تونم|تونی|تونه|تونیم|تونن|توانم|دونم|دونی|دونه|دانم|گم|گی|گه|گیم|گن|دم|دی|ده|دیم|دن|بینم|بینی|بینه|گیرم|گیری|گیره|خورم|خوری|خوره|ذارم|ذاری|ذاره|خرم|خری|خره|نویسم|نویسی|نویسه|مونم|مونه|مونی|رسه|رسم|رسی|افته|اومد|آمد|آید|خونم|خونی|خونه|فهمم|فهمی|فهمه|شناسم|شناسی|شناسه|پرسم|ترسم|ترسه|کشم|کشی|کشه",SPR=new RegExp("(^|[\\s(«\"'])(ن?می)(?=("+SPV+")(?![\\u0621-\\u06CC]))","g");
+function spFix(v){return v.replace(/ي/g,"ی").replace(/ك/g,"ک").replace(SPR,"$1$2\u200c")}
+function spOn(){return S.cfg.sp!==0}
+function spToggle(){S.cfg.sp=spOn()?0:1;save();render()}
+document.addEventListener("input",function(e){var t=e.target;if(!spOn()||e.isComposing||!t||!/^(TEXTAREA|INPUT)$/.test(t.tagName)||(t.type&&!/^(text|textarea|search)$/.test(t.type)))return;var v=t.value,p=t.selectionStart,a=spFix(v);if(a===v)return;var b=spFix(v.slice(0,p));t.value=a;try{t.setSelectionRange(b.length,b.length)}catch(x){}},true);
+var _render29=render;render=function(){_render29();var on=spOn();Array.prototype.forEach.call(document.querySelectorAll("textarea,input"),function(e){var ty=e.type;if(ty&&!/^(text|textarea|search)$/.test(ty))return;e.setAttribute("spellcheck",on?"true":"false");e.setAttribute("lang","fa")})};
+var _vMore29=vMore;vMore=function(){return'<div class="card"><button class="g" onclick="spToggle()">غلط‌گیر: '+(spOn()?"روشن (خاموش کن)":"خاموش (روشن کن)")+'</button><div class="mut" style="margin-top:6px">زیر کلمه‌های غلط خط قرمز می‌افتد؛ «می» و «نمی» و حروف عربی (ي، ك) موقع تایپ درست می‌شوند.</div></div>'+_vMore29()};
+/* v30 ویرایش کامل همه‌جا (ویرایشگر عمومی)، رفع پرش صفحه و دیده‌ماندن نوشتن */
+var GL={t:"متن",x:"توضیح",bl:"باور مربوطه",lk:"لینک‌ها (هر خط یکی)",src:"منبع",name:"نام",unit:"واحد",text:"متن",desc:"توضیح",answer:"پاسخ",adesc:"توضیح پاسخ",ex:"مثال",time:"ساعت (مثل 07:30)",on:"روشن",d:"تاریخ",title:"عنوان",n:"یادداشت",c:"دسته",cat:"دسته",hz:"افق (short / mid / long)",imp:"اهمیت (۱ تا ۵)",def:"تعریف",freq:"فرکانس",path:"مسیر",fz:"فاصله‌ی زمانی",fb:"حس",ob:"مانع",rm:"یادآور",pos:"باور مثبت",neg:"باور منفی",alt:"باور جایگزین",tags:"برچسب‌ها (هر خط یکی)",tg:"برچسب‌ها (هر خط یکی)",s:"شروع",e:"پایان",created:"تاریخ ساخت",doneAt:"تاریخ شدن",done:"شد",g:"نوبت",m:"مقدار",k:"نوع"},gCur=null;
+function gRec(l,k){var a=S[l];if(!a)return null;return typeof k=="number"?a[k]:a.filter(function(z){return z.id==k})[0]}
+function gEdit(l,k){if(gRec(l,k)){gCur={l:l,k:k};gShow()}}
+function gShow(){var g=gCur,o=g&&gRec(g.l,g.k);if(!o){gClose();return}var h='<div style="max-width:640px;margin:0 auto;padding:12px 16px 240px"><div class="card"><h2>ویرایش کامل</h2><div class="mut">همه‌ی فیلدها قابل تغییرند؛ همان لحظه ذخیره می‌شود.</div><div class="seg" style="margin-top:8px"><button onclick="gClose()">ذخیره و بستن</button></div>';
+ Object.keys(o).forEach(function(f){if(f=="id")return;var v=o[f],lab=GL[f]||f,q="'"+f+"'",L='<div class="mut" style="margin-top:10px">'+lab+"</div>";
+  if(typeof v=="boolean")h+='<label style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" style="width:22px;height:22px;flex:none"'+(v?" checked":"")+' onchange="gSet('+q+',this.checked)"> '+lab+"</label>";
+  else if(typeof v=="number")h+=L+'<input type="number" value="'+v+'" style="width:140px" onchange="gSet('+q+',+this.value||0)">';
+  else if(typeof v=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)){var d=new Date(v+"T12:00:00"),j=g2j(d.getFullYear(),d.getMonth()+1,d.getDate());h+=L+'<div class="row"><input id="gd_'+f+'_y" type="number" value="'+j[0]+'" style="width:80px" onchange="gDate('+q+')"><input id="gd_'+f+'_m" type="number" min="1" max="12" value="'+j[1]+'" style="width:64px" onchange="gDate('+q+')"><input id="gd_'+f+'_d" type="number" min="1" max="31" value="'+j[2]+'" style="width:64px" onchange="gDate('+q+')"></div>'}
+  else if(typeof v=="string")h+=L+'<textarea style="min-height:'+(v.length>80?100:42)+'px" onchange="gSet('+q+',this.value)">'+esc(v)+"</textarea>";
+  else if(Array.isArray(v)&&v.every(function(z){return typeof z=="string"}))h+=L+'<textarea style="min-height:60px" onchange="gSet('+q+',this.value.split(\'\\n\').map(function(z){return z.trim()}).filter(Boolean))">'+esc(v.join("\n"))+"</textarea>";
+  else h+='<div class="mut" style="margin-top:10px">'+lab+": "+(Array.isArray(v)?nf(v.length)+" مورد":"مورد تو در تو")+" (در جای خودش ویرایش می‌شود)</div>"});
+ h+='<div class="seg" style="margin-top:14px"><button onclick="gClose()">ذخیره و بستن</button>'+(["wish","tasks","scores","ind"].indexOf(g.l)<0?'<button class="d" onclick="gDel()">حذف</button>':"")+"</div></div></div>";
+ var e=document.getElementById("ge");if(!e){e=document.createElement("div");e.id="ge";e.style.cssText="position:fixed;inset:0;z-index:200;overflow:auto;background:var(--bg)";document.body.appendChild(e)}e.style.display="block";e.innerHTML=h}
+function gSet(f,v){var g=gCur,o=g&&gRec(g.l,g.k);if(!o)return;if(f=="time"&&!/^\d{1,2}:\d{2}$/.test(String(v).trim())){alert("ساعت را مثل 07:30 بنویس");return}o[f]=typeof v=="string"&&f!="text"&&f!="x"?v.trim():v;save();if(g.l=="rem")sched()}
+function gDate(f){var g=gCur,o=g&&gRec(g.l,g.k),n=function(s){var e=document.getElementById("gd_"+f+"_"+s);return e?+e.value||0:0},y=n("y"),m=n("m"),d=n("d");if(o&&y&&m&&d){o[f]=j2s(j2g(y,m,d));save()}}
+function gClose(){var e=document.getElementById("ge");if(e){e.style.display="none";e.innerHTML=""}gCur=null;render()}
+function gDel(){var g=gCur;if(!g||!confirm("این مورد حذف شود؟"))return;var a=S[g.l],i=typeof g.k=="number"?g.k:a.map(function(z){return z.id}).indexOf(g.k);if(i>=0)a.splice(i,1);save();if(g.l=="rem")sched();gClose()}
+/* هر دکمه‌ی ✎ قدیمی (یک فیلد) یک دکمه‌ی «ویرایش کامل» کنارش می‌گیرد؛ نام برچسب هم قابل تغییر می‌شود */
+function gWire(){Array.prototype.forEach.call(document.querySelectorAll('button[onclick^="E("]'),function(b){var m=/^E\('(\w+)',\s*([^,]+?),\s*'(\w+)'\)/.exec(b.getAttribute("onclick")||"");if(!m)return;var l=m[1],k=m[2].trim(),p=b.parentNode;if(!p||p.getAttribute("data-gw"))return;if(/^['"]/.test(k))k=k.slice(1,-1);else if(/^\d+$/.test(k))k=+k;p.setAttribute("data-gw","1");var n=document.createElement("button");n.className="g";n.textContent="✎ ویرایش کامل";n.onclick=function(){gEdit(l,k)};p.insertBefore(n,b)});
+ Array.prototype.forEach.call(document.querySelectorAll('button[onclick^="TD("]'),function(b){var m=/^TD\((\d+)\)/.exec(b.getAttribute("onclick")||""),p=b.parentNode;if(!m||!p||p.getAttribute("data-gt"))return;p.setAttribute("data-gt","1");var n=document.createElement("button");n.className="g";n.textContent="✎";n.onclick=function(){tagRen(+m[1])};p.insertBefore(n,b)})}
+function tagRen(i){var o=S.cfg.tags[i];if(o==null)return;edit(o,function(v){v=v.trim().replace(/[،,]+$/,"");if(!v||v==o)return;if(S.cfg.tags.indexOf(v)>=0){alert("این نام از قبل هست");return}S.cfg.tags[i]=v;S.att.forEach(function(a){var j=(a.tags||[]).indexOf(o);if(j>=0)a.tags[j]=v});["pf","suc","rwd","bel","ns","wish"].forEach(function(k){itArr(k).forEach(function(x){var j=(x.tg||[]).indexOf(o);if(j>=0)x.tg[j]=v})});save();render()})}
+function riEd(i){edit(S.ri[i],function(v){v=v.trim();if(v){S.ri[i]=v;save();render()}})}
+var _chBox30=chBox;chBox=function(){var h=_chBox30(),a=chAct();return a?h.replace('onclick="chRen(\''+a.id+'\')">تغییر نام</button>','onclick="chRen(\''+a.id+'\')">تغییر نام</button><button class="g" onclick="gEdit(\'chs\',\''+a.id+'\')">ویرایش کامل</button>'):h};
+var _chRep30=chRep;chRep=function(c,op){return _chRep30(c,op).replace(/<button class="d" onclick="chDel\('([^']+)'\)">/,function(m,id){return'<button class="g" onclick="gEdit(\'chs\',\''+id+'\')">ویرایش کامل</button>'+m})};
+var _vWish30=vWish2;vWish2=function(){var h=_vWish30();if(we<0||!S.wish[we]||!S.wish[we].id)return h;return h.replace('<div class="card"><h2>برچسب‌ها</h2>','<div class="card"><h2>برچسب‌ها</h2><button class="g" onclick="gEdit(\'wish\',\''+S.wish[we].id+'\')" style="margin-bottom:8px">ویرایش کامل (همه‌ی فیلدها)</button>')};
+var _render30=render;render=function(){_render30();gWire()};
+/* نوشتن: بدون پرش؛ ته نوشته همیشه بالای نوار پایین دیده شود */
+grow=function(t){var o=t.offsetHeight,need=t.scrollHeight+2,min=t.classList&&t.classList.contains("one")?44:64;if(!t.style.height||need>o)t.style.height=Math.max(need,min)+"px"};
+
+function navH(){var n=document.getElementById("nv");return n&&n.offsetHeight?n.offsetHeight:60}
+function visLim(){var vv=window.visualViewport,h=(vv&&vv.height)||window.innerHeight||600;return h-navH()-14}
+document.addEventListener("focusin",function(e){var t=e.target;if(!t||!t.tagName||!/^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName)||t.type=="checkbox"||t.type=="file")return;setTimeout(function(){if(!t.getBoundingClientRect||!window.scrollBy)return;var r=t.getBoundingClientRect(),lim=visLim();if(r.bottom>lim)window.scrollBy(0,r.bottom-lim+10);else if(r.top<50)window.scrollBy(0,r.top-60)},350)});
+document.addEventListener("input",function(e){var t=e.target;if(!t||t.tagName!="TEXTAREA")return;var o=t.offsetHeight;if(t.scrollHeight>t.clientHeight+1)t.style.height=Math.min(t.scrollHeight+2,520)+"px";var d=t.offsetHeight-o,r=t.getBoundingClientRect?t.getBoundingClientRect():null;if(!r||!window.scrollBy)return;var lim=visLim();if(r.bottom>lim)window.scrollBy(0,Math.min(r.bottom-lim+10,d>0?d+10:60))},true);
+var _nbCard29=nbCard;nbCard=function(all){return _nbCard29(all).replace('<button class="g" onclick="nbSave(1)">ذخیره و بعدی</button>','<button class="g" onclick="nbSave(1)">ذخیره و بعدی</button><button class="g" onclick="spToggle()">غلط‌گیر: '+(spOn()?"روشن":"خاموش")+"</button>")};
 /* تاچ استاندارد: فقط «لمس کوتاه» بیرون منو را می‌بندد، نه اسکرول */
-document.addEventListener("focusin",function(e){var t=e.target;if(!t||!t.tagName||!/^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName)||t.type=="checkbox"||t.type=="file")return;setTimeout(function(){if(!t.getBoundingClientRect)return;var r=t.getBoundingClientRect(),vv=window.visualViewport,h=(vv&&vv.height)||window.innerHeight||600;if(r.top<70||r.bottom>h*0.6)t.scrollIntoView({block:"center",behavior:"smooth"})},320)});
-document.addEventListener("input",function(e){var t=e.target;if(t&&t.tagName=="TEXTAREA"){t.style.height="auto";t.style.height=Math.min(t.scrollHeight+2,480)+"px"}},true);
 
 /* v18 اثبات قانون + داشته‌ها */
 var _nrm18=nrm;nrm=function(){_nrm18();S.pf=S.pf||[];var K="داشته‌ها";function rn(a){var i=a.indexOf("سپاس");if(i<0)return;if(a.indexOf(K)>=0)a.splice(i,1);else a[i]=K}rn(S.cfg.tags);S.att.forEach(function(x){if(x.tags)rn(x.tags)})};
