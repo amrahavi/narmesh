@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- نرمش ذهن · نسخه ۳۲ · ۱۷ آذر ۱۴۰۵ (2026-12-08) · ساعت ۰۶:۲۵ به وقت تهران (۰۲:۵۵ UTC) -->
+<!-- نرمش ذهن · نسخه ۳۳ · ۱۷ آذر ۱۴۰۵ (2026-12-08) · ساعت ۱۵:۳۳ به وقت تهران (۱۲:۰۳ UTC) -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -484,7 +484,7 @@ function synList(A){return A.map(function(z){var i=S.syn.indexOf(z);return'<div 
 vSyn=function(){return'<div class="card"><h2>همزمانی جدید</h2>'+synForm()+'</div><div class="card"><h2>همه‌ی همزمانی‌ها</h2>'+synList(S.syn)+'</div>'};
 addSyn=function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("yt");if(!t)return;S.syn.unshift({id:"y"+Date.now(),d:dk(),t:t,x:g("yx"),w:g("yw"),lk:g("yl"),bl:g("ybl")});save();render()};
 var _va=vAtt;vAtt=function(){return _va()+'<div class="card"><h2>همزمانی‌ها</h2>'+synForm()+synList(S.syn.slice(0,60))+'</div>'};
-var VER=32,VDT="2026-12-08T02:55:00Z";
+var VER=33,VDT="2026-12-08T12:03:00Z";
 function verShow(){var e=document.getElementById("ver");if(!e)return;var d=new Date(VDT);e.textContent="نسخه "+nf(VER)+" · "+fa(d,{day:"numeric",month:"long",year:"numeric"})+"، ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
 function vzSet(k,f,v){var d=dy(dk(),1);d.vz=d.vz||{};var o=d.vz[k]=d.vz[k]||{done:false,m:0};if(f=="done")o.done=!!v;else{o.m=Math.max(0,+v||0);if(o.m>0)o.done=true}var s=((d.vz.am||{}).m||0)+((d.vz.pm||{}).m||0);d.t=d.t||{};if(s)d.t.visual=s;save();render()}
 function vzBox(d){var V=d.vz||{};return'<div class="st" style="display:block;border-inline-start:4px solid #8a4fc7;padding-inline-start:8px"><b>تجسم در دو نوبت (انجام دادنش لازم است)</b>'+[["am","تجسم صبح، بعد از بیدار شدن"],["pm","تجسم شب، قبل از خواب"]].map(function(p){var o=V[p[0]]||{};return'<div class="row"><label><input type="checkbox" style="width:22px;height:22px" '+(o.done?"checked ":"")+'onchange="vzSet(\''+p[0]+'\',\'done\',this.checked)"> '+p[1]+'</label><input type="number" inputmode="numeric" min="0" placeholder="دقیقه" style="width:84px" value="'+(o.m||"")+'" onchange="vzSet(\''+p[0]+'\',\'m\',this.value)" aria-label="دقیقه"></div>'}).join("")+'<div class="mut">جمع دقیقه‌های این دو نوبت خودکار در عدد بالای تجسم ثبت می‌شود.</div><button class="g" onclick="vzRem()">یادآوری روزانه برای این دو نوبت</button></div>'}
@@ -766,8 +766,8 @@ function vBel(){var C=belCats(),h='<div class="card"><h2>باورهای منفی
  C.concat([""]).forEach(function(c,i){var L=S.bel.filter(function(b){return(b.c||"")==c&&b.k!="+"});if(!c&&!L.length)return;h+='<details class="card ac"'+(belO[c||"_"]?" open":"")+' ontoggle="belO[\''+(c||"_")+'\']=this.open"><summary style="font-weight:700">'+(c?esc(c):"بدون دسته")+' <span class="mut">('+nf(L.length)+")</span></summary>"+L.map(belRow).join("")+belForm("c"+i,"",c?i:-1)+(c&&i<S.bc.length?'<div class="seg" style="margin-top:8px"><button class="d" onclick="belCatDel('+i+')">حذف دسته</button></div>':"")+"</details>"});return h}
 /* پیش‌نویس خودکار فرم‌های افزودن */
 var DRP=["nst","nbi_","nsn_","nsx_","bzk_","bzc_","bzt_","bzx_","bzp_","rla","atx","atn"],_drT=0;
-function drSave(e){var t=e.target,id=t&&t.id;if(!id||!DRP.some(function(p){return id.indexOf(p)==0})||(nbE&&id.indexOf("nb")==0))return;S.cfg.dr[id]=t.type=="checkbox"?(t.checked?1:0):t.value;clearTimeout(_drT);_drT=setTimeout(save,400)}
-function drClr(ps){Object.keys(S.cfg.dr||{}).forEach(function(k){if(ps.some(function(p){return k.indexOf(p)==0}))delete S.cfg.dr[k]});save()}
+function drSave(e){var t=e.target,id=t&&t.id;if(id&&window._drG&&Date.now()-window._drG.t<1500&&window._drG.p.some(function(p){return id.indexOf(p)==0}))return;if(!id||!DRP.some(function(p){return id.indexOf(p)==0})||(nbE&&id.indexOf("nb")==0))return;S.cfg.dr[id]=t.type=="checkbox"?(t.checked?1:0):t.value;clearTimeout(_drT);_drT=setTimeout(save,400)}
+function drClr(ps){window._drG={t:Date.now(),p:ps.slice()};Object.keys(S.cfg.dr||{}).forEach(function(k){if(ps.some(function(p){return k.indexOf(p)==0}))delete S.cfg.dr[k]});save()}
 function drRestore(){Object.keys(S.cfg.dr||{}).forEach(function(k){if(nbE&&k.indexOf("nb")==0)return;var e=document.getElementById(k);if(!e)return;if(e.type=="checkbox")e.checked=!!S.cfg.dr[k];else e.value=S.cfg.dr[k]})}
 document.addEventListener("input",drSave,true);document.addEventListener("change",drSave,true);
 /* منوها: جایی که می‌نویسم باز، جای دیگر بسته */
@@ -1218,6 +1218,68 @@ vToday=function(){var d=dy(dk())||{t:{},s:{},sg:"",te:"",n:""},h='<div class="dn
 /* ادغام پشتیبان: چرایی و نمره‌ی قوانین هم اضافه شوند */
 var _mrg32=mrg;mrg=function(){var o=null;try{o=bkParse(document.getElementById("im").value.trim())}catch(e){}_mrg32();if(o){try{(o.why||[]).forEach(function(t){if(!S.why.some(function(z){return z.id==t.id}))S.why.push(t)});Object.keys(o.days||{}).forEach(function(k){var b=o.days[k];if(b&&b.rs&&S.days[k]&&!S.days[k].rs)S.days[k].rs=b.rs});nrm();save();render()}catch(e){}}};
 var _render32=render;render=function(){_render32();whySync()};
+
+/* v33 چرایی: نوع (چرا، ویژگی، آیا)، رنگ هر سطح، فقط یک فرم فعال؛ ستاره اول صفحه؛ محافظ پیش‌نویس ستاره */
+var WYK={c:"چرا",v:"ویژگی",a:"آیا"},wyK={},wyAct="",nbWyK="c",WYL=[200,270,330,28,160,50];
+function wyHue(d){return WYL[(Math.max(1,d)-1)%WYL.length]}
+function wyAuto(k,label){return k=="v"?"ویژگی‌های «"+label+"» چیست؟":"چرا «"+label+"»؟"}
+function wyAS(label){return["آیا واقعاً باید «"+label+"» داشته باشم؟","آیا «"+label+"» مهم است؟","آیا فقط با «"+label+"» این مسئله‌ام حل می‌شود؟ راه دیگری نیست؟"]}
+function wyGetQ(pid,k,label){var v=S.cfg.dr["wyq_"+pid+"_"+k];return v||wyAuto(k,label)}
+function wyFind(id){var res=null;S.why.forEach(function(t){if(res)return;if(t.id==id){res={o:t,arr:t.n,ids:[t.id],top:t,list:S.why,par:null};return}(function rec(a,ids,par){a.forEach(function(n){if(res)return;var p=ids.concat([n.id]);if(n.id==id){res={o:n,arr:n.c,ids:p,top:t,list:a,par:par};return}rec(n.c||[],p,n)})})(t.n,[t.id],t)});return res}
+function wyEditQ(pid,k){var r=wyFind(pid);if(!r)return;var key="wyq_"+pid+"_"+k,auto=wyAuto(k,r.o.t);edit(S.cfg.dr[key]||auto,function(v){v=v.replace(/\s*\n\s*/g," ").trim();if(v&&v!=auto)S.cfg.dr[key]=v;else delete S.cfg.dr[key];save();belFocus="wyt_"+pid;render()})}
+function wyEditNQ(id){var r=wyFind(id);if(!r)return;var k=r.o.k||"c",auto=wyAuto(k,r.par?r.par.t:"");edit(r.o.q||auto,function(v){v=v.replace(/\s*\n\s*/g," ").trim();r.o.q=(v&&v!=auto)?v:"";save();render()})}
+function wyKind(pid,k){wyK[pid]=k;belFocus="wyt_"+pid;render()}
+function wyFillA(pid,i){var r=wyFind(pid);if(!r)return;S.cfg.dr["wyt_"+pid]=wyAS(r.o.t)[i];save();belFocus="wyt_"+pid;render()}
+function wyDone(){wyAct="";render()}
+function wyGo(id,k){var r=wyFind(id);if(!r)return;wyAct=id;wyK[id]=k||wyK[id]||"c";r.ids.forEach(function(i){wyO[i]=true});belFocus="wyt_"+id;render()}
+function wyBtns(id){var q="'"+id+"'";return'<div class="seg" style="margin-top:8px">'+["c","v","a"].map(function(k){return'<button class="g" style="padding:6px 4px" onclick="wyGo('+q+",'"+k+'\')">＋ '+WYK[k]+"</button>"}).join("")+"</div>"}
+function wyForm(pid,label){var r=wyFind(pid),k=wyK[pid]||"c",dep=r?r.ids.length:1,h=wyHue(dep),q="'"+pid+"'",qa=wyGetQ(pid,k,label);
+ var kb=["c","v","a"].map(function(x){return'<button class="'+(k==x?"":"g")+'" style="padding:6px 4px" onclick="wyKind('+q+",'"+x+'\')">'+WYK[x]+"</button>"}).join("");
+ var head=k=="a"?'<div class="mut">سه پیشنهاد آیا (بزن تا در کادر بنشیند؛ بعد هر چه خواستی ویرایشش کن):</div><div style="display:flex;flex-direction:column;gap:4px">'+wyAS(label).map(function(s,i){return'<button class="g" style="white-space:normal;text-align:right;padding:6px 8px" onclick="wyFillA('+q+","+i+')">'+esc(s)+"</button>"}).join("")+"</div>":'<div style="cursor:pointer;font-weight:700;margin:4px 0" onclick="wyEditQ('+q+",'"+k+'\')">'+esc(qa)+' <span class="mut" style="font-weight:400">✎ (برای تغییر عنوان بزن)</span></div>';
+ var ph=k=="a"?"آیا: خط اول = خود پرسش (تیتر)، بقیه = پاسخ و توضیح؛ با Shift+Enter خط جدید":k=="v"?"ویژگی: خط اول = تیتر، بقیه = شرح؛ با Shift+Enter خط جدید":"جواب: خط اول = تیتر، بقیه = شرح؛ با Shift+Enter خط جدید";
+ return'<div style="border-inline-start:4px solid hsl('+h+' 55% 45%);background:hsla('+h+',70%,50%,.10);border-radius:10px;padding:8px;margin-top:10px"><div class="mut"><span class="tgp" style="--h:'+h+'">شاخه‌ی سطح '+nf(dep)+"</span> در حال نوشتن زیر «"+esc(label)+'»</div><div class="seg" style="margin:6px 0">'+kb+"</div>"+head+'<textarea id="wyt_'+pid+'" style="min-height:70px;margin-top:6px" placeholder="'+ph+'"></textarea><div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0"><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="wyp_'+pid+'" style="width:auto"> باور مثبت</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="wyn_'+pid+'" style="width:auto"> باور منفی</label></div><div class="seg"><button onclick="wyAdd('+q+',1)">ذخیره و ادامه‌اش را باز کن</button><button class="g" onclick="wyAdd('+q+',0)">ذخیره و مورد بعدی</button></div><div class="seg" style="margin-top:6px"><button class="g" onclick="wyDone()">تمام شد؛ می‌روم سراغ بعدی</button></div></div>'}
+function wyNode(n,depth){var q="'"+n.id+"'",k=n.k||"c",h=wyHue(depth),pv=(n.x||"").replace(/\s+/g," ").trim().slice(0,90),r=wyFind(n.id),par=r&&r.par,ql=k=="a"?"":(n.q||wyAuto(k,par?par.t:""));
+ return'<details class="wy" style="border-inline-start:4px solid hsl('+h+' 55% 45%);padding-inline-start:8px;margin-top:8px"'+(wyO[n.id]?" open":"")+' ontoggle="wyO[\''+n.id+'\']=this.open"><summary><span class="pill">'+WYK[k]+"</span> "+wyPills(n)+"<b>"+esc(n.t)+"</b>"+(n.c.length?' <span class="mut">('+nf(n.c.length)+" مورد زیرش)</span>":"")+(pv?'<div class="mut" style="font-weight:400;font-size:13px">'+esc(pv)+"</div>":"")+"</summary>"
+ +(ql?'<div class="mut" style="margin-top:6px;cursor:pointer" onclick="wyEditNQ('+q+')">'+esc(ql)+" ✎</div>":"")
+ +'<div class="mut" style="margin-top:6px">عنوان (تیتر و خلاصه)</div><textarea style="min-height:40px" onchange="wySet('+q+',\'t\',this.value)">'+esc(n.t)+"</textarea>"
+ +'<div class="mut" style="margin-top:6px">شرح</div><textarea style="min-height:70px" onchange="wySet('+q+',\'x\',this.value)">'+esc(n.x||"")+"</textarea>"
+ +'<div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;align-items:center"><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" style="width:auto"'+(n.pos?" checked":"")+' onchange="wyPol('+q+',\'pos\',this.checked)"> باور مثبت</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" style="width:auto"'+(n.neg?" checked":"")+' onchange="wyPol('+q+',\'neg\',this.checked)"> باور منفی</label><select style="width:auto" onchange="wySet('+q+',\'k\',this.value);render()">'+["c","v","a"].map(function(x){return'<option value="'+x+'"'+(k==x?" selected":"")+">نوع: "+WYK[x]+"</option>"}).join("")+"</select></div>"
+ +n.c.map(function(c){return wyNode(c,depth+1)}).join("")+(wyAct==n.id?wyForm(n.id,n.t):wyBtns(n.id))
+ +'<div class="seg" style="margin-top:8px"><button onclick="wyClose('+q+')">ذخیره</button><button class="d" onclick="wyDel('+q+')">حذف</button></div></details>'}
+function wyTopic(t){var q="'"+t.id+"'",c=wyCount(t),pv=(t.x||"").replace(/\s+/g," ").trim().slice(0,90);
+ return'<details class="card"'+(wyO[t.id]?" open":"")+' ontoggle="wyO[\''+t.id+'\']=this.open"><summary class="stk">'+esc(t.t)+'<div class="mut" style="font-weight:400;font-size:13px">'+nf(c.n)+" مورد · "+nf(c.p)+" مثبت · "+nf(c.m)+" منفی"+(pv?" · "+esc(pv):"")+"</div>"+((t.tg||[]).length?'<div class="tgr">'+t.tg.map(tagPill).join("")+"</div>":"")+"</summary>"
+ +'<div class="mut" style="margin-top:6px">عنوان موضوع (تیتر و خلاصه)</div><textarea style="min-height:40px" onchange="wySet('+q+',\'t\',this.value)">'+esc(t.t)+"</textarea>"
+ +'<div class="mut" style="margin-top:6px">شرح موضوع</div><textarea style="min-height:80px" onchange="wySet('+q+',\'x\',this.value)">'+esc(t.x||"")+"</textarea>"
+ +itTags("why",t)+'<div class="mut" style="margin-top:10px"><b>چرا، ویژگی و آیا</b></div>'+(t.n.map(function(n){return wyNode(n,1)}).join("")||'<p class="mut">هنوز چیزی ننوشته‌ای؛ با دکمه‌ی پایین شروع کن.</p>')+(wyAct==t.id?wyForm(t.id,t.t):wyBtns(t.id))
+ +'<div class="seg" style="margin-top:8px"><button onclick="wyClose('+q+')">ذخیره</button><button class="d" onclick="wyDel('+q+')">حذف موضوع</button></div></details>'}
+function wyAdd(pid,deep){var r=wyFind(pid);if(!r)return;var e=document.getElementById("wyt_"+pid),s=e?e.value.trim():"";if(!s){toast("اول متن را بنویس",false);return}
+ var i=s.indexOf("\n"),t=(i<0?s:s.slice(0,i)).replace(/\s+/g," ").trim(),x=i<0?"":s.slice(i+1).trim(),k=wyK[pid]||"c",key="wyq_"+pid+"_"+k,ck=function(p){var c=document.getElementById("wy"+p+"_"+pid);return!!(c&&c.checked)};
+ var nn={id:wyId(),k:k,t:t,x:x,q:(k!="a"&&S.cfg.dr[key])?S.cfg.dr[key]:"",pos:ck("p"),neg:ck("n"),d:dk(),c:[]};r.arr.push(nn);r.ids.forEach(function(z){wyO[z]=true});wyO[nn.id]=!!deep;
+ drClr(["wyt_"+pid,"wyp_"+pid,"wyn_"+pid,key]);wyAct=deep?nn.id:pid;if(deep)wyK[nn.id]="c";belFocus="wyt_"+(deep?nn.id:pid);save();render()}
+function wyTopicAdd(deep){var a=document.getElementById("wyt_new"),b=document.getElementById("wyx_new"),s=a?a.value.trim():"";if(!s){toast("اول موضوع را بنویس",false);return}
+ var i=s.indexOf("\n"),t=(i<0?s:s.slice(0,i)).replace(/\s+/g," ").trim(),x=((i<0?"":s.slice(i+1).trim())+(b&&b.value.trim()?"\n"+b.value.trim():"")).trim(),o={id:wyId(),t:t,x:x,d:dk(),tg:[],n:[]};
+ S.why.unshift(o);wyO[o.id]=true;drClr(["wyt_new","wyx_new"]);wyAct=deep?o.id:"";belFocus=deep?"wyt_"+o.id:"wyt_new";save();render()}
+function wyFromDiary(a){var w=nbWy||{},s=a.t||"",i=s.indexOf("\n"),ti=(i<0?s:s.slice(0,i)).trim(),ds=i<0?"":s.slice(i+1).trim(),top=w.tid?S.why.filter(function(z){return z.id==w.tid})[0]:null;
+ if(!ti)return;if(!top){var o={id:wyId(),t:ti,x:ds,d:a.d,tg:[],n:[]};S.why.unshift(o);a.wy=o.id;wyO[o.id]=true}
+ else{var p=w.pid?wyFind(w.pid):null,arr=p&&p.arr?p.arr:top.n,nn={id:wyId(),k:nbWyK||"c",t:ti,x:ds,q:"",pos:!!w.pos,neg:!!w.neg,d:a.d,c:[]};arr.push(nn);a.wy=nn.id;wyO[top.id]=true}}
+function wyReport(){var tot=0,p=0,m=0,both=0,u=0,kc={c:0,v:0,a:0},common={},leaves=[];
+ wyEach(function(n,t,d,path){tot++;kc[n.k||"c"]++;if(n.pos&&n.neg)both++;else if(n.pos)p++;else if(n.neg)m++;else u++;var k=wyKey(n.t);if(k){var o=common[k]=common[k]||{t:n.t,n:0,tp:{}};o.n++;o.tp[t.t]=1}if(!(n.c||[]).length&&d>=2&&(n.k||"c")!="a")leaves.push({n:n,p:[t.t].concat(path.map(function(x){return x.t}),[n.t])})});
+ if(!tot)return"";var C=Object.keys(common).map(function(k){return common[k]}).filter(function(o){return o.n>=2}).sort(function(a,b){return b.n-a.n}).slice(0,10);
+ return'<div class="card"><h2>گزارش چرایی‌ها</h2><div>'+nf(S.why.length)+" موضوع · "+nf(kc.c)+" چرا · "+nf(kc.v)+" ویژگی · "+nf(kc.a)+" آیا · "+nf(p)+" مثبت · "+nf(m)+" منفی"+(both?" · "+nf(both)+" هر دو":"")+(u?" · "+nf(u)+" تعیین‌نشده":"")+"</div>"
+ +(C.length?'<div class="mut" style="margin-top:8px"><b>باورهای مشترک</b> (یک باور که چند بار آمده؛ ریشه‌ی مشترک است)</div>'+C.map(function(o){return'<div class="st"><span class="n">'+esc(o.t)+'</span><span class="pill">'+nf(o.n)+" بار</span><span class=\"mut\">در "+nf(Object.keys(o.tp).length)+" موضوع</span></div>"}).join(""):'<div class="mut" style="margin-top:8px">هنوز باور مشترکی پیدا نشده؛ با نوشتن چرایی‌های بیشتر پیدا می‌شود.</div>')
+ +(leaves.length?'<div class="mut" style="margin-top:8px"><b>ته شاخه‌ها (نزدیک‌ترین به باور ریشه‌ای)</b></div>'+leaves.slice(0,8).map(function(l){return'<div class="st" style="display:block">'+wyPills(l.n)+"<b>"+esc(l.n.t)+'</b><div class="mut" style="font-size:12px">'+l.p.map(esc).join(" ← ")+"</div></div>"}).join(""):"")+"</div>"}
+/* پنل چرایی در دفتر: نوع هم انتخاب شود */
+function nbWyPanel(){return'<div id="nbwy" class="sub" style="display:none"><div class="mut"><b>ویژگی‌های چرایی</b> (هر چه خواستی پر کن)</div><div class="mut">این مورد برای کدام موضوع است؟</div><select id="nbwt" onchange="wyTopicSel()"><option value="">— خود این نوشته یک موضوع جدید است —</option>'+S.why.map(function(t){return'<option value="'+t.id+'">'+esc(t.t.slice(0,50))+"</option>"}).join("")+'</select><div class="mut" style="margin-top:6px">زیر کدام مورد باشد؟</div><select id="nbwp" disabled><option value="">مستقیم زیر خود موضوع</option></select><div class="mut" style="margin-top:6px">نوع</div><select id="nbwk"><option value="c">چرا (جواب یک چرا)</option><option value="v">ویژگی</option><option value="a">آیا</option></select><div style="display:flex;gap:16px;margin:8px 0"><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="nbwpos" style="width:auto"> باور مثبت</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="nbwneg" style="width:auto"> باور منفی</label></div></div>'}
+var _nbAdd33=nbAdd;nbAdd=function(){var e=document.getElementById("nbwk");nbWyK=e?e.value:"c";_nbAdd33()};
+/* ستاره قطبی: محافظ دوباره‌زدن و کادر پایدار */
+var _nsCard33=nsCard;nsCard=function(){return _nsCard33().replace('<button onclick="nsAdd()">','<button onmousedown="event.preventDefault()" onclick="nsAdd()">').replace('<button class="g" onclick="nsAdd2()">','<button class="g" onmousedown="event.preventDefault()" onclick="nsAdd2()">')};
+var _nsAdd33=nsAdd;nsAdd=function(){var e=document.getElementById("nst"),t=e?e.value.trim():"";if(t&&S.ns.some(function(r){return r.t==t&&r.d==dk()&&Date.now()-(+String(r.id).slice(1)||0)<3000})){drClr(["nst","nsdsc","nbi_","nsn_","nsx_"]);render();return}_nsAdd33()};
+/* صفحه‌ی اول: ستاره قطبی اول، بعد دفتر */
+vToday=function(){var d=dy(dk())||{t:{},s:{},sg:"",te:"",n:""},h='<div class="dn"><button class="g" onclick="sh(-1)">روز قبل</button><b>'+fa(cur)+'</b><button class="g" onclick="sh(1)">روز بعد</button></div>';
+ if(S.aff.length)h+='<div class="card"><b>'+esc(S.aff[cur.getDate()%S.aff.length])+"</b></div>";
+ h+=nsCard()+nbCard(false)+attCard()+rrCard()+bwCard()+bkNudge()+reqBox()+vFreq()+prCard()+vProof()+vOthDay();
+ if(S.ind.length){h+='<div class="card"><h2>نتایج امروز</h2>';S.ind.forEach(function(x){h+='<div class="row"><label for="i_'+x.id+'">'+esc(x.name)+' <span class="mut">('+esc(x.unit)+')</span></label>'+hp("مقدار «"+x.name+"» امروز ("+x.unit+"). فقط عدد بنویس.")+'<input id="i_'+x.id+'" type="number" step="any" inputmode="decimal" value="'+((d.i||{})[x.id]||"")+'" onchange="setI(\''+x.id+'\',this.value)" style="width:120px"></div>'});h+="</div>"}
+ return h+oldNotes(d)};
 
 nrm();
 
