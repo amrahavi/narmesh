@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- نرمش ذهن · نسخه ۳۸ · ۲۵ آذر ۱۴۰۵ (2026-12-16) · ساعت ۰۳:۲۶ به وقت تهران (۲۳:۵۶ UTC) -->
+<!-- نرمش ذهن · نسخه ۳۹ · ۲۵ آذر ۱۴۰۵ (2026-12-16) · ساعت ۱۲:۰۰ به وقت تهران (۰۸:۳۰ UTC) -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -484,7 +484,7 @@ function synList(A){return A.map(function(z){var i=S.syn.indexOf(z);return'<div 
 vSyn=function(){return'<div class="card"><h2>همزمانی جدید</h2>'+synForm()+'</div><div class="card"><h2>همه‌ی همزمانی‌ها</h2>'+synList(S.syn)+'</div>'};
 addSyn=function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("yt");if(!t)return;S.syn.unshift({id:"y"+Date.now(),d:dk(),t:t,x:g("yx"),w:g("yw"),lk:g("yl"),bl:g("ybl")});save();render()};
 var _va=vAtt;vAtt=function(){return _va()+'<div class="card"><h2>همزمانی‌ها</h2>'+synForm()+synList(S.syn.slice(0,60))+'</div>'};
-var VER=38,VDT="2026-12-15T23:56:00Z";
+var VER=39,VDT="2026-12-16T08:30:00Z";
 function verShow(){var e=document.getElementById("ver");if(!e)return;var d=new Date(VDT);e.textContent="نسخه "+nf(VER)+" · "+fa(d,{day:"numeric",month:"long",year:"numeric"})+"، ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
 function vzSet(k,f,v){var d=dy(dk(),1);d.vz=d.vz||{};var o=d.vz[k]=d.vz[k]||{done:false,m:0};if(f=="done")o.done=!!v;else{o.m=Math.max(0,+v||0);if(o.m>0)o.done=true}var s=((d.vz.am||{}).m||0)+((d.vz.pm||{}).m||0);d.t=d.t||{};if(s)d.t.visual=s;save();render()}
 function vzBox(d){var V=d.vz||{};return'<div class="st" style="display:block;border-inline-start:4px solid #8a4fc7;padding-inline-start:8px"><b>تجسم در دو نوبت (انجام دادنش لازم است)</b>'+[["am","تجسم صبح، بعد از بیدار شدن"],["pm","تجسم شب، قبل از خواب"]].map(function(p){var o=V[p[0]]||{};return'<div class="row"><label><input type="checkbox" style="width:22px;height:22px" '+(o.done?"checked ":"")+'onchange="vzSet(\''+p[0]+'\',\'done\',this.checked)"> '+p[1]+'</label><input type="number" inputmode="numeric" min="0" placeholder="دقیقه" style="width:84px" value="'+(o.m||"")+'" onchange="vzSet(\''+p[0]+'\',\'m\',this.value)" aria-label="دقیقه"></div>'}).join("")+'<div class="mut">جمع دقیقه‌های این دو نوبت خودکار در عدد بالای تجسم ثبت می‌شود.</div><button class="g" onclick="vzRem()">یادآوری روزانه برای این دو نوبت</button></div>'}
@@ -1785,6 +1785,12 @@ var _aiPack38=aiPack;aiPack=function(){return _aiPack38().replace("(از bl، th
 function growAll(){document.querySelectorAll("textarea").forEach(grow)}
 var _render38=render;render=function(){_render38();growAll();kpApply();tickUI()};
 try{new MutationObserver(function(){clearTimeout(window._tuT);window._tuT=setTimeout(tickUI,40)}).observe(document.body,{childList:true,subtree:true})}catch(er){}
+
+/* v39 شباهت معنایی با نفی: «نشد / نمی‌شه / نتونستم / برای من نمیشه» یکی؛ «لیاقتش را ندارم / شایسته‌اش نیستم» یکی؛ «من لایقم» مخالفِ آن‌هاست (نه یکی) */
+var NEGRE=/^(نمی|نتونست|نتوانست|نشد|نیست|ندار|نداشت|نبود|نخوا|نکرد|نکن|نه$|هرگز|هیچ)/,NEGB0=/^(نیست|ندار|نداشت|نبود|نه$|هرگز|هیچ)/;
+(function(){SIMG[0]=SIMG[0].concat(["حقش","حقم","حقمه","حقه","حقشه","حقت","مستحقش","لیاقتش","لیاقتم","شایسته‌اش","شایستگیش"]);SIMG[5]=SIMG[5].concat(["شد","شده","تونستم","توانستم","تونست","توانست","میتونی","میتوانی"]);SIMSTOP=SIMSTOP.filter(function(w){return w!="شد"&&w!="شده"});simMap=null;tkC={}})();
+tk=function(text){if(!simMap)simBuild();var key=String(text);if(tkC[key])return tkC[key];var s0=nz(key).replace(/[.,!؟?،:;«»"'()\[\]\-_\/\\]/g," ").replace(/(^|\s)(ن?می) /g,"$1$2").toLowerCase(),o=[],seen={},neg=false;s0.split(/\s+/).forEach(function(w){if(!w)return;var b=w;if(NEGRE.test(w)){neg=true;b=NEGB0.test(w)?"":w.slice(1)}if(!b||b.length<2||SIMSTOP.indexOf(b)>=0)return;var c=simConc(b);if(c=="#6"){c="#5";neg=true}if(c.length<2||seen[c])return;seen[c]=1;o.push(c)});if(neg)o.push("!NEG");if(Object.keys(tkC).length>4000)tkC={};return tkC[key]=o};
+var _sim39=sim;sim=function(A,B){var pa=A.indexOf("!NEG")>=0,pb=B.indexOf("!NEG")>=0,a=A.filter(function(x){return x!="!NEG"}),b=B.filter(function(x){return x!="!NEG"}),v=_sim39(a,b);return pa==pb?v:v*0.35};
 
 nrm();
 
