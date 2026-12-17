@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- نرمش ذهن · نسخه ۴۱ · ۲۶ آذر ۱۴۰۵ (2026-12-17) · ساعت 04:28 به وقت تهران (00:58 UTC) -->
+<!-- نرمش ذهن · نسخه ۴۲ · ۲۶ آذر ۱۴۰۵ (2026-12-17) · ساعت 05:51 به وقت تهران (02:21 UTC) -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -93,7 +93,7 @@ function go(t){tab=t;render()}
 function render(){
  var nv="",MAIN=["t","w","a","r"];TABS.forEach(function(t){if(MAIN.indexOf(t[0])<0)return;nv+='<button class="'+(tab==t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+"</button>"});
  nv+='<button class="'+(MAIN.indexOf(tab)<0?"on":"")+'" onclick="go(\'m\')">بیشتر</button>';document.getElementById("nv").innerHTML=nv;
- document.getElementById("m").innerHTML={t:vToday,th:vThoughts,s:vStats,w:vWish2,y:vSyn,m:vMore,a:vAtt,o:vOth,r:vRes,c:vSet,x:vExport,p:vPf,q:vLaw,b:vBel,n:vNs,v:vVal,z:vAll,h:vWhy,k:vSim,ck:vCk,nd:vNd,ng:vNg,gr:vGr,q5:vQ5,lv:vLv,cm:vCm}[tab]();
+ document.getElementById("m").innerHTML={t:vToday,th:vThoughts,s:vStats,w:vWish2,y:vSyn,m:vMore,a:vAtt,o:vOth,r:vRes,c:vSet,x:vExport,p:vPf,q:vLaw,b:vBel,n:vNs,v:vVal,z:vAll,h:vWhy,k:vSim,ck:vCk,nd:vNd,ng:vNg,gr:vGr,q5:vQ5,lv:vLv,cm:vCm,mz:vMz}[tab]();
  fixBoxes();document.getElementById("sub").textContent=fa(new Date());verShow();
 }
 function vToday(){
@@ -484,7 +484,7 @@ function synList(A){return A.map(function(z){var i=S.syn.indexOf(z);return'<div 
 vSyn=function(){return'<div class="card"><h2>همزمانی جدید</h2>'+synForm()+'</div><div class="card"><h2>همه‌ی همزمانی‌ها</h2>'+synList(S.syn)+'</div>'};
 addSyn=function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("yt");if(!t)return;S.syn.unshift({id:"y"+Date.now(),d:dk(),t:t,x:g("yx"),w:g("yw"),lk:g("yl"),bl:g("ybl")});save();render()};
 var _va=vAtt;vAtt=function(){return _va()+'<div class="card"><h2>همزمانی‌ها</h2>'+synForm()+synList(S.syn.slice(0,60))+'</div>'};
-var VER=41,VDT="2026-12-17T00:58:00Z";
+var VER=42,VDT="2026-12-17T02:21:00Z";
 function verShow(){var e=document.getElementById("ver");if(!e)return;var d=new Date(VDT);e.textContent="نسخه "+nf(VER)+" · "+fa(d,{day:"numeric",month:"long",year:"numeric"})+"، ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
 function vzSet(k,f,v){var d=dy(dk(),1);d.vz=d.vz||{};var o=d.vz[k]=d.vz[k]||{done:false,m:0};if(f=="done")o.done=!!v;else{o.m=Math.max(0,+v||0);if(o.m>0)o.done=true}var s=((d.vz.am||{}).m||0)+((d.vz.pm||{}).m||0);d.t=d.t||{};if(s)d.t.visual=s;save();render()}
 function vzBox(d){var V=d.vz||{};return'<div class="st" style="display:block;border-inline-start:4px solid #8a4fc7;padding-inline-start:8px"><b>تجسم در دو نوبت (انجام دادنش لازم است)</b>'+[["am","تجسم صبح، بعد از بیدار شدن"],["pm","تجسم شب، قبل از خواب"]].map(function(p){var o=V[p[0]]||{};return'<div class="row"><label><input type="checkbox" style="width:22px;height:22px" '+(o.done?"checked ":"")+'onchange="vzSet(\''+p[0]+'\',\'done\',this.checked)"> '+p[1]+'</label><input type="number" inputmode="numeric" min="0" placeholder="دقیقه" style="width:84px" value="'+(o.m||"")+'" onchange="vzSet(\''+p[0]+'\',\'m\',this.value)" aria-label="دقیقه"></div>'}).join("")+'<div class="mut">جمع دقیقه‌های این دو نوبت خودکار در عدد بالای تجسم ثبت می‌شود.</div><button class="g" onclick="vzRem()">یادآوری روزانه برای این دو نوبت</button></div>'}
@@ -771,7 +771,7 @@ function drClr(ps){window._drG={t:Date.now(),p:ps.slice()};Object.keys(S.cfg.dr|
 function drRestore(){Object.keys(S.cfg.dr||{}).forEach(function(k){if(nbE&&k.indexOf("nb")==0)return;var e=document.getElementById(k);if(!e)return;if(e.type=="checkbox")e.checked=!!S.cfg.dr[k];else e.value=S.cfg.dr[k]})}
 document.addEventListener("input",drSave,true);document.addEventListener("change",drSave,true);
 /* منوها: جایی که می‌نویسم باز، جای دیگر بسته */
-document.addEventListener("click",function(e){var t=e.target;Array.prototype.forEach.call(document.querySelectorAll("details.ac[open]"),function(d){if(!d.contains(t))d.open=false})},true);
+document.addEventListener("click",function(e){var t=e.target;Array.prototype.forEach.call(document.querySelectorAll("details.ac[open]"),function(d){if(!d.contains(t)&&!(t&&t.closest&&t.closest("#fbar,#fctx")))d.open=false})},true);
 document.addEventListener("focusout",function(e){var d=e.target&&e.target.closest?e.target.closest("details.ac"):null,n=e.relatedTarget;if(d&&n&&!d.contains(n)&&d.open)d.open=false},true);
 function svNext(b){var a=document.activeElement;if(a&&a.blur)a.blur();var d=b.closest("details.ac"),row=b.closest("[data-row]"),nx=null,tg=null;save();if(d)d.open=false;if(row){nx=row.nextElementSibling;while(nx&&!nx.hasAttribute("data-row"))nx=nx.nextElementSibling}
  if(nx)tg=nx.querySelector("summary")||nx.querySelector("input,textarea");if(!tg&&row&&row.parentElement)tg=row.parentElement.querySelector("input[id],textarea[id]");if(tg){if(tg.focus)tg.focus();if(tg.scrollIntoView)tg.scrollIntoView({block:"center"})}}
@@ -1888,6 +1888,141 @@ var _wyNode41=wyNode;wyNode=function(n,depth){var h=_wyNode41(n,depth),key="wySe
 /* راهنمای خروجی هوش مصنوعی */
 (function(){if(typeof KD!="object")return;if(KD.att)KD.att+="، cn=نتیجه‌گیری، posx/negx/altx=باورهای مثبت/منفی/جایگزین دیگر (آرایه)";if(KD.wishes)KD.wishes+="، cn=نتیجه‌گیری"})();
 var _render41=render;render=function(){_render41();try{collapse41();nbXinject();wcnInject()}catch(er){}};
+
+/* v42 کلید ذخیره‌ی بالا و شناور، نوار ثابت تیتر هنگام اسکرول، خالی‌های هر خواسته، اهداف بر اساس هرم مزلو */
+var SVC=".sub,.st.it,details.wy,details.ac,details.colc,details.card,.card",FBTOP="#m>.card,#m>details,.st.it,details.wy,[data-fb]",fbEl=null,fbMO=null,fbT=0,fbRaf=0;
+(function(){var st=document.createElement("style");st.textContent="#fbar{position:fixed;left:0;right:0;bottom:0;z-index:9998;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.12)}#fbar button{flex:1;margin:0}#fctx{position:fixed;left:0;right:0;top:0;z-index:9997;display:none;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;background:var(--card);border-bottom:2px solid var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer;font-size:13px;line-height:1.5}#fctx b{display:block;color:var(--acc)}#fctx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.svtop{margin:2px 0 8px}.svtop button{padding:6px 14px;font-size:14px}.mzb{display:block;width:100%;text-align:center;margin:3px auto;padding:8px 6px;border-radius:8px;border:1px solid var(--line);background:var(--inp);color:var(--ink);font-size:14px}.mzb.on{background:var(--acc);color:#fff}";document.head.appendChild(st);
+ var b=document.createElement("div");b.id="fbar";b.innerHTML='<button onmousedown="event.preventDefault()" onclick="fbRun(\'save\')">ذخیره</button><button class="g" onmousedown="event.preventDefault()" onclick="fbRun(\'next\')">ذخیره و بعدی</button>';document.body.appendChild(b);
+ var c=document.createElement("div");c.id="fctx";c.onclick=function(){fbCtxGo()};document.body.appendChild(c)})();
+function fbIsSave(b){var x=(b.textContent||"").trim();return/^(ذخیره|افزودن)/.test(x)&&!/حذف/.test(x)}
+function fbBtns(a){return Array.prototype.filter.call(a.querySelectorAll("button"),function(b){return!b.closest("#fbar,#fctx,.svtop")&&b.closest(SVC)===a&&fbIsSave(b)})}
+function fbScope(el){var a=el&&el.parentElement,m=document.getElementById("m");while(a&&a!==m&&a!==document.body){if(a.matches&&a.matches(SVC)){var b=fbBtns(a);if(b.length)return{a:a,btns:b}}a=a.parentElement}return null}
+function fbFields(){return Array.prototype.filter.call(document.querySelectorAll("#m textarea,#m input"),function(e){return e.id!="gq"&&!/^(checkbox|radio|file|hidden|number|button)$/.test(e.type)&&e.offsetParent!==null})}
+function fbDo(sc,mode){var a=sc.a,nb=sc.btns.filter(function(b){return/بعدی/.test(b.textContent)})[0],sv=sc.btns.filter(function(b){return!/بعدی/.test(b.textContent)&&/^ذخیره/.test(b.textContent.trim())})[0]||sc.btns.filter(function(b){return!/بعدی/.test(b.textContent)})[0],b=mode=="next"?(nb||sv):(sv||nb);if(!b)return;
+ var F0=fbFields(),last=null;F0.forEach(function(e){if(a.contains(e))last=e});var li=last?F0.indexOf(last):-1;
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ b.click();
+ if(mode=="next"&&!nb&&li>=0)setTimeout(function(){var F=fbFields(),nx=F[Math.min(li+1,F.length-1)];if(nx){nx.focus();try{nx.scrollIntoView({block:"center"})}catch(e){}}},220);
+ fbHide()}
+function fbRun(mode){var el=fbEl;if(!el||!document.body.contains(el))return;var sc=fbScope(el);if(sc)fbDo(sc,mode)}
+function fbTop(btn,mode){var a=btn.closest(SVC);if(!a)return;var b=fbBtns(a);if(b.length)fbDo({a:a,btns:b},mode)}
+function fbHide(){var b=document.getElementById("fbar");if(b)b.style.display="none"}
+function fbPos(){var b=document.getElementById("fbar"),v=window.visualViewport;if(b)b.style.bottom=v?Math.max(0,window.innerHeight-v.height-v.offsetTop)+"px":"0"}
+document.addEventListener("focusin",function(e){var t=e.target;if(!t||!t.closest||!t.closest("#m")||!/^(TEXTAREA|INPUT)$/.test(t.tagName)||/^(checkbox|radio|file|number)$/.test(t.type)||t.id=="gq")return;fbEl=t;var b=document.getElementById("fbar");if(fbScope(t)){b.style.display="flex";fbPos()}else fbHide();fbCtxSoon()});
+document.addEventListener("focusout",function(){clearTimeout(fbT);fbT=setTimeout(function(){var a=document.activeElement;if(!(a&&a.closest&&a.closest("#m")&&/^(TEXTAREA|INPUT)$/.test(a.tagName)))fbHide()},300)});
+if(window.visualViewport){window.visualViewport.addEventListener("resize",fbPos);window.visualViewport.addEventListener("scroll",fbPos)}
+function fbHasTop(a){return Array.prototype.some.call(a.children,function(c){return c.classList&&c.classList.contains("svtop")})}
+function fbHasField(a){var f=a.querySelectorAll("textarea,input");for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio|number|file|hidden|button)$/.test(e.type))continue;if(e.closest(SVC)===a)return true}return false}
+function fbInject(){var m=document.getElementById("m");if(!m)return;if(fbMO)fbMO.disconnect();try{Array.prototype.forEach.call(m.querySelectorAll(FBTOP),function(a){if(fbHasTop(a)||!fbBtns(a).length||!fbHasField(a))return;var r=document.createElement("div");r.className="seg svtop";r.innerHTML='<button onclick="fbTop(this,\'save\')">ذخیره</button><button class="g" onclick="fbTop(this,\'next\')">ذخیره و بعدی</button>';var h=null,k;for(k=0;k<a.children.length;k++){var c=a.children[k];if(c.tagName=="SUMMARY"||c.tagName=="H2"||(c.classList&&c.classList.contains("ih"))){h=c;break}}if(h)h.parentNode.insertBefore(r,h.nextSibling);else a.insertBefore(r,a.firstChild)})}catch(er){}finally{if(fbMO)fbMO.observe(m,{childList:true,subtree:true})}}
+function fbObserve(){var m=document.getElementById("m");if(!m||fbMO)return;fbMO=new MutationObserver(function(){clearTimeout(fbT2);fbT2=setTimeout(fbInject,60)});fbMO.observe(m,{childList:true,subtree:true})}
+var fbT2=0;
+/* نوار ثابت: تیتر و متن اصلی کاری که دارم می‌نویسم */
+function fbTitleOf(s){var e=s.matches("details")?s.querySelector(":scope>summary"):null;if(!e)e=s.querySelector(":scope>h2,:scope>.ih");return e?e.textContent.replace(/\s+/g," ").trim().slice(0,60):""}
+function fbChain(el){var ch=[],a=el.parentElement,m=document.getElementById("m");while(a&&a!==m){if(a.matches&&a.matches(FBTOP))ch.push(a);a=a.parentElement}return ch}
+function fbCtxUpdate(){fbRaf=0;var c=document.getElementById("fctx"),el=fbEl;if(!c)return;if(!el||!document.body.contains(el)){c.style.display="none";return}
+ var ch=fbChain(el);if(!ch.length){c.style.display="none";return}var top=ch[ch.length-1],r=top.getBoundingClientRect();if(!(r.top<-10&&r.bottom>120)){c.style.display="none";return}
+ var tl=ch.slice().reverse().map(fbTitleOf).filter(Boolean),near=ch[0],f=near.querySelector("textarea,input[type=text],input:not([type])"),v=f?String(f.value||"").replace(/\s+/g," ").trim().slice(0,110):"";
+ c.innerHTML="";var b=document.createElement("b");b.textContent="📌 "+tl.join(" ◂ ");c.appendChild(b);if(v){var s=document.createElement("span");s.textContent=v;c.appendChild(s)}c.style.display="block"}
+function fbCtxSoon(){if(!fbRaf)fbRaf=requestAnimationFrame(fbCtxUpdate)}
+function fbCtxGo(){var el=fbEl;if(!el)return;var ch=fbChain(el);if(ch.length)ch[0].scrollIntoView({block:"start",behavior:"smooth"})}
+window.addEventListener("scroll",fbCtxSoon,{passive:true});document.addEventListener("input",fbCtxSoon,true);
+/* خالی‌های هر خواسته */
+var wgO={};
+function wgShort(s){s=String(s||"").replace(/\s+/g," ").trim();return s.length>40?s.slice(0,40)+"…":s}
+function wishGaps(w){var G=negAgg(),out=[],ok=0,tot=0,bn=w.bn||[],bp=w.bp||[],hasPos=bp.length>0,items=[];
+ function chk(c,msg,k){tot++;if(c)ok++;else out.push({m:msg,k:k||""})}
+ chk((w.text||"").trim(),"شرح خواسته خالی است: ننوشته‌ای دقیقاً چه می‌خواهی (جزئیات، مقدار، زمان...).");
+ chk(bn.length,"هنوز هیچ باور منفی یا ترمزی ننوشته‌ای؛ یعنی ذهن چه می‌گوید که این خواسته شدنی نیست؟","b");
+ bn.forEach(function(n){var g=G.filter(function(x){return x.keys.indexOf(wyKey(n.t))>=0})[0],d=g?bdGet(g,false):null,sm=g?bdSamples(g,d).length:0,np=(n.rp||[]).length+(d&&d.pos?d.pos.length:0);if(np)hasPos=true;
+  chk((n.ex||"").trim()||sm>0,"برای باور منفی «"+wgShort(n.t)+"» هیچ مثال یا نمونه‌ای ننوشته‌ای (از گذشته‌ی خودت، آدم‌های دیگر یا شرایط).","b");
+  chk(np>0,"برای باور منفی «"+wgShort(n.t)+"» باور مثبت جایگزین ننوشته‌ای.","b");items.push({t:n.t,ex:!!((n.ex||"").trim()||sm),np:np})});
+ chk(hasPos,"هنوز باور مثبتی برای این خواسته ننوشته‌ای.","b");
+ chk((w.steps||[]).length,"قدم واقعی‌ای ننوشته‌ای (کاری که واقعاً برای این خواسته می‌کنی).");
+ chk((w.sig||[]).length,"هنوز نشانه‌ای برای این خواسته ثبت نکرده‌ای.");
+ chk((w.sends||[]).length,"هنوز ارسال فرکانس برای این خواسته ثبت نکرده‌ای.");
+ chk((w.scn||[]).length,"سناریوی شدنِ این خواسته را ننوشته‌ای.");
+ chk((w.cn||"").trim(),"نتیجه‌گیری ننوشته‌ای.");
+ chk(mzOfWish(w.id).length,"به هیچ هدفی در «اهداف من (هرم مزلو)» وصل نیست.","g");
+ return{out:out,ok:ok,tot:tot,items:items,bp:bp}}
+function wishGapPanel(i){var w=S.wish[i];if(!w)return"";var R=wishGaps(w),h='<div class="mut" style="margin-top:8px"><b>باورهایی که الان برای این خواسته داری</b></div>';
+ if(!R.items.length&&!R.bp.length)h+='<div class="mut">هنوز هیچ باوری ننوشته‌ای.</div>';
+ R.items.forEach(function(n){h+='<div class="st" style="display:block;margin-top:4px"><span class="pill tn">منفی</span> '+esc(n.t)+'<div class="mut" style="font-size:12px">'+(n.ex?"✅ مثال دارد":"⬜ مثال ندارد")+" · "+(n.np?"✅ "+nf(n.np)+" جایگزین مثبت دارد":"⬜ جایگزین مثبت ندارد")+"</div></div>"});
+ R.bp.forEach(function(n){h+='<div class="st" style="display:block;margin-top:4px"><span class="pill tp">مثبت</span> '+esc(n.t)+"</div>"});
+ var gl=mzOfWish(w.id);if(gl.length){h+='<div class="mut" style="margin-top:8px"><b>اهداف هرم مزلو که به این خواسته وصل‌اند</b></div>';gl.forEach(function(g){h+='<div class="st" style="display:block;margin-top:4px">🎯 '+esc(g.t)+' <span class="mut">('+esc(mzLevShort(g.lev))+(g.per?" · "+esc(mzPerName(g.per)):"")+')</span> <button class="g" onclick="mzGo(\''+g.id+'\')">برو به هدف ←</button></div>'})}
+ h+='<div class="mut" style="margin-top:10px"><b>خالی‌ها ('+nf(R.out.length)+")</b></div>";
+ if(!R.out.length)h+='<div>🎉 همه‌ی بخش‌های این خواسته پر است. آفرین!</div>';
+ R.out.forEach(function(g){h+='<div class="st" style="display:block;margin-top:4px">⬜ '+esc(g.m)+(g.k=="b"?' <button class="g" onclick="wgFocus('+i+')">همین‌جا بنویس ↓</button>':g.k=="g"?' <button class="g" onclick="go(\'mz\')">بنویس: اهداف من ←</button>':"")+"</div>"});
+ return h}
+function wishGapCard(i){var w=S.wish[i];if(!w)return"";var R=wishGaps(w),open=!!wgO[w.id];
+ return'<div class="card"><h2>🔍 کامل‌بودنِ این خواسته</h2><div>✅ '+nf(R.ok)+" بخش از "+nf(R.tot)+" بخشِ این خواسته را پر کرده‌ای"+(R.out.length?"":" — همه پر است! 🎉")+'</div><div class="seg" style="margin-top:6px"><button class="g" onclick="wgTog('+i+')">'+(open?"بستن":"🔍 چه چیزهایی خالی مانده؟ ("+nf(R.out.length)+")")+'</button></div><div id="wgp_'+w.id+'">'+(open?wishGapPanel(i):"")+"</div></div>"}
+function wgTog(i){var w=S.wish[i];if(!w)return;wgO[w.id]=!wgO[w.id];var e=document.getElementById("wgp_"+w.id);if(e){e.innerHTML=wgO[w.id]?wishGapPanel(i):"";var b=e.previousElementSibling&&e.previousElementSibling.querySelector("button");if(b)b.textContent=wgO[w.id]?"بستن":"🔍 چه چیزهایی خالی مانده؟ ("+nf(wishGaps(w).out.length)+")"}else render()}
+function wgFocus(i){var e=document.getElementById("wbt_"+i);if(e){e.focus();try{e.scrollIntoView({block:"center"})}catch(er){}}}
+var _wbc42=wishBelCard;wishBelCard=function(i){return wishGapCard(i)+_wbc42(i)};
+/* ===== اهداف من بر اساس هرم مزلو ===== */
+var MZL_DEF=["نیازهای جسمی و پایه (غذا، خواب، سلامت، سرپناه)","امنیت (مالی، شغلی، جانی، آرامش)","تعلق و عشق (خانواده، دوستی، رابطه)","احترام و عزت‌نفس (توانایی، دیده‌شدن، اعتمادبه‌نفس)","خودشکوفایی (رشد، معنا، خلاقیت، مأموریت)"],
+MZP_DEF=[{id:"p1",n:"کوتاه‌مدت",m:3},{id:"p2",n:"میان‌مدت",m:9},{id:"p3",n:"یک‌ساله",m:12},{id:"p4",n:"دوساله",m:24},{id:"p5",n:"بلندمدت",m:60},{id:"p6",n:"ده‌ساله",m:120}],
+mzO={},mzPO={},mzLvF=-1,mzPrF="",mzAL=0,mzAP="p1";
+var _nrm42=nrm;nrm=function(){_nrm42();S.mz=S.mz||[];S.cfg=S.cfg||{};if(!S.cfg.mzl||!S.cfg.mzl.length)S.cfg.mzl=MZL_DEF.slice();if(!S.cfg.mzp)S.cfg.mzp=JSON.parse(JSON.stringify(MZP_DEF))};
+DRP.push("mzt");
+function mzPers(){return(S.cfg.mzp||[]).slice().sort(function(a,b){return a.m-b.m})}
+function mzDur(m){m=+m||0;return m>=12&&m%12==0?nf(m/12)+" سال":nf(m)+" ماه"}
+function mzPerName(id){var p=(S.cfg.mzp||[]).filter(function(x){return x.id==id})[0];return p?p.n:""}
+function mzLevShort(i){return String((S.cfg.mzl||MZL_DEF)[i]||"").split(" (")[0]}
+function mzOfWish(id){return(S.mz||[]).filter(function(g){return(g.wid||[]).indexOf(id)>=0})}
+function mzFind(id){return S.mz.filter(function(g){return g.id==id})[0]}
+function mzGaps(){var L=S.cfg.mzl,P=mzPers(),o=[];L.forEach(function(n,i){if(!S.mz.some(function(g){return g.lev==i}))o.push("در سطح «"+mzLevShort(i)+"» هنوز هدفی ننوشته‌ای.")});
+ P.forEach(function(p){if(!S.mz.some(function(g){return g.per==p.id}))o.push("برای مدت «"+p.n+"» ("+mzDur(p.m)+") هنوز هدفی ننوشته‌ای.")});
+ S.mz.forEach(function(g){var m=[];if(!(g.x||"").trim())m.push("شرح");if(!(g.wid||[]).length)m.push("خواسته‌ی وصل‌شده");if(!(g.bk||[]).length)m.push("باور مربوط");if(!(g.cn||"").trim())m.push("نتیجه‌گیری");if(!g.per)m.push("مدت");if(m.length)o.push("هدف «"+wgShort(g.t)+"»: "+m.join("، ")+" خالی است.")});return o}
+function mzGoal(g){var L=S.cfg.mzl,P=mzPers(),G=negAgg().slice(0,25),bk=g.bk||[],bt=G.map(function(x){return x.t});bk.forEach(function(t){if(bt.indexOf(t)<0)bt.push(t)});
+ var sel=function(f,opts,v){return'<select onchange="mzSetR(\''+g.id+"','"+f+"',this.value)\">"+opts.map(function(o){return'<option value="'+esc(o[0])+'"'+(String(v)==String(o[0])?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+"</select>"};
+ return'<details class="ac" id="mz_'+g.id+'" data-fb="1" style="margin-top:6px"'+(mzO[g.id]?" open":"")+' ontoggle="mzO[\''+g.id+'\']=this.open"><summary>'+(g.done?"✅ ":"☐ ")+"<b>"+esc(g.t)+'</b> <span class="mut">'+esc(mzLevShort(g.lev))+"</span></summary>"
+ +'<div class="mut" style="margin-top:6px">عنوان هدف</div><textarea style="min-height:40px" onchange="mzSet(\''+g.id+"','t',this.value)\">"+esc(g.t)+"</textarea>"
+ +'<div class="mut" style="margin-top:6px">شرح</div><textarea style="min-height:60px" onchange="mzSet(\''+g.id+"','x',this.value)\">"+esc(g.x||"")+"</textarea>"
+ +'<div class="mut" style="margin-top:6px">نتیجه‌گیری</div><textarea style="min-height:50px" onchange="mzSet(\''+g.id+"','cn',this.value)\">"+esc(g.cn||"")+"</textarea>"
+ +'<div class="mut" style="margin-top:6px">سطح هرم</div>'+sel("lev",L.map(function(n,i){return[i,n]}),g.lev)
+ +'<div class="mut" style="margin-top:6px">مدت</div>'+sel("per",[["","بدون مدت"]].concat(P.map(function(p){return[p.id,p.n+" ("+mzDur(p.m)+")"]})),g.per||"")
+ +'<label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" style="width:22px;height:22px;flex:none"'+(g.done?" checked":"")+' onchange="mzSetR(\''+g.id+"','done',this.checked)\"> این هدف انجام شد ✓</label>"
+ +'<details class="ac" style="margin-top:6px"><summary class="mut">خواسته‌های وصل‌شده ('+nf((g.wid||[]).length)+")</summary>"+(S.wish.length?S.wish.map(function(w){return'<label style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" style="width:auto"'+((g.wid||[]).indexOf(w.id)>=0?" checked":"")+' onchange="mzTog(\''+g.id+"','wid','"+w.id+"',this.checked)\"> "+esc(w.title)+"</label>"}).join(""):'<div class="mut">هنوز خواسته‌ای ننوشته‌ای.</div>')+"</details>"
+ +'<details class="ac" style="margin-top:6px"><summary class="mut">باورهای مربوط ('+nf(bk.length)+")</summary>"+(bt.length?bt.map(function(t,k){return'<label style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" style="width:auto"'+(bk.indexOf(t)>=0?" checked":"")+' data-bt="'+k+'" onchange="mzTogB(\''+g.id+"',this)\"> "+esc(t)+"</label>"}).join(""):'<div class="mut">هنوز باور منفی‌ای ثبت نشده.</div>')+"</details>"
+ +'<div class="seg" style="margin-top:8px"><button onclick="mzDone(\''+g.id+'\')">ذخیره</button><button class="d" onclick="mzDel(\''+g.id+'\')">حذف</button></div></details>'}
+function vMz(){var L=S.cfg.mzl,P=mzPers(),G=S.mz,tot=G.length,dn=G.filter(function(g){return g.done}).length,h='';
+ var py=[4,3,2,1,0].map(function(i){var n=G.filter(function(g){return g.lev==i}),d=n.filter(function(g){return g.done}).length,w=44+(4-i)*14;return'<button class="mzb'+(mzLvF==i?" on":"")+'" style="width:'+w+'%" onclick="mzLvSet('+i+')">'+esc(mzLevShort(i))+" · "+nf(n.length)+(d?" (✅ "+nf(d)+")":"")+"</button>"}).join("");
+ h+='<div class="card nocol"><h2>اهداف من (هرم مزلو)</h2><div>'+(tot?"✅ "+nf(dn)+" هدف انجام‌شده از "+nf(tot)+" هدف 🌱":"هنوز هدفی ننوشته‌ای؛ از هر سطح هرم می‌توانی شروع کنی.")+'</div><div class="mut" style="margin:6px 0">پایین هرم نیازهای پایه است و بالایش رشد و معنا. روی یک سطح بزن تا فقط اهداف همان سطح را ببینی.</div>'+py+'</div>';
+ h+='<div class="card nocol"><h2>هدف تازه</h2><textarea id="mzt" style="min-height:70px" placeholder="خط اول = عنوان هدف؛ بقیه = شرح (اختیاری)"></textarea><div class="mut" style="margin-top:6px">سطح هرم</div><select id="mzal" onchange="mzAL=+this.value">'+L.map(function(n,i){return'<option value="'+i+'"'+(mzAL==i?" selected":"")+">"+esc(n)+"</option>"}).join("")+'</select><div class="mut" style="margin-top:6px">مدت</div><select id="mzap" onchange="mzAP=this.value">'+[["","بدون مدت"]].concat(P.map(function(p){return[p.id,p.n+" ("+mzDur(p.m)+")"]})).map(function(o){return'<option value="'+esc(o[0])+'"'+(mzAP==o[0]?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+'</select><div class="seg" style="margin-top:8px"><button onclick="mzAdd(0)">ذخیره</button><button class="g" onclick="mzAdd(1)">ذخیره و بعدی</button></div></div>';
+ h+='<div class="card nocol"><div class="mut">مدت</div><div class="seg" style="flex-wrap:wrap">'+['<button class="'+(mzPrF?"g":"")+'" onclick="mzPrSet(\'\')">همه</button>'].concat(P.map(function(p){return'<button class="'+(mzPrF==p.id?"":"g")+'" onclick="mzPrSet(\''+p.id+"')\">"+esc(p.n)+"</button>"})).join("")+"</div></div>";
+ var any=false;P.concat([{id:"",n:"بدون مدت",m:0}]).forEach(function(p){if(mzPrF&&mzPrF!=p.id)return;var A=G.filter(function(g){return(g.per||"")==p.id&&(mzLvF<0||g.lev==mzLvF)});if(!A.length)return;any=true;A.sort(function(a,b){return b.lev-a.lev});
+  h+='<details class="card colc" data-fb="1"'+(mzPO[p.id||"none"]?" open":"")+' ontoggle="mzPO[\''+(p.id||"none")+"']=this.open\"><summary>"+esc(p.n)+(p.m?" · "+esc(mzDur(p.m)):"")+" ("+nf(A.length)+" هدف)</summary>"+A.map(mzGoal).join("")+"</details>"});
+ if(!any)h+='<div class="card nocol"><div class="mut">'+(tot?"با این فیلتر هدفی نیست.":"")+"</div></div>";
+ var gp=mzGaps();h+='<div class="card nocol"><div class="seg"><button class="g" onclick="mzGapTog()">'+(mzGapO?"بستن":"🔍 چه چیزهایی خالی مانده؟ ("+nf(gp.length)+")")+"</button></div>"+(mzGapO?(gp.length?gp.map(function(x){return'<div class="st" style="display:block;margin-top:4px">⬜ '+esc(x)+"</div>"}).join(""):"<div>🎉 همه‌چیز پر است. آفرین!</div>"):"")+"</div>";
+ h+='<details class="card colc ac" data-fb="1"'+(mzSO?" open":"")+' ontoggle="mzSO=this.open"><summary>⚙ مدت‌ها و نام سطح‌ها (قابل تنظیم)</summary><div class="mut" style="margin-top:6px">مدت‌ها (نام و تعداد ماه؛ ۱۲ = یک سال، ۱۲۰ = ده سال)</div>'+P.map(function(p){return'<div class="row"><input value="'+esc(p.n)+'" onchange="mzPSet(\''+p.id+"','n',this.value)\"><input type=\"number\" min=\"1\" value=\""+p.m+'" style="width:90px" onchange="mzPSet(\''+p.id+"','m',this.value)\"><button class=\"d\" onclick=\"mzPDel('"+p.id+"')\">حذف</button></div>"}).join("")+'<div class="row"><input id="mzpn" placeholder="نام مدت تازه (مثلاً پنج‌ساله)"><input id="mzpm" type="number" min="1" placeholder="ماه" style="width:90px"><button onclick="mzPAdd()">＋</button></div><div class="mut" style="margin-top:8px">نام سطح‌های هرم</div>'+L.map(function(n,i){return'<input value="'+esc(n)+'" style="margin-top:4px" onchange="mzLSet('+i+',this.value)">'}).join("")+'<div class="seg" style="margin-top:8px"><button onclick="mzSO=false;render()">ذخیره</button></div></details>';
+ return h}
+var mzGapO=false,mzSO=false;
+function mzGapTog(){mzGapO=!mzGapO;render()}
+function mzLvSet(i){mzLvF=mzLvF==i?-1:i;render()}
+function mzPrSet(id){mzPrF=mzPrF==id?"":id;render()}
+function mzAdd(nx){var e=document.getElementById("mzt"),v=e?e.value.trim():"";if(!v){toast("اول عنوان هدف را بنویس",false);return}var k=v.indexOf("\n"),t=(k<0?v:v.slice(0,k)).trim(),x=k<0?"":v.slice(k+1).trim(),l=document.getElementById("mzal"),p=document.getElementById("mzap");if(l)mzAL=+l.value;if(p)mzAP=p.value;
+ S.mz.unshift({id:"mz"+Date.now(),t:t,x:x,cn:"",lev:mzAL,per:mzAP,d:dk(),done:false,wid:[],bk:[]});mzPO[mzAP||"none"]=true;drClr(["mzt"]);belFocus=nx?"mzt":"";save();render()}
+function mzSet(id,f,v){var g=mzFind(id);if(!g)return;if(f=="t"){v=String(v).replace(/\s*\n\s*/g," ").trim();if(!v){toast("عنوان هدف نباید خالی باشد",false);return}}g[f]=v;save()}
+function mzSetR(id,f,v){var g=mzFind(id);if(!g)return;if(f=="lev")g.lev=+v;else if(f=="per"){g.per=v;mzPO[v||"none"]=true}else if(f=="done")g.done=!!v;mzO[id]=true;save();render()}
+function mzTog(id,f,val,on){var g=mzFind(id);if(!g)return;var a=g[f]=g[f]||[],i=a.indexOf(val);if(on&&i<0)a.push(val);if(!on&&i>=0)a.splice(i,1);save()}
+function mzTogB(id,cb){var g=mzFind(id);if(!g)return;var lab=cb.parentNode,t=(lab.textContent||"").trim();mzTog(id,"bk",t,cb.checked)}
+function mzDone(id){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();mzO[id]=false;save();render()}
+function mzDel(id){if(!confirm("این هدف حذف شود؟"))return;var i=S.mz.map(function(g){return g.id}).indexOf(id);if(i>=0)S.mz.splice(i,1);delete mzO[id];save();render()}
+function mzPSet(id,f,v){var p=(S.cfg.mzp||[]).filter(function(x){return x.id==id})[0];if(!p)return;if(f=="m")p.m=Math.max(1,Math.round(+v)||1);else{v=String(v).trim();if(v)p.n=v}save()}
+function mzPAdd(){var n=document.getElementById("mzpn"),m=document.getElementById("mzpm"),nm=n?n.value.trim():"",mm=m?Math.round(+m.value):0;if(!nm||!(mm>=1)){toast("نام مدت و تعداد ماه را بنویس",false);return}S.cfg.mzp.push({id:"p"+Date.now(),n:nm,m:mm});mzSO=true;save();render()}
+function mzPDel(id){if(!confirm("این مدت حذف شود؟ اهدافش «بدون مدت» می‌شوند."))return;S.cfg.mzp=S.cfg.mzp.filter(function(p){return p.id!=id});S.mz.forEach(function(g){if(g.per==id)g.per=""});mzSO=true;save();render()}
+function mzLSet(i,v){v=String(v).trim();if(v){S.cfg.mzl[i]=v;save()}}
+function mzGo(id){var g=mzFind(id);if(!g)return;mzO[id]=true;mzPO[g.per||"none"]=true;mzLvF=-1;mzPrF="";tab="mz";render();setTimeout(function(){var e=document.getElementById("mz_"+id);if(e){try{e.scrollIntoView({block:"center"})}catch(er){}}},60)}
+/* اتصال به بقیه‌ی برنامه */
+CL.push(["mz","هدف هرم مزلو"]);
+var _cnt42=cnt;cnt=function(){var c=_cnt42();c.mz=(S.mz||[]).length;return c};
+var _vMore42=vMore;vMore=function(){return _vMore42().replace('onclick="go(\'cm\')">تعهدنامه</button>','onclick="go(\'cm\')">تعهدنامه</button><button class="g" style="display:block;width:100%;margin:6px 0;text-align:right" onclick="go(\'mz\')">اهداف من (هرم مزلو؛ کوتاه‌مدت تا ده‌ساله)</button>')};
+var _corpus42=corpus;corpus=function(){var o=_corpus42();(S.mz||[]).forEach(function(g){o.push({k:"mz",id:g.id,t:g.t,tx:(g.x||"")+" "+(g.cn||""),tg:[mzLevShort(g.lev),mzPerName(g.per)]})});return o};
+var _corpRow42=corpRow;corpRow=function(c){if(c&&c.k=="mz")return'<div class="st" style="display:block"><span class="pill">هدف هرم مزلو</span> <b>'+esc(c.t)+'</b><button class="g" onclick="mzGo(\''+c.id+'\')">برو به هدف ←</button></div>';return _corpRow42(c)};
+var _mrg42=mrg;mrg=function(){var o=null;try{o=bkParse(document.getElementById("im").value.trim())}catch(e){}_mrg42();if(o){try{(o.mz||[]).forEach(function(y){var x=mzFind(y.id);if(!x)S.mz.push(y);else{(y.wid||[]).forEach(function(w){if((x.wid=x.wid||[]).indexOf(w)<0)x.wid.push(w)});(y.bk||[]).forEach(function(w){if((x.bk=x.bk||[]).indexOf(w)<0)x.bk.push(w)});if(y.done)x.done=true}});var c=o.cfg;if(c&&c.mzp)c.mzp.forEach(function(p){if(!S.cfg.mzp.some(function(q){return q.id==p.id}))S.cfg.mzp.push(p)});save();render()}catch(e){}}};
+var _pack42=pack;pack=function(){var s=_pack42();if(!(S.mz||[]).length)return s;try{var a=s.indexOf("```json\n"),b=s.lastIndexOf("\n```");if(a<0||b<a)return s;var o=JSON.parse(s.slice(a+8,b));o.mz=S.mz;o.mzPeriods=S.cfg.mzp;o.mzLevels=S.cfg.mzl;return s.slice(0,a)+"```json\n"+JSON.stringify(o)+s.slice(b)+"\nmz=اهداف کاربر بر اساس هرم مزلو (lev=سطح از ۰ پایین‌ترین تا ۴ بالاترین؛ per=مدت بر اساس mzPeriods با m=ماه؛ wid=خواسته‌های وصل‌شده؛ bk=باورهای منفی مربوط؛ cn=نتیجه‌گیری؛ done=انجام‌شده)"}catch(e){return s}};
+/* راه‌اندازی */
+var _render42=render;render=function(){_render42();try{fbInject();fbObserve();fbCtxSoon()}catch(er){}};
 
 nrm();
 
