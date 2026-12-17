@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- نرمش ذهن · نسخه ۴۰ · ۲۵ آذر ۱۴۰۵ (2026-12-16) · ساعت ۱۳:۰۰ به وقت تهران (۰۹:۳۰ UTC) -->
+<!-- نرمش ذهن · نسخه ۴۱ · ۲۶ آذر ۱۴۰۵ (2026-12-17) · ساعت 04:28 به وقت تهران (00:58 UTC) -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -484,7 +484,7 @@ function synList(A){return A.map(function(z){var i=S.syn.indexOf(z);return'<div 
 vSyn=function(){return'<div class="card"><h2>همزمانی جدید</h2>'+synForm()+'</div><div class="card"><h2>همه‌ی همزمانی‌ها</h2>'+synList(S.syn)+'</div>'};
 addSyn=function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("yt");if(!t)return;S.syn.unshift({id:"y"+Date.now(),d:dk(),t:t,x:g("yx"),w:g("yw"),lk:g("yl"),bl:g("ybl")});save();render()};
 var _va=vAtt;vAtt=function(){return _va()+'<div class="card"><h2>همزمانی‌ها</h2>'+synForm()+synList(S.syn.slice(0,60))+'</div>'};
-var VER=40,VDT="2026-12-16T09:30:00Z";
+var VER=41,VDT="2026-12-17T00:58:00Z";
 function verShow(){var e=document.getElementById("ver");if(!e)return;var d=new Date(VDT);e.textContent="نسخه "+nf(VER)+" · "+fa(d,{day:"numeric",month:"long",year:"numeric"})+"، ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
 function vzSet(k,f,v){var d=dy(dk(),1);d.vz=d.vz||{};var o=d.vz[k]=d.vz[k]||{done:false,m:0};if(f=="done")o.done=!!v;else{o.m=Math.max(0,+v||0);if(o.m>0)o.done=true}var s=((d.vz.am||{}).m||0)+((d.vz.pm||{}).m||0);d.t=d.t||{};if(s)d.t.visual=s;save();render()}
 function vzBox(d){var V=d.vz||{};return'<div class="st" style="display:block;border-inline-start:4px solid #8a4fc7;padding-inline-start:8px"><b>تجسم در دو نوبت (انجام دادنش لازم است)</b>'+[["am","تجسم صبح، بعد از بیدار شدن"],["pm","تجسم شب، قبل از خواب"]].map(function(p){var o=V[p[0]]||{};return'<div class="row"><label><input type="checkbox" style="width:22px;height:22px" '+(o.done?"checked ":"")+'onchange="vzSet(\''+p[0]+'\',\'done\',this.checked)"> '+p[1]+'</label><input type="number" inputmode="numeric" min="0" placeholder="دقیقه" style="width:84px" value="'+(o.m||"")+'" onchange="vzSet(\''+p[0]+'\',\'m\',this.value)" aria-label="دقیقه"></div>'}).join("")+'<div class="mut">جمع دقیقه‌های این دو نوبت خودکار در عدد بالای تجسم ثبت می‌شود.</div><button class="g" onclick="vzRem()">یادآوری روزانه برای این دو نوبت</button></div>'}
@@ -1418,6 +1418,7 @@ function wyReport(){var tot=0,p=0,m=0,both=0,u=0,kc={c:0,v:0,a:0,r:0},roots=[],i
 function negAgg(){var E=[];function add(t,src,n,ref){var k=wyKey(t);if(!k)return;E.push({t:String(t).trim(),k:k,src:src,n:n||1,ref:ref})}
  S.bel.forEach(function(b){if(b.k!="+")add(b.t,"باورها",1,{k:"bel",id:b.id})});
  S.att.forEach(function(a){if(a.neg)add(a.neg,"دفتر",1,{k:"att",id:a.id});else if(hasNeg(a))add((a.t||"").split("\n")[0],"دفتر",1,{k:"att",id:a.id})});
+ S.att.forEach(function(a){(a.negx||[]).forEach(function(z){add(z,"دفتر",1,{k:"att",id:a.id})})});
  S.ns.forEach(function(r){if(r.b0&&r.b0.v=="-"&&(r.b0.x||"").trim())add(r.b0.x,"ستاره قطبی",1,{k:"ns",id:r.id})});
  S.thoughts.forEach(function(t){if(t.text)add(t.text,"افکار",Math.max(1,(t.dates||[]).length),{k:"th",id:t.id})});
  S.wish.forEach(function(w){(w.bn||[]).forEach(function(n){add(n.t,"خواسته‌ها",1,{k:"wish",id:w.id})})});
@@ -1805,7 +1806,7 @@ function bdGet(G,mk){var L=bdFind(G),D=L[0];if(!D){if(!mk)return null;D={id:"bd"
 function bdSamples(G,D){var ks=G.keys.concat(D?D.keys:[]);return bdLib().filter(function(l){return(l.keys||[]).some(function(k){return ks.indexOf(k)>=0})})}
 function bdCands(G){var A=[],B=[],s1={},s2={};function aS(t,k){t=String(t||"").trim();var n=nzq(t);if(!t||s1[n])return;s1[n]=1;A.push({t:t,k:k||"m"})}function aP(t){t=String(t||"").trim();var n=nzq(t);if(!t||s2[n])return;s2[n]=1;B.push({t:t})}
  G.refs.forEach(function(r){if(r.k=="wish"){var w=S.wish.filter(function(z){return z.id==r.id})[0];if(w)(w.bn||[]).forEach(function(n){if(G.keys.indexOf(wyKey(n.t))<0)return;aS(n.ex,"m");(n.rp||[]).forEach(function(q){aP(q.t)})})}
-  else if(r.k=="att"){var a=S.att.filter(function(z){return z.id==r.id})[0];if(a){aS(a.ex,"m");aP(a.alt);aP(a.pos)}}
+  else if(r.k=="att"){var a=S.att.filter(function(z){return z.id==r.id})[0];if(a){aS(a.ex,"m");aP(a.alt);aP(a.pos);(a.altx||[]).forEach(function(z){aP(z)});(a.posx||[]).forEach(function(z){aP(z)})}}
   else if(r.k=="wyn"){var f=wyFind(r.id);if(f&&f.o&&f.o.ot){(f.o.ot.p||[]).forEach(function(p){aS(p.t,"p")});aP(f.o.ot.bp)}}
   else if(r.k=="bel"){var b=S.bel.filter(function(z){return z.id==r.id})[0];if(b){aS(b.ex,"m");aP(b.p)}}});
  G.keys.forEach(function(k){aP((S.cfg.bwp||{})[k])});return{s:A,p:B}}
@@ -1850,6 +1851,43 @@ var _st40=stepsHtml;stepsHtml=function(i){return _st40(i)+wishBelCard(i)};
 /* ادغام و مهاجرت */
 var _nrm40=nrm;nrm=function(){_nrm40();S.cfg=S.cfg||{};S.cfg.lib=S.cfg.lib||[];S.cfg.bd=S.cfg.bd||[]};
 var _mrg40=mrg;mrg=function(){var el=document.getElementById("im"),v=el?el.value.trim():"";_mrg40();try{var o=bkParse(v),c=o&&o.cfg;if(c){(c.lib||[]).forEach(function(y){var x=bdLib().filter(function(z){return z.id==y.id})[0];if(!x)bdLib().push(y);else(y.keys||[]).forEach(function(k){if((x.keys=x.keys||[]).indexOf(k)<0)x.keys.push(k)})});(c.bd||[]).forEach(function(y){var x=bdList().filter(function(z){return z.id==y.id||(z.keys||[]).some(function(k){return(y.keys||[]).indexOf(k)>=0})})[0];if(!x)bdList().push(y);else{(y.keys||[]).forEach(function(k){if(x.keys.indexOf(k)<0)x.keys.push(k)});(y.pos||[]).forEach(function(p){if(!x.pos.some(function(q){return q.id==p.id}))x.pos.push(p)});if(y.ok)x.ok=1}});save()}}catch(er){}};
+
+/* v41 فلش جمع‌شو برای «همه‌ی نوشته‌ها» و «جست‌وجو» در صفحه‌ی اول (پیش‌فرض بسته)؛ باور مثبت/منفی/جایگزین بی‌نهایت در دفتر؛ جای نتیجه‌گیری در دفتر، خواسته، چرایی و ویرایش پرونده‌ها */
+function cdWrap41(c,title,key,openNow){var d=document.createElement("details");d.className=c.className+" colc";d.style.cssText=c.style.cssText;var o=cdO[key];if(o===undefined)o=!!openNow;d.open=!!o;var s=document.createElement("summary");s.textContent=title;d.appendChild(s);while(c.firstChild)d.appendChild(c.firstChild);d.addEventListener("toggle",function(){cdO[key]=d.open});c.parentNode.replaceChild(d,c);return d}
+function collapse41(){if(tab!="t")return;var m=document.getElementById("m");if(!m)return;Array.prototype.slice.call(m.children).forEach(function(c){if(c.tagName!="DIV"||!c.classList.contains("card"))return;var f=c.firstElementChild;if(!f)return;
+ if(f.tagName=="SELECT"&&(f.getAttribute("onchange")||"").indexOf("nbF=")>=0){cdWrap41(c,"همه‌ی نوشته‌ها","t|nblist41",false);return}
+ if(f.id=="gq")cdWrap41(c,"جست‌وجو","t|search41",!!(gqv&&String(gqv).trim()))})}
+/* باورهای بی‌نهایت + نتیجه‌گیری در کادر دفتر */
+var nbXs={p:[],g:[],a:[]},nbXid="",nbCnV="",nbPend41=null,NBXL={p:["nbp","باور مثبت دیگر"],g:["nbg","باور منفی دیگر"],a:["nba","باور مناسب جایگزین دیگر"]};
+function nbXdraw(k){var w=document.getElementById("nbx_"+k);if(!w)return;var L=NBXL[k];w.innerHTML=nbXs[k].map(function(v,i){return'<textarea class="nbxt" style="min-height:44px" placeholder="'+L[1]+'" oninput="nbXin(\''+k+'\','+i+',this.value)">'+esc(v)+"</textarea>"}).join("")+'<button type="button" class="g" onclick="nbXadd(\''+k+'\')">＋ '+L[1]+"</button>"}
+function nbXin(k,i,v){nbXs[k][i]=v}
+function nbXadd(k){nbXs[k].push("");nbXdraw(k);var w=document.getElementById("nbx_"+k),a=w?w.querySelectorAll("textarea"):[];if(a.length)a[a.length-1].focus()}
+function nbXinject(){var t=document.getElementById("nbt");if(!t)return;var x=nbE?S.att.filter(function(a){return a.id==nbE})[0]:null;
+ if(x){if(nbXid!=x.id){nbXs={p:(x.posx||[]).slice(),g:(x.negx||[]).slice(),a:(x.altx||[]).slice()};nbXid=x.id;nbCnV=x.cn||""}}else if(nbXid){nbXs={p:[],g:[],a:[]};nbXid="";nbCnV=""}
+ if(!document.getElementById("nbcn")){var d=document.createElement("div"),c=document.createElement("textarea");d.innerHTML='<div class="mut" style="margin-top:6px">نتیجه‌گیری (اختیاری)</div>';c.id="nbcn";c.placeholder="از این نوشته چه نتیجه‌ای می‌گیرم؟";c.style.minHeight="60px";c.value=nbCnV;c.addEventListener("input",function(){nbCnV=c.value});d.appendChild(c);t.parentNode.insertBefore(d,t.nextSibling)}
+ Object.keys(NBXL).forEach(function(k){if(document.getElementById("nbx_"+k))return;var b=document.getElementById(NBXL[k][0]);if(!b)return;var w=document.createElement("div");w.id="nbx_"+k;w.className="nbxw";b.parentNode.insertBefore(w,b.nextSibling);nbXdraw(k)})}
+function nbCollect41(){var cn=document.getElementById("nbcn"),o={cn:(cn?cn.value:nbCnV||"").trim(),p:[],g:[],a:[]};["p","g","a"].forEach(function(k){o[k]=nbXs[k].map(function(v){return String(v||"").trim()}).filter(Boolean)});return o}
+function nbApply41(a,o){if(o.cn)a.cn=o.cn;else delete a.cn;[["p","posx"],["g","negx"],["a","altx"]].forEach(function(z){if(o[z[0]].length)a[z[1]]=o[z[0]].slice();else delete a[z[1]]})}
+var _nbSave41=nbSave;nbSave=function(nx){var o=nbCollect41(),ed=nbE,t=document.getElementById("nbt"),has=!!(t&&t.value.trim());
+ if(ed){var x=S.att.filter(function(a){return a.id==ed})[0];if(x&&has)nbApply41(x,o)}else if(has){nbPend41=o;nbXs={p:[],g:[],a:[]};nbXid="";nbCnV="";var e=document.getElementById("nbcn");if(e)e.value=""}
+ try{_nbSave41(nx)}finally{nbPend41=null}};
+var _nbRoute41=nbRoute;nbRoute=function(a,rel){if(nbPend41)nbApply41(a,nbPend41);_nbRoute41(a,rel)};
+/* ویرایش پرونده‌ها: نتیجه‌گیری و باورهای دیگر (هر خط یک باور) */
+SP.att.splice(1,0,["cn","نتیجه‌گیری","ta"]);
+(function(){var a=SP.att,ins=function(after,f){for(var i=0;i<a.length;i++)if(a[i][0]==after){a.splice(i+1,0,f);return}a.push(f)};ins("pos",["posx","باورهای مثبت دیگر (هر خط یک باور؛ هر تعداد)","ml"]);ins("neg",["negx","باورهای منفی دیگر (هر خط یک باور؛ هر تعداد)","ml"]);ins("alt",["altx","باورهای مناسب جایگزین دیگر (هر خط یک باور؛ هر تعداد)","ml"])})();
+["pf","suc","rwd"].forEach(function(k){if(SP[k])SP[k].push(["cn","نتیجه‌گیری","ta"])});
+var _itCtl41=itCtl;itCtl=function(k,x,f){if(f[2]=="ml"){var q="'"+k+"','"+x.id+"','"+f[0]+"'";return'<textarea style="min-height:44px" onchange="itML('+q+',this.value)">'+esc((x[f[0]]||[]).join("\n"))+"</textarea>"}return _itCtl41(k,x,f)};
+function itML(k,id,f,v){var x=itRec(k,id);if(!x)return;var a=String(v).split("\n").map(function(s){return s.trim()}).filter(Boolean);if(a.length)x[f]=a;else delete x[f];save()}
+/* نتیجه‌گیری در خواسته */
+var wcnV="",wcnW=-2;
+function wcnInject(){var t=document.getElementById("wtx");if(!t||document.getElementById("wcn"))return;if(wcnW!==we){wcnW=we;wcnV=we>=0&&S.wish[we]?(S.wish[we].cn||""):""}
+ var d=document.createElement("div"),c=document.createElement("textarea");d.innerHTML='<div class="mut" style="margin-top:6px">نتیجه‌گیری (اختیاری)</div>';c.id="wcn";c.placeholder="از این خواسته چه نتیجه‌ای می‌گیرم؟";c.style.minHeight="60px";c.value=wcnV;c.addEventListener("input",function(){wcnV=c.value});d.appendChild(c);t.parentNode.insertBefore(d,t.nextSibling)}
+var _sw41=saveWish2;saveWish2=function(){var e=document.getElementById("wcn"),v=e?e.value.trim():"",idx=we,n0=S.wish.length;_sw41();var w=idx>=0?S.wish[idx]:(S.wish.length>n0?S.wish[0]:null);if(w){if(v)w.cn=v;else delete w.cn;save()}if(idx>=0||S.wish.length>n0){wcnV="";wcnW=-2}};
+/* نتیجه‌گیری در چرایی و ۵ سوال */
+var _wyNode41=wyNode;wyNode=function(n,depth){var h=_wyNode41(n,depth),key="wySet('"+n.id+"','x',this.value)",i=h.indexOf(key);if(i<0)return h;var j=h.indexOf("</textarea>",i);if(j<0)return h;j+=11;var add='<div class="mut" style="margin-top:6px">نتیجه‌گیری</div><textarea style="min-height:50px" placeholder="از این مورد چه نتیجه‌ای می‌گیرم؟ (اختیاری)" onchange="wySet(\''+n.id+"','cn',this.value)\">"+esc(n.cn||"")+"</textarea>";return h.slice(0,j)+add+h.slice(j)};
+/* راهنمای خروجی هوش مصنوعی */
+(function(){if(typeof KD!="object")return;if(KD.att)KD.att+="، cn=نتیجه‌گیری، posx/negx/altx=باورهای مثبت/منفی/جایگزین دیگر (آرایه)";if(KD.wishes)KD.wishes+="، cn=نتیجه‌گیری"})();
+var _render41=render;render=function(){_render41();try{collapse41();nbXinject();wcnInject()}catch(er){}};
 
 nrm();
 
