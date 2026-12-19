@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- نرمش ذهن · نسخه ۴۵ · ۲۷ آذر ۱۴۰۵ (2026-12-18) · ساعت 16:11 به وقت تهران (12:41 UTC) -->
+<!-- نرمش ذهن · نسخه ۴۷ · ۲۸ آذر ۱۴۰۵ (2026-12-19) · ساعت 08:56 به وقت تهران (05:26 UTC) -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -484,7 +484,7 @@ function synList(A){return A.map(function(z){var i=S.syn.indexOf(z);return'<div 
 vSyn=function(){return'<div class="card"><h2>همزمانی جدید</h2>'+synForm()+'</div><div class="card"><h2>همه‌ی همزمانی‌ها</h2>'+synList(S.syn)+'</div>'};
 addSyn=function(){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""},t=g("yt");if(!t)return;S.syn.unshift({id:"y"+Date.now(),d:dk(),t:t,x:g("yx"),w:g("yw"),lk:g("yl"),bl:g("ybl")});save();render()};
 var _va=vAtt;vAtt=function(){return _va()+'<div class="card"><h2>همزمانی‌ها</h2>'+synForm()+synList(S.syn.slice(0,60))+'</div>'};
-var VER=45,VDT="2026-12-18T12:41:00Z";
+var VER=47,VDT="2026-12-19T05:26:00Z";
 function verShow(){var e=document.getElementById("ver");if(!e)return;var d=new Date(VDT);e.textContent="نسخه "+nf(VER)+" · "+fa(d,{day:"numeric",month:"long",year:"numeric"})+"، ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
 function vzSet(k,f,v){var d=dy(dk(),1);d.vz=d.vz||{};var o=d.vz[k]=d.vz[k]||{done:false,m:0};if(f=="done")o.done=!!v;else{o.m=Math.max(0,+v||0);if(o.m>0)o.done=true}var s=((d.vz.am||{}).m||0)+((d.vz.pm||{}).m||0);d.t=d.t||{};if(s)d.t.visual=s;save();render()}
 function vzBox(d){var V=d.vz||{};return'<div class="st" style="display:block;border-inline-start:4px solid #8a4fc7;padding-inline-start:8px"><b>تجسم در دو نوبت (انجام دادنش لازم است)</b>'+[["am","تجسم صبح، بعد از بیدار شدن"],["pm","تجسم شب، قبل از خواب"]].map(function(p){var o=V[p[0]]||{};return'<div class="row"><label><input type="checkbox" style="width:22px;height:22px" '+(o.done?"checked ":"")+'onchange="vzSet(\''+p[0]+'\',\'done\',this.checked)"> '+p[1]+'</label><input type="number" inputmode="numeric" min="0" placeholder="دقیقه" style="width:84px" value="'+(o.m||"")+'" onchange="vzSet(\''+p[0]+'\',\'m\',this.value)" aria-label="دقیقه"></div>'}).join("")+'<div class="mut">جمع دقیقه‌های این دو نوبت خودکار در عدد بالای تجسم ثبت می‌شود.</div><button class="g" onclick="vzRem()">یادآوری روزانه برای این دو نوبت</button></div>'}
@@ -1926,7 +1926,7 @@ function fbActive(){var m=document.getElementById("m"),best=null;if(!m)return nu
 function fbCtxUpdate(){fbRaf=0;var c=document.getElementById("fctx");if(!c)return;var sec=fbActive();if(!sec){c.style.display="none";fbStripSc=null;fbStripSec=null;fbBarUpdate();return}
  var tl=[fbTitleOf(sec)];Array.prototype.forEach.call(sec.querySelectorAll("details"),function(d){if(!d.open)return;var r=d.getBoundingClientRect();if(r.top<-10&&r.bottom>150){var s=d.querySelector(":scope>summary"),x=s?s.textContent.replace(/\s+/g," ").trim().slice(0,50):"";if(x)tl.push(x)}});
  var f=fbFirstField(sec),v=f?String(f.value||"").replace(/\s+/g," ").trim():"";if(!v){var fs=sec.querySelectorAll("textarea,input[type=text],input:not([type])");for(var i=0;i<fs.length;i++){var q=String(fs[i].value||"").replace(/\s+/g," ").trim();if(q&&!fs[i].closest(".svtop")){v=q;break}}}
- var sc=null;if(fbEl&&document.body.contains(fbEl)&&sec.contains(fbEl))sc=fbScope(fbEl);if(!sc&&f)sc=fbScope(f);if(!sc){var bt=fbBtns(sec);if(bt.length)sc={a:sec,btns:bt}}
+ var sc=null;if(fbEl&&document.body.contains(fbEl)&&sec.contains(fbEl))sc=fbScope(fbEl);
  fbStripSc=sc;fbStripSec=sec;
  document.getElementById("fcm").textContent=v||tl[0];document.getElementById("fcs").textContent="📌 "+tl.join(" ◂ ");var fb=c.querySelector(".fcb");if(fb)fb.style.display=sc?"flex":"none";c.style.display="block";fbBarUpdate()}
 function fbRunS(mode){if(fbStripSc&&document.body.contains(fbStripSc.a))fbDo(fbStripSc,mode)}
@@ -1979,7 +1979,7 @@ function mzOfWish(id){return(S.mz||[]).filter(function(g){return(g.wid||[]).inde
 function mzFind(id){return S.mz.filter(function(g){return g.id==id})[0]}
 function mzGaps(){var L=S.cfg.mzl,P=mzPers(),o=[];L.forEach(function(n,i){if(!S.mz.some(function(g){return g.lev==i}))o.push("در سطح «"+mzLevShort(i)+"» هنوز هدفی ننوشته‌ای.")});
  P.forEach(function(p){if(!S.mz.some(function(g){return g.per==p.id}))o.push("برای مدت «"+p.n+"» ("+mzDur(p.m)+") هنوز هدفی ننوشته‌ای.")});
- S.mz.forEach(function(g){var m=[];if(!(g.x||"").trim())m.push("شرح");if(!(g.wid||[]).length)m.push("خواسته‌ی وصل‌شده");if(!(g.bk||[]).length)m.push("باور مربوط");if(!(g.cn||"").trim())m.push("نتیجه‌گیری");if(!g.per)m.push("مدت");if(m.length)o.push("هدف «"+wgShort(g.t)+"»: "+m.join("، ")+" خالی است.")});return o}
+ S.mz.forEach(function(g){var m=[];if(!(g.x||"").trim())m.push("شرح");if(!(g.wid||[]).length)m.push("خواسته‌ی وصل‌شده");if(!(g.bk||[]).length)m.push("باور مربوط");if(!(g.cn||"").trim())m.push("نتیجه‌گیری");if(!g.per&&!(g.cm>0))m.push("مدت");if(m.length)o.push("هدف «"+wgShort(g.t)+"»: "+m.join("، ")+" خالی است.")});return o}
 function mzGoal(g){var L=S.cfg.mzl,P=mzPers(),G=negAgg().slice(0,25),bk=g.bk||[],bt=G.map(function(x){return x.t});bk.forEach(function(t){if(bt.indexOf(t)<0)bt.push(t)});
  var sel=function(f,opts,v){return'<select onchange="mzSetR(\''+g.id+"','"+f+"',this.value)\">"+opts.map(function(o){return'<option value="'+esc(o[0])+'"'+(String(v)==String(o[0])?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+"</select>"};
  return'<details class="ac" id="mz_'+g.id+'" data-fb="1" style="margin-top:6px"'+(mzO[g.id]?" open":"")+' ontoggle="mzO[\''+g.id+'\']=this.open"><summary>'+(g.done?"✅ ":"☐ ")+"<b>"+esc(g.t)+'</b> <span class="mut">'+esc(mzLevShort(g.lev))+"</span></summary>"
@@ -1988,16 +1988,16 @@ function mzGoal(g){var L=S.cfg.mzl,P=mzPers(),G=negAgg().slice(0,25),bk=g.bk||[]
  +'<div class="mut" style="margin-top:6px">نتیجه‌گیری</div><textarea style="min-height:50px" onchange="mzSet(\''+g.id+"','cn',this.value)\">"+esc(g.cn||"")+"</textarea>"
  +'<div class="mut" style="margin-top:6px">سطح هرم</div>'+sel("lev",L.map(function(n,i){return[i,n]}),g.lev)
  +'<div class="mut" style="margin-top:6px">مدت</div>'+sel("per",[["","بدون مدت"]].concat(P.map(function(p){return[p.id,p.n+" ("+mzDur(p.m)+")"]})),g.per||"")
- +'<label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" style="width:22px;height:22px;flex:none"'+(g.done?" checked":"")+' onchange="mzSetR(\''+g.id+"','done',this.checked)\"> این هدف انجام شد ✓</label>"
+ +'<div class="mut" style="margin-top:6px">یا مدت دلخواه (ماه؛ خالی = همان مدت بالا)</div><input type="number" min="1" value="'+(g.cm||"")+'" onchange="mzCm(\''+g.id+'\',this.value)">'+'<label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" style="width:22px;height:22px;flex:none"'+(g.done?" checked":"")+' onchange="mzSetR(\''+g.id+"','done',this.checked)\"> این هدف انجام شد ✓</label>"
  +'<details class="ac" style="margin-top:6px"><summary class="mut">خواسته‌های وصل‌شده ('+nf((g.wid||[]).length)+")</summary>"+(S.wish.length?S.wish.map(function(w){return'<label style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" style="width:auto"'+((g.wid||[]).indexOf(w.id)>=0?" checked":"")+' onchange="mzTog(\''+g.id+"','wid','"+w.id+"',this.checked)\"> "+esc(w.title)+"</label>"}).join(""):'<div class="mut">هنوز خواسته‌ای ننوشته‌ای.</div>')+"</details>"
  +'<details class="ac" style="margin-top:6px"><summary class="mut">باورهای مربوط ('+nf(bk.length)+")</summary>"+(bt.length?bt.map(function(t,k){return'<label style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" style="width:auto"'+(bk.indexOf(t)>=0?" checked":"")+' data-bt="'+k+'" onchange="mzTogB(\''+g.id+"',this)\"> "+esc(t)+"</label>"}).join(""):'<div class="mut">هنوز باور منفی‌ای ثبت نشده.</div>')+"</details>"
  +'<div class="seg" style="margin-top:8px"><button onclick="mzDone(\''+g.id+'\')">ذخیره</button><button class="d" onclick="mzDel(\''+g.id+'\')">حذف</button></div></details>'}
 function vMz(){var L=S.cfg.mzl,P=mzPers(),G=S.mz,tot=G.length,dn=G.filter(function(g){return g.done}).length,h='';
  var py=[4,3,2,1,0].map(function(i){var n=G.filter(function(g){return g.lev==i}),d=n.filter(function(g){return g.done}).length,w=44+(4-i)*14;return'<button class="mzb'+(mzLvF==i?" on":"")+'" style="width:'+w+'%" onclick="mzLvSet('+i+')">'+esc(mzLevShort(i))+" · "+nf(n.length)+(d?" (✅ "+nf(d)+")":"")+"</button>"}).join("");
  h+='<div class="card nocol"><h2>اهداف من (هرم مزلو)</h2><div>'+(tot?"✅ "+nf(dn)+" هدف انجام‌شده از "+nf(tot)+" هدف 🌱":"هنوز هدفی ننوشته‌ای؛ از هر سطح هرم می‌توانی شروع کنی.")+'</div><div class="mut" style="margin:6px 0">پایین هرم نیازهای پایه است و بالایش رشد و معنا. روی یک سطح بزن تا فقط اهداف همان سطح را ببینی.</div>'+py+'</div>';
- h+='<div class="card nocol"><h2>هدف تازه</h2><textarea id="mzt" style="min-height:70px" placeholder="خط اول = عنوان هدف؛ بقیه = شرح (اختیاری)"></textarea><div class="mut" style="margin-top:6px">سطح هرم</div><select id="mzal" onchange="mzAL=+this.value">'+L.map(function(n,i){return'<option value="'+i+'"'+(mzAL==i?" selected":"")+">"+esc(n)+"</option>"}).join("")+'</select><div class="mut" style="margin-top:6px">مدت</div><select id="mzap" onchange="mzAP=this.value">'+[["","بدون مدت"]].concat(P.map(function(p){return[p.id,p.n+" ("+mzDur(p.m)+")"]})).map(function(o){return'<option value="'+esc(o[0])+'"'+(mzAP==o[0]?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+'</select><div class="seg" style="margin-top:8px"><button onclick="mzAdd(0)">ذخیره</button><button class="g" onclick="mzAdd(1)">ذخیره و بعدی</button></div></div>';
- h+='<div class="card nocol"><div class="mut">مدت</div><div class="seg" style="flex-wrap:wrap">'+['<button class="'+(mzPrF?"g":"")+'" onclick="mzPrSet(\'\')">همه</button>'].concat(P.map(function(p){return'<button class="'+(mzPrF==p.id?"":"g")+'" onclick="mzPrSet(\''+p.id+"')\">"+esc(p.n)+"</button>"})).join("")+"</div></div>";
- var any=false;P.concat([{id:"",n:"بدون مدت",m:0}]).forEach(function(p){if(mzPrF&&mzPrF!=p.id)return;var A=G.filter(function(g){return(g.per||"")==p.id&&(mzLvF<0||g.lev==mzLvF)});if(!A.length)return;any=true;A.sort(function(a,b){return b.lev-a.lev});
+ h+='<div class="card nocol"><h2>هدف تازه</h2><textarea id="mzt" style="min-height:70px" placeholder="خط اول = عنوان هدف؛ بقیه = شرح (اختیاری)"></textarea><div class="mut" style="margin-top:6px">سطح هرم</div><select id="mzal" onchange="mzAL=+this.value">'+L.map(function(n,i){return'<option value="'+i+'"'+(mzAL==i?" selected":"")+">"+esc(n)+"</option>"}).join("")+'</select><div class="mut" style="margin-top:6px">مدت</div><select id="mzap" onchange="mzAP=this.value">'+[["","بدون مدت"]].concat(P.map(function(p){return[p.id,p.n+" ("+mzDur(p.m)+")"]})).map(function(o){return'<option value="'+esc(o[0])+'"'+(mzAP==o[0]?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+'</select><div class="mut" style="margin-top:6px">یا مدت دلخواه خودت (اگر پر کنی همین استفاده می‌شود)</div><div class="row"><input id="mzcu" type="number" min="1" placeholder="عدد، مثلاً ۱۸" style="width:120px"><select id="mzcn" style="width:90px"><option value="1">ماه</option><option value="12">سال</option></select></div><div class="seg" style="margin-top:8px"><button onclick="mzAdd(0)">ذخیره</button><button class="g" onclick="mzAdd(1)">ذخیره و بعدی</button></div></div>';
+ h+='<div class="card nocol"><div class="mut">مدت (برای فیلتر)</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">'+[{id:"",n:"همه"}].concat(P).concat(mzCustomGroups().map(function(c){return{id:c.id,n:mzDur(c.m)+" (دلخواه)"}})).map(function(p){var on=p.id==""?!mzPrF:mzPrF==p.id;return'<button style="flex:0 0 auto;margin:0;padding:4px 10px;font-size:13px;white-space:nowrap;'+(on?"":"background:transparent;color:var(--acc);border:1px solid var(--acc)")+'" onclick="mzPrSet(\''+p.id+"')\">"+esc(p.n)+"</button>"}).join("")+"</div></div>";
+ var any=false;P.concat(mzCustomGroups()).concat([{id:"",n:"بدون مدت",m:0}]).forEach(function(p){if(mzPrF&&mzPrF!=p.id)return;var A=G.filter(function(g){return mzGrp(g)==p.id&&(mzLvF<0||g.lev==mzLvF)});if(!A.length)return;any=true;A.sort(function(a,b){return b.lev-a.lev});
   h+='<details class="card colc" data-fb="1"'+(mzPO[p.id||"none"]?" open":"")+' ontoggle="mzPO[\''+(p.id||"none")+"']=this.open\"><summary>"+esc(p.n)+(p.m?" · "+esc(mzDur(p.m)):"")+" ("+nf(A.length)+" هدف)</summary>"+A.map(mzGoal).join("")+"</details>"});
  if(!any)h+='<div class="card nocol"><div class="mut">'+(tot?"با این فیلتر هدفی نیست.":"")+"</div></div>";
  var gp=mzGaps();h+='<div class="card nocol"><div class="seg"><button class="g" onclick="mzGapTog()">'+(mzGapO?"بستن":"🔍 چه چیزهایی خالی مانده؟ ("+nf(gp.length)+")")+"</button></div>"+(mzGapO?(gp.length?gp.map(function(x){return'<div class="st" style="display:block;margin-top:4px">⬜ '+esc(x)+"</div>"}).join(""):"<div>🎉 همه‌چیز پر است. آفرین!</div>"):"")+"</div>";
@@ -2008,7 +2008,7 @@ function mzGapTog(){mzGapO=!mzGapO;render()}
 function mzLvSet(i){mzLvF=mzLvF==i?-1:i;render()}
 function mzPrSet(id){mzPrF=mzPrF==id?"":id;render()}
 function mzAdd(nx){var e=document.getElementById("mzt"),v=e?e.value.trim():"";if(!v){toast("اول عنوان هدف را بنویس",false);return}var k=v.indexOf("\n"),t=(k<0?v:v.slice(0,k)).trim(),x=k<0?"":v.slice(k+1).trim(),l=document.getElementById("mzal"),p=document.getElementById("mzap");if(l)mzAL=+l.value;if(p)mzAP=p.value;
- S.mz.unshift({id:"mz"+Date.now(),t:t,x:x,cn:"",lev:mzAL,per:mzAP,d:dk(),done:false,wid:[],bk:[]});mzPO[mzAP||"none"]=true;drClr(["mzt"]);belFocus=nx?"mzt":"";save();render()}
+ var cu=document.getElementById("mzcu"),cnn=document.getElementById("mzcn"),cmv=(cu&&+cu.value>0)?Math.round(+cu.value*(+(cnn?cnn.value:1)||1)):0;S.mz.unshift({id:"mz"+Date.now(),t:t,x:x,cn:"",lev:mzAL,per:cmv?"":mzAP,cm:cmv,d:dk(),done:false,wid:[],bk:[]});mzPO[cmv?"c"+cmv:(mzAP||"none")]=true;drClr(["mzt"]);belFocus=nx?"mzt":"";save();render()}
 function mzSet(id,f,v){var g=mzFind(id);if(!g)return;if(f=="t"){v=String(v).replace(/\s*\n\s*/g," ").trim();if(!v){toast("عنوان هدف نباید خالی باشد",false);return}}g[f]=v;save()}
 function mzSetR(id,f,v){var g=mzFind(id);if(!g)return;if(f=="lev")g.lev=+v;else if(f=="per"){g.per=v;mzPO[v||"none"]=true}else if(f=="done")g.done=!!v;mzO[id]=true;save();render()}
 function mzTog(id,f,val,on){var g=mzFind(id);if(!g)return;var a=g[f]=g[f]||[],i=a.indexOf(val);if(on&&i<0)a.push(val);if(!on&&i>=0)a.splice(i,1);save()}
@@ -2134,70 +2134,12 @@ function meLog(k,id){var x=meF(k,id);if(!x)return;var a=x.lg=x.lg||[],t=meT(),i=
 function meDone(k,id){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();meIO[id]=false;save();render()}
 function meDel(k,id){if(!confirm("این مورد حذف شود؟"))return;var a=S.me[k],i=a.map(function(x){return x.id}).indexOf(id);if(i>=0)a.splice(i,1);delete meIO[id];save();render()}
 function meGo(k,id){meO[k]=true;meIO[id]=true;tab="me";render();setTimeout(function(){var e=document.getElementById("mei_"+id);if(e){try{e.scrollIntoView({block:"center"})}catch(er){}}},60)}
-/* ===== دفتر درخواست‌ها ===== */
-var RQ_ST={w:"ساخته شد؛ منتظر تست تو",ok:"تأیید کردی ✓",no:"درست کار نمی‌کند ✗",p:"هنوز کامل نشده / منتظر"},rqF="",rqO={};
-var RQ_SEED=[
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","از کجا به کجا (مسیر رشد)","چهار دسته و وصل‌کردن آن‌ها به هم.","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","۵ سوال","زنجیره‌ی ۵ سوال برای رسیدن به ریشه.","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","اهرم رنج و لذت","۲۱ روز، یادآور، تذکر صفحه‌ی اول و آمار.","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","تعهدنامه","عنوان تعهدنامه بالای صفحه‌ها.","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","نیازها و خواسته‌های قیمت‌دار + نمودار","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","چرایی‌ها (رنگ سطح، یک کادر فعال، ویژگی، آیا، عنوان قابل ویرایش)","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","ستاره قطبی در اول صفحه","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","رسیدن به باور ریشه‌ای (ریشه)","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","باور مشترک چند موضوع","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","شواهد له و علیه یک باور","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","چرایی در خروجی «کپی برای هوش مصنوعی»","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","پیش‌نویس بدون نوع با هشدار","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","جست‌وجو (قابل ویرایش و حذف از نتیجه)","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","جست‌وجوی هم‌معنی (با نفی)","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","منوها پیش‌فرض بسته","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","فارسی‌سازی نام فیلدها","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","منو و نقشه‌ی برچسب‌ها","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","سناریوی خواسته","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","عنوان کادر بالای کادر","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","راهکار، درخت و برگه‌ی چرایی","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","اثبات قانون از ستاره و دفتر","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","دکمه‌ی بازگشت","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","خط اول = تیتر همه‌جا","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","قوانین: فکر، نمره و توضیح","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","دسته چک و گزارش ماه","","w"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","ویرایش و حذف در همه‌جا","کارت‌های آمار و گزارش هنوز فقط خلاصه‌اند.","p"],
-["تا ۲۵ آذر ۱۴۰۵","≤۴۰","ستاره قطبی: «متن می‌ماند»","مشکل بازتولید نشد؛ منتظر گزارش تو با نام دستگاه و مرحله‌ها.","p"],
-["۲۵ آذر ۱۴۰۵","۴۰","پرونده‌ی باورهای منفی با نمونه‌ها، کتابخانه‌ی نمونه‌ها و باور مثبت جایگزین","","w"],
-["۲۵ آذر ۱۴۰۵","۳۸","«=» در متن، تاریخ گذشته، جفت‌تیک‌ها، ثبت تکراری، هشدار دور باطل","","w"],
-["۲۵ آذر ۱۴۰۵","۳۹","شباهت معنایی با «نفی»","","w"],
-["۲۶ آذر ۱۴۰۵","۴۱","باور مثبت/منفی/جایگزین بی‌نهایت در دفتر","","w"],
-["۲۶ آذر ۱۴۰۵","۴۱","جای «نتیجه‌گیری» کنار هر توضیح","هنوز نیست: فرم افزودنِ اثبات/موفقیت/پاداش و چند بخش دیگر.","w"],
-["۲۶ آذر ۱۴۰۵","۴۱","فلش جمع‌شو و پیش‌فرض بسته برای منوهای صفحه‌ی اول","","w"],
-["۲۶ آذر ۱۴۰۵","۴۲","پیام «چه چیزهایی خالی مانده» داخل هر خواسته","","w"],
-["۲۶ آذر ۱۴۰۵","۴۲","اهداف بر اساس هرم مزلو با مدت‌های قابل تنظیم","","w"],
-["۲۶ آذر ۱۴۰۵","۴۲ و ۴۳","کلید «ذخیره» و «ذخیره و بعدی» بالای کادرها و شناور","ذخیره و بعدی یعنی ذخیره و خالی‌شدن فرم برای نوشتن جدید.","w"],
-["۲۶ آذر ۱۴۰۵","۴۲ تا ۴۵","ثابت‌ماندن تیتر و متن اصلی هنگام اسکرول (درشت، رنگی، با دکمه)","در نسخه‌ی ۴۵ مثل فریز اکسل بازنویسی شد: بدون نیاز به کلیک داخل کادر.","w"],
-["۲۶ آذر ۱۴۰۵","۴۲","اصل «همه‌چیز به همه‌چیز ربط دارد»","هر چیز تازه به بقیه‌ی برنامه وصل شود.","w"],
-["۲۶ آذر ۱۴۰۵","۴۳","باور بی‌نهایت در همه‌ی جاهایی که باور هست","ستاره قطبی و افکار؛ «باور مربوطه» تک‌خطی مانده.","w"],
-["۲۶ آذر ۱۴۰۵","قانون کار","تست‌ها به فارسی ساده، نه فقط شماره","","ok"],
-["۲۶ آذر ۱۴۰۵","قانون کار","قبل از گفتن «انجام شد» همه‌ی جاها را بگرد و عکس بگیر","","ok"],
-["۲۶ آذر ۱۴۰۵","۴۴","بخش «من کی هستم؟»","ویژگی‌های مثبت و منفی؛ باید و نباید (قوانین)؛ علاقه‌ها (انجام بده و وقت بگذار) و بی‌علاقه‌ها (حذف کن و دور شو)؛ توانمندی‌ها؛ ضعف‌هایی که باید قوی شوند؛ ضعف‌هایی که به کار نمی‌آید؛ کارهایی که کرده‌ام و ارزششان را نمی‌بینم با مرور روزانه برای برگرداندن عزت‌نفس و اعتمادبه‌نفس.","w"],
-["۲۶ آذر ۱۴۰۵","۴۴","دفتر درخواست‌ها","هر چه از برنامه‌ساز می‌خواهم داخل خود برنامه با شماره ثبت شود تا هیچ‌چیز گم یا پاک نشود.","w"],
-["۲۷ آذر ۱۴۰۵","۴۵","فریز تیتر مثل اکسل برای همه‌ی بخش‌ها","هر جا منوی نوشتن باز می‌شود و زیرمنوهایش از صفحه بزرگ‌تر است و تیتر بالا می‌رود، تیتر آن بخش بالای صفحه بماند؛ مثل فریز سربرگ در جدول اکسل تا انتهای بخش؛ برای همه‌ی بخش‌ها، بدون اینکه لازم باشد داخل کادر کلیک کنم.","w"]];
-function rqAll(){var a=RQ_SEED.map(function(r,i){var id="rq"+("00"+(i+1)).slice(-3),u=S.rqs[id]||{};return{id:id,n:i+1,d:r[0],v:r[1],t:r[2],x:r[3],st:u.st||r[4],note:u.note||"",own:false}});
- var m=a.length;(S.rqx||[]).forEach(function(r,i){var u=S.rqs[r.id]||{};a.push({id:r.id,n:m+i+1,d:r.d,v:"",t:r.t,x:r.x||"",st:u.st||r.st||"p",note:u.note||"",own:true})});return a}
-function rqSet(id,f,v){var u=S.rqs[id]=S.rqs[id]||{};u[f]=v;meSave()}
-function rqSt(id,v){rqSet(id,"st",v);rqO[id]=true;save();render()}
-function rqAdd(nx){var e=document.getElementById("rqt"),v=e?e.value.trim():"";if(!v){toast("درخواستت را بنویس",false);return}var i=v.indexOf("\n");S.rqx.push({id:"rqx"+Date.now(),d:meT(),t:(i<0?v:v.slice(0,i)).trim(),x:i<0?"":v.slice(i+1).trim(),st:"p"});drClr(["rqt"]);belFocus=nx?"rqt":"";save();render()}
-function rqCopy(){var t="دفتر درخواست‌های برنامه‌ی نرمش ذهن\n"+rqAll().map(function(r){return r.n+". "+r.t+" — "+RQ_ST[r.st]+(r.x?" — "+r.x:"")+(r.note?" — یادداشت من: "+r.note:"")}).join("\n");try{navigator.clipboard.writeText(t).then(function(){toast("کپی شد",true)},function(){toast("کپی نشد",false)})}catch(e){toast("کپی نشد",false)}}
-DRP.push("rqt");
-function vRq(){var A=rqAll(),c=function(s){return A.filter(function(r){return r.st==s}).length},h='<div class="card nocol"><h2>دفتر درخواست‌ها</h2><div>✅ '+nf(c("ok"))+' مورد را تأیید کرده‌ای</div><div>'+nf(c("w"))+' مورد منتظر تست تو</div><div>'+nf(A.length)+' درخواست ثبت شده 🌱</div><div class="mut" style="margin:6px 0">هر چه از برنامه‌ساز می‌خواهی اینجا شماره می‌گیرد و هیچ‌وقت پاک نمی‌شود. وضعیت را خودت عوض کن.</div><div class="seg" style="flex-wrap:wrap">'+[["","همه"],["w","منتظر تست"],["p","کامل نشده"],["no","درست کار نمی‌کند"],["ok","تأیید شده"]].map(function(o){return'<button style="flex:1 1 40%" class="'+(rqF==o[0]?"":"g")+'" onclick="rqFSet(\''+o[0]+'\')">'+o[1]+"</button>"}).join("")+'</div><div class="seg" style="margin-top:6px"><button class="g" onclick="rqCopy()">📋 کپی فهرست برای هوش مصنوعی</button></div></div>';
- h+='<div class="card nocol" data-fb="1"><h2>درخواست تازه (خودت اضافه کن)</h2><textarea id="rqt" style="min-height:70px" placeholder="خط اول = عنوان؛ بقیه = شرح"></textarea><div class="seg" style="margin-top:8px"><button onclick="rqAdd(0)">ذخیره</button><button class="g" onclick="rqAdd(1)">ذخیره و بعدی</button></div></div>';
- A.filter(function(r){return!rqF||r.st==rqF}).sort(function(a,b){return b.n-a.n}).forEach(function(r){var q="'"+r.id+"'";h+='<details class="card colc ac" data-fb="1" id="rq_'+r.id+'"'+(rqO[r.id]?" open":"")+' ontoggle="rqO[\''+r.id+'\']=this.open"><summary>'+nf(r.n)+" · "+esc(r.t)+' <span class="mut">· '+RQ_ST[r.st]+"</span></summary>"+(r.x?'<div style="margin-top:4px">'+esc(r.x)+"</div>":"")+'<div class="mut" style="margin-top:4px">'+esc(r.d)+(r.v?" · نسخه‌ی "+esc(r.v):"")+(r.own?" · درخواست خودت":"")+'</div><div class="seg" style="margin-top:6px;flex-wrap:wrap"><button onclick="rqSt('+q+",'ok')\">✓ تأیید کردم</button><button class=\"g\" onclick=\"rqSt("+q+",'no')\">✗ درست کار نمی‌کند</button><button class=\"g\" onclick=\"rqSt("+q+",'w')\">منتظر تست</button></div><div class=\"mut\" style=\"margin-top:6px\">یادداشت من</div><textarea style=\"min-height:50px\" oninput=\"rqSet("+q+",'note',this.value)\">"+esc(r.note)+'</textarea><div class="seg" style="margin-top:6px"><button onclick="rqDone('+q+')">ذخیره</button></div></details>'});
- return h}
-function rqFSet(v){rqF=v;render()}
-function rqDone(id){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();rqO[id]=false;save();render()}
+/* دفتر درخواست‌ها از داخل برنامه برداشته شد؛ حالا در انتهای همین فایل به‌صورت LEDGER نگه‌داری می‌شود (guard.py ledger). */
+function vRq(){tab="m";return vMore()}
 /* اتصال به بقیه‌ی برنامه */
-CL.push(["me","من کی هستم؟"]);CL.push(["rq","دفتر درخواست‌ها"]);
-var _cnt44=cnt;cnt=function(){var c=_cnt44(),n=0;ME_K.forEach(function(k){n+=(S.me[k.k]||[]).length});c.me=n;c.rq=RQ_SEED.length+(S.rqx||[]).length;return c};
-var _vMore44=vMore;vMore=function(){return _vMore44().replace('onclick="go(\'mz\')">اهداف من (هرم مزلو؛ کوتاه‌مدت تا ده‌ساله)</button>','onclick="go(\'mz\')">اهداف من (هرم مزلو؛ کوتاه‌مدت تا ده‌ساله)</button><button class="g" style="display:block;width:100%;margin:6px 0;text-align:right" onclick="go(\'me\')">من کی هستم؟ (ویژگی‌ها، علاقه‌ها، توانمندی‌ها، سابقه‌ی توانایی)</button><button class="g" style="display:block;width:100%;margin:6px 0;text-align:right" onclick="go(\'rq\')">دفتر درخواست‌ها (هر چه ساخته‌ایم، شماره‌دار)</button>')};
+CL.push(["me","من کی هستم؟"]);
+var _cnt44=cnt;cnt=function(){var c=_cnt44(),n=0;ME_K.forEach(function(k){n+=(S.me[k.k]||[]).length});c.me=n;return c};
+var _vMore44=vMore;vMore=function(){return _vMore44().replace('onclick="go(\'mz\')">اهداف من (هرم مزلو؛ کوتاه‌مدت تا ده‌ساله)</button>','onclick="go(\'mz\')">اهداف من (هرم مزلو؛ کوتاه‌مدت تا ده‌ساله)</button><button class="g" style="display:block;width:100%;margin:6px 0;text-align:right" onclick="go(\'me\')">من کی هستم؟ (ویژگی‌ها، علاقه‌ها، توانمندی‌ها، سابقه‌ی توانایی)</button>')};
 var _bk44=bkNudge;bkNudge=function(){return(tab=="t"?meDaily(false):"")+_bk44()};
 var _corpus44=corpus;corpus=function(){var o=_corpus44();ME_K.forEach(function(c){(S.me[c.k]||[]).forEach(function(x){o.push({k:"me",sec:c.k,id:x.id,t:x.t,tx:(x.t||"")+" "+(x.x||"")+" "+(x.cn||"")+" "+(x.p||""),tg:[c.ti]})})});return o};
 var _corpRow44=corpRow;corpRow=function(c){if(c&&c.k=="me"){var x=null,cf=null;ME_K.forEach(function(q){var f=meF(q.k,c.id);if(f){x=f;cf=q}});if(!x)return"";return'<div class="st" style="display:block"><span class="pill">'+cf.ic+" من کی هستم؟</span> <b>"+esc(x.t)+'</b><button class="g" onclick="meGo(\''+cf.k+"','"+x.id+"')\">برو به آن ←</button></div>"}return _corpRow44(c)};
@@ -2205,6 +2147,56 @@ var _wgp44=wishGapPanel;wishGapPanel=function(i){var h=_wgp44(i),w=S.wish[i];if(
 var _mrg44=mrg;mrg=function(){var o=null;try{o=bkParse(document.getElementById("im").value.trim())}catch(e){}_mrg44();if(o){try{var m=o.me;if(m){ME_K.forEach(function(c){(m[c.k]||[]).forEach(function(y){if(!meF(c.k,y.id))S.me[c.k].push(y)})});if(m.who&&!S.me.who)S.me.who=m.who;if(m.whoCn&&!S.me.whoCn)S.me.whoCn=m.whoCn;(m.rv||[]).forEach(function(d){if(S.me.rv.indexOf(d)<0)S.me.rv.push(d)})}Object.keys(o.rqs||{}).forEach(function(k){if(!S.rqs[k])S.rqs[k]=o.rqs[k]});(o.rqx||[]).forEach(function(r){if(!S.rqx.some(function(z){return z.id==r.id}))S.rqx.push(r)});save();render()}catch(e){}}};
 var _pack44=pack;pack=function(){var s=_pack44();try{var a=s.indexOf("```json\n"),b=s.lastIndexOf("\n```");if(a<0||b<a)return s;var o=JSON.parse(s.slice(a+8,b)),has=false;ME_K.forEach(function(c){if((S.me[c.k]||[]).length)has=true});if(has||S.me.who){o.me=S.me}if((S.rqx||[]).length||Object.keys(S.rqs||{}).length){o.rqs=S.rqs;o.rqx=S.rqx}return s.slice(0,a)+"```json\n"+JSON.stringify(o)+s.slice(b)+(o.me?"\nme=«من کی هستم؟»: who=تعریف خودم، pos/neg=ویژگی‌های مثبت/منفی، like/dis=علاقه‌ها/بی‌علاقه‌ها (lg=تاریخ‌های وقت‌گذاشتن، wk=هدف هفتگی، st وضعیت، p برنامه)، str=توانمندی‌ها، weak=ضعف‌هایی که باید قوی شود، skip=ضعف‌های بی‌اهمیت، ach=کارهای انجام‌شده، rv=روزهای مرور؛ wid/gid=خواسته/هدف وصل‌شده":"")}catch(e){return s}};
 var _render44=render;render=function(){_render44();try{if(tab=="t"){var m=document.getElementById("m"),c=null;Array.prototype.forEach.call(m.children,function(e){var h=e.querySelector&&e.querySelector(":scope>h2");if(h&&h.textContent.indexOf("مرور روزانه")>=0)c=e});var dn=m.querySelector(".dn");if(c&&dn&&dn.nextElementSibling!==c)m.insertBefore(c,dn.nextElementSibling)}}catch(er){}};
+
+function mzGrp(g){return g.per?g.per:(g.cm>0?"c"+g.cm:"")}
+function mzCustomGroups(){var s={};(S.mz||[]).forEach(function(g){if(!g.per&&g.cm>0)s[g.cm]=1});return Object.keys(s).map(Number).sort(function(a,b){return a-b}).map(function(m){return{id:"c"+m,n:"مدت دلخواه",m:m}})}
+function mzCm(id,v){var g=mzFind(id);if(!g)return;var m=Math.round(+v)||0;g.cm=m>0?m:0;if(g.cm>0)g.per="";mzO[id]=true;save();render()}
+/* v46 «افزودن اول، زیرش موارد قبلی» برای همه‌ی فهرست‌ها؛ افزودن در قوانین؛ مدت دلخواه اهداف؛ بررسی سلامت برنامه (ضد پاک‌شدن کد) */
+(function(){var st=document.createElement("style");st.textContent=".mgl{margin-top:10px}.mgl>.card,.mgl>details{box-shadow:none;margin:8px 0;border:1px solid var(--line);border-radius:10px}#hbanner{position:fixed;left:0;right:0;top:0;z-index:9999;background:#b00020;color:#fff;padding:10px 12px;font-size:14px;line-height:1.7}#hbanner button{margin:6px 4px 0 0;background:#fff;color:#b00020;border:0;border-radius:8px;padding:6px 12px;font-weight:700}";document.head.appendChild(st)})();
+var MG={
+y:[{a:"همزمانی جدید",l:["همه‌ی همزمانی‌ها"],title:"همزمانی‌ها",cnt:function(){return S.syn.length}}],
+o:[{a:"نتیجه‌ی دیگران",nx:1}],
+p:[{a:"اثبات قانون",l:["خواستم و دوست داشتم","نخواستم و دوست نداشتم"]}],
+ck:[{a:"دسته چک",l:["آخرین خرج‌ها"]}],
+nd:[{a:"نیازها و خواسته‌های قیمت‌دار",l:["فهرست"]}],
+gr:[{a:"از کجا به کجا",l:["فهرست"]}],
+cm:[{a:"تعهدنامه",l:["تعهدها"]}],
+a:[{a:"دفتر یادداشت",nx:2}],
+t:[{a:"دفتر یادداشت",l:["همه‌ی نوشته‌ها"]}],
+w:[{a:"خواسته‌ی جدید",l:["خواسته‌های من","به‌دست‌آمده‌ها"],title:"خواسته‌ها",cnt:function(){return S.wish.length}}],
+h:[{a:"چرایی‌ها",rest:1}],
+th:[{a:"باور منفی جدید",rest:1,title:"باورها — افزودن و فهرست",cnt:function(){return S.thoughts.length}}],
+mz:[{a:"هدف تازه",rest:1,stop:["چه چیزهایی خالی","⚙"],title:"اهداف — افزودن و فهرست",cnt:function(){return S.mz.length}}]};
+function mgNorm(s){return String(s||"").replace(/[\u200c\s]+/g,"")}
+function mgTitle(c){var e=c.querySelector(":scope>summary")||c.querySelector(":scope>h2");return e?mgNorm(e.textContent):""}
+function mgFind(m,p){p=mgNorm(p);var r=null;Array.prototype.forEach.call(m.children,function(c){if(!r&&mgTitle(c).indexOf(p)==0)r=c});return r}
+function mgRun(){var sp=MG[tab],m=document.getElementById("m");if(!sp||!m)return;sp.forEach(function(s){var A=mgFind(m,s.a);if(!A)return;var L=[];
+ if(s.l)s.l.forEach(function(p){var x=mgFind(m,p);if(x&&x!==A)L.push(x)});
+ if(s.nx){var n=A.nextElementSibling,i=0;while(n&&i<s.nx){L.push(n);n=n.nextElementSibling;i++}}
+ if(s.rest){var n2=A.nextElementSibling;while(n2){var tx=n2.textContent||"";if(s.stop&&s.stop.some(function(z){return mgNorm(tx).indexOf(mgNorm(z))>=0}))break;L.push(n2);n2=n2.nextElementSibling}}
+ if(s.title){var h=A.querySelector(":scope>summary")||A.querySelector(":scope>h2");if(h){var c=s.cnt?s.cnt():null;h.textContent=s.title+(c!=null?" ("+nf(c)+")":"")}}
+ if(!L.length)return;var w=document.createElement("div");w.className="mgl";var hd=document.createElement("div");hd.className="mut";hd.innerHTML="<b>موارد قبلی</b>";w.appendChild(hd);L.forEach(function(x){w.appendChild(x)});A.appendChild(w)})}
+/* قوانین و اساس‌نامه: افزودن اول هر منو */
+DRP.push("lwa");
+function lwAdd2(nx){var e=document.getElementById("lwa"),v=e?e.value.trim():"";if(!v)return;var i=v.indexOf("\n"),t=(i<0?v:v.slice(0,i)).trim(),x=i<0?"":v.slice(i+1).trim();S.law.push({id:"l"+Date.now(),t:t,x:x});drClr(["lwa"]);belFocus=nx?"lwa":"";save();render()}
+function lawFix(){if(tab!="q")return;var m=document.getElementById("m");if(!m)return;Array.prototype.forEach.call(m.children,function(c){var t=mgTitle(c),sm=c.querySelector(":scope>summary");if(!sm)return;
+ if(t.indexOf("قانوناساسی(")==0&&!c.querySelector("#lwa")){var b=document.createElement("div");b.innerHTML='<textarea id="lwa" style="min-height:70px" placeholder="مورد تازه‌ی قانون اساسی: خط اول = تیتر، بقیه = متن"></textarea><div class="seg" style="margin:6px 0 10px"><button onclick="lwAdd2(0)">ذخیره</button><button class="g" onclick="lwAdd2(1)">ذخیره و بعدی</button></div>';sm.parentNode.insertBefore(b,sm.nextSibling)}
+ if(t.indexOf("قوانین(")==0){var ta=c.querySelector("#rla");if(ta&&ta.previousElementSibling!==sm&&!c.querySelector(":scope>.lfix")){var n1=ta.nextElementSibling,n2=n1?n1.nextElementSibling:null,w=document.createElement("div");w.className="lfix";w.appendChild(ta);if(n1)w.appendChild(n1);if(n2&&/چند قانون/.test(n2.textContent))w.appendChild(n2);sm.parentNode.insertBefore(w,sm.nextSibling)}}})}
+/* قوانین فهرست‌شده: نوار ثابت فقط وقتی مربوط است */
+/* ===== بررسی سلامت برنامه (ضد پاک‌شدن کد) ===== */
+var FEAT_FN="DH DI DL DS E EA EH EL EM ES ESR EW EX FD FE NE PA PD PE TA TD TDY TR WAN WAP WAR WD WDI WE WIM WR WRd _addTh43 _aiPack38 _asy34 _atAdd38 _ath34 _belRow28 _belRow34 _bk44 _bla34 _chBox26 _chBox30 _chRep30 _cnt32 _cnt34 _cnt35 _cnt36 _cnt42 _cnt44 _corpRow42 _corpRow44 _corpus35 _corpus36 _corpus42 _corpus44 _itBody34 _itBody36 _itCtl32 _itCtl35 _itCtl36 _itCtl41 _itHead29 _itPrev34 _itPrev35 _itPrev36 _itSet38 _itTags29 _lws34 _mrg32 _mrg34 _mrg35 _mrg36 _mrg40 _mrg42 _mrg44 _nbAdd19 _nbAdd26 _nbAdd32 _nbAdd33 _nbAdd34 _nbCard19 _nbCard29 _nbCard31 _nbCard32 _nbCard34 _nbCard38 _nbCardSrc _nbRoute19 _nbRoute31 _nbRoute32 _nbRoute34 _nbRoute38 _nbRoute41 _nbSave32 _nbSave38 _nbSave41 _nrm17 _nrm18 _nrm19 _nrm22 _nrm23 _nrm25 _nrm28 _nrm29 _nrm31 _nrm32 _nrm34 _nrm35 _nrm36 _nrm38 _nrm40 _nrm42 _nrm44 _nsAdd25 _nsAdd32 _nsAdd33 _nsAdd43 _nsBody23 _nsCard25 _nsCard27 _nsCard32 _nsCard33 _nsRow25 _nsRow26 _nsRow28 _nsRow31 _nsRow32 _nsRow34 _nsRow43 _nsa34 _pack42 _pack44 _perKeys24 _pfs34 _prCard22 _prCard23 _prCard31 _rb31 _render19 _render21 _render25 _render29 _render30 _render32 _render34 _render36 _render38 _render41 _render42 _render44 _render46 _reqBox29 _sc34 _sh _sh34 _sim39 _st40 _stDay25 _stDay28 _stDay32 _stDay35 _stDay36 _sw _sw34 _sw41 _vAll29 _vAll34 _vAtt25 _vAtt36 _vBel26 _vBel28 _vBel32 _vBel40 _vLaw32 _vMore29 _vMore32 _vMore34 _vMore35 _vMore36 _vMore42 _vMore44 _vMore46 _vNs28 _vRes19 _vRes22 _vRes24 _vRes28 _vRes32 _vRes35 _vRes36 _vSet34 _vTh43 _vToday19 _vWish26 _vWish28 _vWish30 _vWish35 _va _vf _vw18 _wbc42 _wfx _wgp44 _wkData25 _wkReport25 _wv _wyAdd38 _wyNode41 _wyTopic36 aNames addAff addAtt addAul addInd addJ addOth addRem addScore addSend addSig addSt addSyn addTask addTh addW aiEmpty aiPack ansTh appHealth applyAI atAdd atCancel atEdit atPick atTicks atUpd attCard auSum audForm avg backBtn bdAdP bdAdS bdCands bdCard bdFind bdG bdGet bdKey bdLAdd bdLib bdLibCard bdList bdOk bdOpen bdPAdd bdPDel bdPSet bdPStar bdRow bdSAdd bdSDel bdSLink bdSSet bdSUnl bdSamples bdSave bdSt bdh belAdd belCard belCatAdd belCatDel belCatRen belCats belDel belForm belRow belSel belSet bkMsg bkNudge bkParse bkText blDl bwCard bwDates bwEnc bwEv bwNote bwWork cdWrap41 chAct chBox chDel chEnd chRen chRep chReports chStart chk ckAdd ckCfg ckCopy ckRange ckReport ckSetCard ckStart ckStats cmAdd cmBanner cmCard cmCheck cmDel cmResCard cmRow cmSet cmSt cmTrack cnt collapse41 collapseCards corpRow corpus cp cpBk cuApply cuBar dAdd dates dayDiff dayDo dayRow def delAff delAtt delInd delOth delRem delSyn delTask delTh delW delWish dk dl dlt drClr drRestore drSave draftWarn dv dy edNo edOk edit editW eqDom eqFind eqLabels eqParse eqRe esc exAdd exDraw exIn exInject exTake fa fbActive fbBarUpdate fbBtns fbChain fbCtxGo fbCtxSoon fbCtxUpdate fbDo fbFields fbFirstField fbHasField fbHasTop fbHide fbInject fbIsSave fbObserve fbPos fbRun fbRunS fbScope fbTitleOf fbTop feAdd feForm feLines feName feSel fixBoxes fixDig g2j gAddP gBlank gClose gDate gDel gDelItem gDelP gEdit gFields gGet gP gRec gSet gSetP gShow gWire go goBack gqGo gqN gqRes grAdd grAnswer grCard grCatAdd grCats grCopy grDel grFrom grLink grLinks grRow grSearch grSet grUnlink grow growAll gtAdd gtDay gtForm hasNeg hbCopy hbShow hcRun healthCard histHtml hp imgRead imp insCard isDoneTag iso isum it itArr itBody itCtl itDate itDel itDone itFlags itHead itML itNewTag itPaint itPrev itRec itSet itT itTS itTag itTags itTitle itg j2g j2s jForm jImgSel jList kLab keys kpApply kpReset kpSave lawFix lf lkH load lvAdd lvAddItem lvAddTask lvBody lvCard lvCol lvDef lvDel lvDelIt lvEditIt lvEditQ lvF lvFindIt lvItem lvLink lvRead lvRemSync lvResCard lvSet lvSt lvTick lvTrack lvUnlink lwAdd2 lwCancel lwDel lwEdit lwOpen lwRead lwSave mTot markBk meAdd meBadge meC meDaily meDel meDone meExAdd meExItem meF meGapTog meGaps meGo meItem meLast7 meLinks meLog meRv meRvMore meSave meSec meSetI meSetR meStreak meT meTog meWho meWhoDone mgFind mgNorm mgRun mgTitle mny moodOf mrg msg mzAdd mzCm mzCustomGroups mzDel mzDone mzDur mzFind mzGapTog mzGaps mzGo mzGoal mzGrp mzLSet mzLevShort mzLvSet mzOfWish mzPAdd mzPDel mzPSet mzPerName mzPers mzPrSet mzSet mzSetR mzTog mzTogB native navH nbAdd nbApply41 nbCancel nbCard nbCollect41 nbEdit nbImgSel nbItem nbPfPanel nbRoute nbSave nbTools nbUpd nbWyPanel nbXadd nbXdraw nbXin nbXinject ndAdd ndBars ndFilterBar ndItems ndLegend ndMonths ndResCard ndSet ndStatHtml ndStats needTag negAgg negReport negTaskHtml nf nrm nsAdd nsAdd2 nsAvgFa nsBelForm nsBody nsC nsCard nsCarry nsDate nsDel nsFF nsLabel nsO nsR nsRow nsSet nsStat nsSum nsTick nsXAdd nsXBlock nsXDel nsXSet nz nzq oldNotes openAnc openW otBwp otCopy otDel otHas otO otOpts otP otPAdd otPDel otPanel otSave otSet otSheet pK pack pdays pdone peBox perBar perKeys pfBtn pfCancel pfDel pfEdit pfFrom pfKind pfRead pfSave phLabels plan postRender pr prCard prDk prDone q5Results q5TopicAdd readBk refCorp render repTh reqBox riAdd riDel riEd rlAdd rlCopy rlD rlDel rlEdit rlGet rlKey rlNote rlSet rlT rqAdd rqAll rqCopy rqDone rqFSet rqSet rqSt rrCard rrOn rrToggle rsBar rsCard rsNote rsScore rsSet ruleScoreExport rwAdd rwFill rwGive rwNudge rwPick rwPool save saveWish saveWish2 scAdd sched scnAdd scnDel scnHtml scnSet searchCard setAu setI setOb setR setS setSn setT setX sh shareBk sim simBuild simClusters simConc simNorm slEdit slRender sm snCard spFix spOn spToggle spark spl spt stDay stTable stepsHtml streak svNext syAdd syDel synCard synForm synList tagGo tagGroups tagLines tagMap tagMapCard tagPill tagRen tbApply tbSet tblCard tdn thXAdd thXBlock thXDel thXSet tickSt tickUI tickW tk tkBundles tkGroup tkPairs tkRender tkToggle toast togRem tpSet vAll vAtt vBel vCk vCm vExport vFreq vGr vLaw vLv vMe vMore vMz vNd vNg vNs vOth vOthDay vPf vProof vQ5 vRes vRq vSet vSim vStats vSyn vThoughts vToday vVal vWhy vWish vWish2 valBody verShow visLim vzBox vzLines vzRem vzSet wImgSel wbDraftForm wbHtml wcnInject wdAdd wdDel wdShow wdbList wfView wfx wgFocus wgShort wgTog whySync winCard wishAuto wishBelAdd wishBelCard wishCard wishDoneFix wishGapCard wishGapPanel wishGaps wishParts wkCopy wkData wkDt wkIdx wkReport wyAS wyAdd wyAuto wyBtns wyClose wyCopy wyCount wyDel wyDone wyEach wyEachT wyEditF wyEditNQ wyEditQ wyFillA wyFind wyForm wyFromDiary wyGetQ wyGo wyGoto wyHue wyId wyKey wyKind wyKinds wyLoopWarn wyNode wyNum wyPath wyPills wyPol wyReport wySet wySheet wyTog wyTopic wyTopicAdd wyTopicSel zList",FEAT_TABS="t th s w y m a o r c x p q b n v z h k ck nd ng gr q5 lv cm mz me",FEAT_REMOVED=" rqAll rqSet rqSt rqAdd rqCopy rqFSet rqDone ";
+function appHealth(deep){var miss=[],te=[],n=0;FEAT_FN.split(" ").forEach(function(f){if(!f||FEAT_REMOVED.indexOf(" "+f+" ")>=0)return;n++;if(typeof window[f]!="function")miss.push(f)});
+ 
+ if(deep){var cur=tab,ok=0;FEAT_TABS.split(" ").forEach(function(k){try{tab=k;render();var l=document.getElementById("m").innerHTML.length;if(l<40)te.push(k+": صفحه خالی");else ok++}catch(e){te.push(k+": "+String(e.message).slice(0,60))}});tab=cur;try{render()}catch(e){}}
+ return{miss:miss,te:te,n:n}}
+function hbShow(r){var b=document.getElementById("hbanner");if(!b){b=document.createElement("div");b.id="hbanner";document.body.appendChild(b)}b.innerHTML="⚠ بخش‌هایی از برنامه گم شده‌اند ("+r.miss.length+"): "+esc(r.miss.slice(0,8).join("، "))+(r.miss.length>8?" ...":"")+'<br>این نسخه‌ی برنامه ناقص است. به هوش مصنوعی بگو: «نسخه‌ی قبلی را بردار و فقط این‌ها را برگردان، چیزی پاک نکن».<br><button onclick="hbCopy()">کپی گزارش</button><button onclick="document.getElementById(\'hbanner\').remove()">بستن</button>'}
+function hbCopy(){var r=appHealth(false),t="گزارش سلامت نرمش ذهن نسخه‌ی "+VER+": "+r.miss.length+" مورد گم‌شده:\n"+r.miss.join("\n");try{navigator.clipboard.writeText(t).then(function(){toast("کپی شد",true)})}catch(e){}}
+function healthCard(){return'<div class="card nocol"><h2>🛡 سلامت برنامه</h2><div class="mut">بررسی می‌کند چیزی از نسخه‌های قبلی گم نشده باشد.</div><div class="seg" style="margin-top:6px"><button class="g" onclick="hcRun()">بررسی همه‌ی بخش‌ها</button></div><div id="hcout" style="margin-top:6px"></div></div>'}
+function hcRun(){var r=appHealth(true),o=document.getElementById("hcout");if(!o)return;o.innerHTML=(r.miss.length||r.te.length?'<div style="color:#b00020">⚠ '+nf(r.miss.length)+" مورد گم‌شده"+(r.te.length?"، "+nf(r.te.length)+" صفحه با خطا":"")+"</div>"+esc(r.miss.concat(r.te).join("، "))+'<div class="seg" style="margin-top:6px"><button class="g" onclick="hbCopy()">کپی گزارش برای هوش مصنوعی</button></div>':"✅ همه‌ی "+nf(r.n)+" قابلیت ثبت‌شده سر جایشان هستند، همه‌ی صفحه‌ها بالا می‌آیند. نسخه‌ی "+nf(VER))}
+var _vMore46=vMore;vMore=function(){return _vMore46()+healthCard()};
+setTimeout(function(){try{var r=appHealth(false);if(r.miss.length)hbShow(r)}catch(e){}},1500);
+/* راه‌اندازی */
+var _render46=render;render=function(){_render46();try{mgRun();lawFix()}catch(er){}};
 
 var _render42=render;render=function(){_render42();try{exInject();fbInject();fbObserve();fbCtxSoon()}catch(er){}};
 
@@ -2214,3 +2206,57 @@ sched();render();
 </script>
 </body>
 </html>
+<!--LEDGER دفتر درخواست‌ها؛ فقط به انتها اضافه شود؛ ردیف: شماره | تاریخ | نسخه | وضعیت(w ساخته‌شد منتظر تست، ok تأیید، no خراب، p ناقص) | عنوان | شرح
+1 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | از کجا به کجا (مسیر رشد) | چهار دسته و وصل‌کردن آن‌ها به هم.
+2 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | ۵ سوال | زنجیره‌ی ۵ سوال برای رسیدن به ریشه.
+3 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | اهرم رنج و لذت | ۲۱ روز، یادآور، تذکر صفحه‌ی اول و آمار.
+4 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | تعهدنامه | عنوان تعهدنامه بالای صفحه‌ها.
+5 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | نیازها و خواسته‌های قیمت‌دار + نمودار | -
+6 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | چرایی‌ها (رنگ سطح، یک کادر فعال، ویژگی، آیا، عنوان قابل ویرایش) | -
+7 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | ستاره قطبی در اول صفحه | -
+8 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | رسیدن به باور ریشه‌ای (ریشه) | -
+9 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | باور مشترک چند موضوع | -
+10 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | شواهد له و علیه یک باور | -
+11 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | چرایی در خروجی «کپی برای هوش مصنوعی» | -
+12 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | پیش‌نویس بدون نوع با هشدار | -
+13 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | جست‌وجو (قابل ویرایش و حذف از نتیجه) | -
+14 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | جست‌وجوی هم‌معنی (با نفی) | -
+15 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | منوها پیش‌فرض بسته | -
+16 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | فارسی‌سازی نام فیلدها | -
+17 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | منو و نقشه‌ی برچسب‌ها | -
+18 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | سناریوی خواسته | -
+19 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | عنوان کادر بالای کادر | -
+20 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | راهکار، درخت و برگه‌ی چرایی | -
+21 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | اثبات قانون از ستاره و دفتر | -
+22 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | دکمه‌ی بازگشت | -
+23 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | خط اول = تیتر همه‌جا | -
+24 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | قوانین: فکر، نمره و توضیح | -
+25 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | w | دسته چک و گزارش ماه | -
+26 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | p | ویرایش و حذف در همه‌جا | کارت‌های آمار و گزارش هنوز فقط خلاصه‌اند.
+27 | تا ۲۵ آذر ۱۴۰۵ | ≤۴۰ | p | ستاره قطبی: «متن می‌ماند» | مشکل بازتولید نشد؛ منتظر گزارش تو با نام دستگاه و مرحله‌ها.
+28 | ۲۵ آذر ۱۴۰۵ | ۴۰ | w | پرونده‌ی باورهای منفی با نمونه‌ها، کتابخانه‌ی نمونه‌ها و باور مثبت جایگزین | -
+29 | ۲۵ آذر ۱۴۰۵ | ۳۸ | w | «=» در متن، تاریخ گذشته، جفت‌تیک‌ها، ثبت تکراری، هشدار دور باطل | -
+30 | ۲۵ آذر ۱۴۰۵ | ۳۹ | w | شباهت معنایی با «نفی» | -
+31 | ۲۶ آذر ۱۴۰۵ | ۴۱ | w | باور مثبت/منفی/جایگزین بی‌نهایت در دفتر | -
+32 | ۲۶ آذر ۱۴۰۵ | ۴۱ | w | جای «نتیجه‌گیری» کنار هر توضیح | هنوز نیست: فرم افزودنِ اثبات/موفقیت/پاداش و چند بخش دیگر.
+33 | ۲۶ آذر ۱۴۰۵ | ۴۱ | w | فلش جمع‌شو و پیش‌فرض بسته برای منوهای صفحه‌ی اول | -
+34 | ۲۶ آذر ۱۴۰۵ | ۴۲ | w | پیام «چه چیزهایی خالی مانده» داخل هر خواسته | -
+35 | ۲۶ آذر ۱۴۰۵ | ۴۲ | w | اهداف بر اساس هرم مزلو با مدت‌های قابل تنظیم | -
+36 | ۲۶ آذر ۱۴۰۵ | ۴۲ و ۴۳ | w | کلید «ذخیره» و «ذخیره و بعدی» بالای کادرها و شناور | ذخیره و بعدی یعنی ذخیره و خالی‌شدن فرم برای نوشتن جدید.
+37 | ۲۶ آذر ۱۴۰۵ | ۴۲ تا ۴۵ | w | ثابت‌ماندن تیتر و متن اصلی هنگام اسکرول (درشت، رنگی، با دکمه) | در نسخه‌ی ۴۵ مثل فریز اکسل بازنویسی شد: بدون نیاز به کلیک داخل کادر.
+38 | ۲۶ آذر ۱۴۰۵ | ۴۲ | w | اصل «همه‌چیز به همه‌چیز ربط دارد» | هر چیز تازه به بقیه‌ی برنامه وصل شود.
+39 | ۲۶ آذر ۱۴۰۵ | ۴۳ | w | باور بی‌نهایت در همه‌ی جاهایی که باور هست | ستاره قطبی و افکار؛ «باور مربوطه» تک‌خطی مانده.
+40 | ۲۶ آذر ۱۴۰۵ | قانون کار | ok | تست‌ها به فارسی ساده، نه فقط شماره | -
+41 | ۲۶ آذر ۱۴۰۵ | قانون کار | ok | قبل از گفتن «انجام شد» همه‌ی جاها را بگرد و عکس بگیر | -
+42 | ۲۶ آذر ۱۴۰۵ | ۴۴ | w | بخش «من کی هستم؟» | ویژگی‌های مثبت و منفی؛ باید و نباید (قوانین)؛ علاقه‌ها (انجام بده و وقت بگذار) و بی‌علاقه‌ها (حذف کن و دور شو)؛ توانمندی‌ها؛ ضعف‌هایی که باید قوی شوند؛ ضعف‌هایی که به کار نمی‌آید؛ کارهایی که کرده‌ام و ارزششان را نمی‌بینم با مرور روزانه برای برگرداندن عزت‌نفس و اعتمادبه‌نفس.
+43 | ۲۶ آذر ۱۴۰۵ | ۴۴ | w | دفتر درخواست‌ها | هر چه از برنامه‌ساز می‌خواهم داخل خود برنامه با شماره ثبت شود تا هیچ‌چیز گم یا پاک نشود.
+44 | ۲۷ آذر ۱۴۰۵ | ۴۵ | w | فریز تیتر مثل اکسل برای همه‌ی بخش‌ها | هر جا منوی نوشتن باز می‌شود و زیرمنوهایش از صفحه بزرگ‌تر است و تیتر بالا می‌رود، تیتر آن بخش بالای صفحه بماند؛ مثل فریز سربرگ در جدول اکسل تا انتهای بخش؛ برای همه‌ی بخش‌ها، بدون اینکه لازم باشد داخل کادر کلیک کنم.
+45 | ۲۸ آذر ۱۴۰۵ | ۴۶ | w | مدت قابل تنظیم برای هر هدف (مدت دلخواه) | مدت فقط از فهرست ثابت نباشد؛ برای هر هدف مدت دلخواه (ماه یا سال) بنویسم.
+46 | ۲۸ آذر ۱۴۰۵ | ۴۶ | w | فونت چیپ‌های مدت کوچک شود تا در کادر جا شوند | -
+47 | ۲۸ آذر ۱۴۰۵ | ۴۶ | w | در قوانین و اساس‌نامه‌ها بخش «افزودن» اول هر منو باشد | -
+48 | ۲۸ آذر ۱۴۰۵ | ۴۶ | w | الگوی «منو که باز شد اول افزودن، زیرش موارد قبلی» برای همه‌ی بخش‌ها | نمونه‌ی همزمانی‌ها. برای هر چیزی که فهرست می‌شود.
+49 | ۲۸ آذر ۱۴۰۵ | ۴۶ | p | ویرایش، حذف و افزودن برای هر متن در هر بخش و هر قسمت | «همه‌ی بخش‌ها یعنی همه‌ی بخش‌ها». در بیشتر فهرست‌ها هست؛ اگر جایی ناقص بود در یادداشت همین ردیف بنویس.
+50 | ۲۸ آذر ۱۴۰۵ | ۴۶ | w | دکمه‌های نوار ثابت فقط جایی که به نوشتن مربوط است | -
+51 | ۲۸ آذر ۱۴۰۵ | ۴۶ | w | جلوگیری از پاک‌شدن کدهای قبلی (راهکار اصولی) | بررسی سلامت داخل برنامه، فایل guard.py، بخش‌بندی فایل.
+52 | ۲۸ آذر ۱۴۰۵ | 47 | w | حذف دفتر درخواست‌ها از داخل برنامه و راه جدید ضد تنبلی | بخش دفتر درخواست‌ها برنامه را سنگین می‌کرد؛ از برنامه حذف شود. برای اینکه هوش مصنوعی تنبلی نکند راه تازه‌ای پیدا شود.
+LEDGER-END-->
